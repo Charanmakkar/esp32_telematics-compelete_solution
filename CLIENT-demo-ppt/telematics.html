@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the NavSphere ESP32 telematics demo, dashboard, and Wi-Fi and Bluetooth Low Energy firmware update workflows.">
+  <title>Telematics | Engineering client demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Engineering<span class="brand-detail">Client demo</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="eu-regulation.html">EU Regulation</a>
+        <a href="telematics.html" aria-current="page">Telematics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero telematics-theme" aria-labelledby="page-title">
+      <div class="container detail-grid">
+        <div class="detail-content">
+          <p class="eyebrow">ESP32 connected device</p>
+          <h1 id="page-title">Telematics</h1>
+          <p class="hero-copy">Follow ESP32 readings from the device to the dashboard, see how commands are confirmed, and explore over-the-air updates via Wi-Fi and Bluetooth Low Energy (BLE).</p>
+          <div class="actions">
+            <a class="button button-primary" href="ESP32_Telematics_Client_Demo_Final.pptx" download>Download PowerPoint</a>
+            <a class="button button-secondary" href="NavSphere_Implementation_Report.pdf" download>Download report (PDF)</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-labelledby="demo-summary">
+          <p class="panel-label" id="demo-summary">In the demo</p>
+          <ul class="panel-list">
+            <li>Six analog channels with live readings and history</li>
+            <li>Device controls with acknowledgements</li>
+            <li>Wi-Fi OTA and a BLE OTA reference workflow</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="device-data">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Device to dashboard</p>
+          <h2 id="device-data">Monitor, investigate, and control</h2>
+          <p>The ESP32 sends measurements over Wi-Fi. The backend stores the readings and streams updates to the web dashboard.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Live measurements</h3>
+            <p>Watch the six analog channels together. The overview shows signal traces, data freshness, and the health of the device and its connected services.</p>
+          </article>
+          <article class="info-card">
+            <h3>Channel history</h3>
+            <p>Inspect a channel in a live or historical window, compare its minimum, maximum, and average, then export the plotted readings as CSV.</p>
+          </article>
+          <article class="info-card">
+            <h3>Device commands</h3>
+            <p>Send a command and follow its acknowledgement. The demo also covers how CAN feedback can be used to check the observed result of a BMS command.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="firmware-updates">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Firmware updates</p>
+          <h2 id="firmware-updates">Wi-Fi and BLE OTA</h2>
+          <p>Over-the-air (OTA) updates deliver a compatible firmware image wirelessly. The PowerPoint covers both update workflows. The implementation report documents the earlier telemetry, CAN and dashboard work.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Wi-Fi OTA</h3>
+            <p>The ESP32 receives the image over the local network. Project bench tests verified the firmware version on the device after reboot.</p>
+          </article>
+          <article class="info-card">
+            <h3>BLE OTA reference workflow</h3>
+            <p>A nearby phone connects over Bluetooth Low Energy and transfers the image using a compatible app. The PowerPoint walks through this reference workflow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="demo-walkthrough">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Demo walkthrough</p>
+          <h2 id="demo-walkthrough">What to check during the demo</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Trace a reading</h3>
+            <p>Observe a changing input on the live chart and find the corresponding timestamped readings in channel history.</p>
+          </li>
+          <li>
+            <h3>Confirm an output</h3>
+            <p>Toggle a demo output and watch the control state update after the device acknowledges the command.</p>
+          </li>
+          <li>
+            <h3>Check the firmware version</h3>
+            <p>Compare the running version before and after a Wi-Fi update. After the ESP32 restarts, verify that readings resume.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering client demo</span>
+      <a href="eu-regulation.html">Explore EU Regulation</a>
+    </div>
+  </footer>
+</body>
+</html>

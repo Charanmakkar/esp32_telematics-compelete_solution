@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EU Battery Regulation demonstration for the C650 Gen1.5 / Komatsu HVP battery management system.">
+  <title>EU Regulation | Engineering client demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span><span>Engineering<span class="brand-detail">Client demo</span></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="eu-regulation.html" aria-current="page">EU Regulation</a>
+        <a href="telematics.html">Telematics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero eu-theme" aria-labelledby="page-title">
+      <div class="container detail-grid">
+        <div class="detail-content">
+          <p class="eyebrow">Battery management</p>
+          <h1 id="page-title">EU Regulation</h1>
+          <p class="hero-copy">See how the C650 Gen1.5 / Komatsu HVP battery management system collects and shares the identity, condition and operating history that feed a digital battery passport.</p>
+          <div class="actions">
+            <a class="button button-primary" href="EU_BMS_Technical_Demonstration.pptx" download>Download PowerPoint</a>
+            <a class="button button-secondary" href="EU_BMS_Implementation_Report.html" download>Download report (HTML)</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-labelledby="eu-panel-label">
+          <p class="panel-label" id="eu-panel-label">C650 Gen1.5 / Komatsu HVP</p>
+          <ul class="panel-list">
+            <li><strong>20</strong> operating data items over CAN</li>
+            <li><strong>4</strong> passport diagnostic identifiers</li>
+            <li><strong>8</strong> pack identities supported by V10</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="scope-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Regulation (EU) 2023/1542</p>
+          <h2 id="scope-title">What the battery passport needs</h2>
+          <p>From 18 February 2027, Article 77 requires a battery passport for electric vehicle batteries, light means of transport batteries and industrial batteries over 2 kWh placed on the market or put into service in the EU. Annex XIII specifies the information the passport holds, including data from an individual battery’s use.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Identity and lifecycle</h3>
+            <p>The battery management system stores the current passport identifier and its immediate predecessor, along with lifecycle and post-event service status.</p>
+          </article>
+          <article class="info-card">
+            <h3>Battery condition</h3>
+            <p>The firmware estimates remaining full-charge capacity and reference discharge power. It also calculates equivalent full cycles from charge and discharge throughput.</p>
+          </article>
+          <article class="info-card">
+            <h3>Operating history</h3>
+            <p>State-of-charge and temperature histograms summarize exposure over time. Deep-discharge and overcharge counters help service teams review past operating conditions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Technical demonstration</p>
+          <h2 id="flow-title">How the data reaches the vehicle</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Record at the pack</h3>
+            <p>Each pack calculates metrics, tracks use history and retains passport identifiers in nonvolatile memory.</p>
+          </li>
+          <li>
+            <h3>Forward over CAN</h3>
+            <p>Pack data passes over Battery CAN to the elected lead battery management system. It forwards the data to the OEM vehicle system over Vehicle CAN.</p>
+          </li>
+          <li>
+            <h3>Check the outputs</h3>
+            <p>The proposed bench demonstration covers identifier readback, operating counters and data retention after a controlled restart.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="evidence-title">Implementation and validation</h2>
+          <p>The implementation report documents the regulatory mapping, interfaces, release history and available bench evidence.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>V09 implementation</h3>
+            <p>The V09 source baseline introduced the passport data, diagnostic readback and the CAN interfaces that carry data from pack to vehicle.</p>
+          </article>
+          <article class="info-card">
+            <h3>V10 integration updates</h3>
+            <p>V10 corrected multi-pack CAN routing and storage allocation and increased support from five to eight pack identities.</p>
+          </article>
+          <article class="info-card">
+            <h3>Product and passport integration</h3>
+            <p>The demonstration covers the battery management system. Product classification, QR-linked passport publication and access controls require separate product and system evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering client demo</span>
+      <a href="telematics.html">Explore telematics</a>
+    </div>
+  </footer>
+</body>
+</html>
