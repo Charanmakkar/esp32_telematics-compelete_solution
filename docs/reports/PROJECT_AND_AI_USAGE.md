@@ -1,8 +1,10 @@
 # NavSphere project and AI work report
 
-Updated 19 November 2026. Application source/package: **v1.1.8 / 8148c3afe9b8**.
-This report replaces the earlier November 12 summary. Historical captures and
-test records retain their actual date/version. See ../RELEASE_STATUS.md.
+Release notes updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control A
+uses GPIO2 and Control B uses GPIO4. The figures below cover the original
+19 November interaction audit. See the [release record](../RELEASE_STATUS.md)
+for hardware verification and the [circuit drawing](../firmware/navsphere-circuit.svg)
+for current wiring.
 
 ## Time, interaction and effort
 
@@ -13,15 +15,15 @@ test records retain their actual date/version. See ../RELEASE_STATUS.md.
 | Initial development/build fixes | 1 hour 8 minutes 6 seconds; 4 completed turns |
 | Recovery, integration, CAN/BMS, reports and Git work | 5 hours 13 minutes 16 seconds; 40 completed turns |
 | Calendar span between first start and last completion | 8 days 4 hours 59 minutes 27 seconds; includes gaps |
-| Current documentation turn | Excluded from completed-time total; still in progress at audit |
+| 19 November documentation turn | Excluded from completed time because it was still in progress at the audit |
 | Human hands-on labor / AI compute time | Not separately measured |
 | Time saved against manual development | No baseline; no percentage claimed |
 
 Source: `output/reports/interaction-time.json`, refreshed from complete paginated
 turn records for **Build NavSphere telemetry platform** and **Recover missing
 project files**. The sum includes tool execution and waits within completed turns,
-but excludes gaps, interrupted/non-completed turns and this ongoing documentation
-turn. It is measured interaction-session time, not an invoice or engineering
+but excludes gaps, interrupted turns and the documentation turn in progress at
+that audit. It is measured interaction-session time, not an invoice or engineering
 labor estimate. The earlier 1h 46m 40s covered only nine completed turns through
 November 12 and is superseded for the expanded audited scope.
 
@@ -30,7 +32,7 @@ November 12 and is superseded for the expanded audited scope.
 | Measure | Audit result |
 |---|---|
 | User message records | 74 across two chats: 9 initial development, 65 recovery/follow-up |
-| Current documentation requests | Included in message count; excluded from completed time |
+| 19 November documentation requests | Included in the message count and excluded from completed time |
 | Exported message text | 1,313 whitespace-separated words; 7,791 Unicode characters |
 | Original master prompt attachment | Historical audit: 4,338 words, 32,235 characters, 32,289 file bytes |
 | Exact billed/model tokens | Unavailable |
@@ -57,18 +59,20 @@ Stored metric records contain counts and durations, not passwords or transcript 
 | Firmware | Native ESP-IDF 6.0.2/C/FreeRTOS, root and standalone build support, shared version macros |
 | Analog | Six ADC1 inputs on GPIO32/33/34/35/36/39, nominal 10 Hz, calibrated mV/raw values and validity mask |
 | Connectivity | Private NVS provisioning, Wi-Fi/SNTP, authenticated MQTT, reconnect handling, bounded queues and visible loss counters |
-| Controls | A=GPIO2, B=GPIO0; acknowledgement, expiry, replay protection, startup/disconnect LOW and inactivity watchdog |
+| Controls | A=GPIO2 and B=GPIO4. Commands have acknowledgements, expiry and replay protection. Outputs go LOW at startup, disconnect and watchdog timeout. |
 | Backend/database | FastAPI, authenticated REST/WebSocket, MariaDB, Alembic, deduplication, received versus persisted state and audit history |
 | Dashboard | Live overview, six analytics pages, historical ranges, CSV export, health, roles, account and themes |
 | CAN receive | 500 kbit/s, GPIO25 TX/GPIO26 RX, standard/extended/RTR, raw history/latest values and serial output |
 | CAN analysis | Multiple local DBC files, decoded signals, conflicts, live search, current-run/all-saved views and statistics |
 | BMS page | BE reference: 55 CDD services, 44 BAT workflows, five Quick reads, previews, state-change guards and saved responses |
 | Periodic CAN TX | One ON/OFF control for fixed 0x014 at 100 ms and 0x548 at 10 ms; device-confirmed state and counters |
-| Operations | Native Windows launch/stop, LAN access, application-only flash instructions, source/binary packages, reports and test records |
+| Operations | Native Windows launch/stop, LAN access, application-only USB flash, authenticated Wi-Fi OTA, source and binary packages, reports and test records |
 
-BMS workflow preparation is implemented and tested offline; successful ESP32
-diagnostic responses remain unverified. CAN TX payload delivery was measured
-on v1.1.7, while the corrected v1.1.8 timing build remains unflashed.
+The v1.1.25 USB flash was verified by the running image fingerprint and fresh
+telemetry from all six analog channels. On 20 November a read-only BMS hardware
+number query received a positive response. A periodic CAN test on v1.1.18 caused
+a driver assertion and reset. See the [release record](../RELEASE_STATUS.md) for
+the limitations of those checks.
 
 ## AI work and user contributions
 
@@ -87,7 +91,7 @@ those actions. Historical flashing is not evidence that the latest image is
 running. No claims of production certification, lossless logging or measured
 human-hour savings are made.
 
-## Current tests and remaining effort
+## Tests recorded in the 19 November audit
 
 | Check | Recorded result |
 |---|---|
@@ -100,13 +104,11 @@ human-hour savings are made.
 | v1.1.8 correction | Bounded arbitration-only retries built; not flashed or wire-tested yet |
 | BMS live ESP32 response | Unverified and deferred; periodic frames do not prove diagnostic completion |
 
-Suite and targeted counts overlap; do not add them into a unique-test count.
-Remaining immediate work is to reconnect both adapters, flash the exact v1.1.8
-application while preserving NVS, measure timing, verify GUI ON/OFF and ongoing
-CAN/ADC storage, then leave TX OFF and release COM. Reboot/disconnect behavior
-also needs hardware confirmation. Electrical calibration, long soak and production
-security remain separate acceptance work. No completion time is estimated without
-the connected hardware. Full procedure: docs/firmware/CAN_TX_GUIDE.md.
+The suite and targeted counts overlap. The later v1.1.25 check verified the
+GPIO4 mapping in host tests and the exact firmware on the ESP32. Measure the
+physical Control B output with the [hardware test plan](../testing/HARDWARE_TEST_PLAN.md).
+CAN timing, calibration and long-duration reliability have separate acceptance
+checks in the [release record](../RELEASE_STATUS.md).
 
 ## Screenshots and evidence
 

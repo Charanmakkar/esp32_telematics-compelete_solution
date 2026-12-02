@@ -13,6 +13,7 @@ Start with the [release status](RELEASE_STATUS.md) for the GPIO4 wiring and the 
 | Wi-Fi OTA upload, chip confirmation and USB migration | [OTA guide](firmware/OTA_GUIDE.md) |
 | Fixed periodic messages, GUI operation, API behavior and testing | [CAN TX guide](firmware/CAN_TX_GUIDE.md) |
 | Firmware architecture, pins and provisioning | [Specification](firmware/FIRMWARE_TECHNICAL_SPECIFICATION.md), [firmware README](../firmware/README.md) |
+| Current ESP32 wiring | [Circuit SVG](firmware/navsphere-circuit.svg), [PNG](firmware/navsphere-circuit.png) |
 | REST, MQTT, authentication and BMS routes | [API reference](api/API_REFERENCE.md), [backend contract](../backend/API_CONTRACT.md), [OpenAPI](api/openapi.json) |
 | Backend and frontend development | [Backend README](../backend/README.md), [frontend README](../frontend/README.md) |
 | Database schema, migration head 0004 and storage | [Database README](../database/README.md), [schema reference](../database/schema.sql) |
@@ -25,10 +26,11 @@ Start with the [release status](RELEASE_STATUS.md) for the GPIO4 wiring and the 
 
 ## Offline editions
 
-Historical engineering PDFs are in `output/pdf/`; they predate the OTA addition. Use the current Markdown guides for OTA instructions. The current project/AI
-report PDF and five-slide stakeholder PPTX are in `output/reports/`. Screenshots
-are genuine dated captures, not claims of current connectivity. The CAN screenshot
-shows the pending flash state. The source/docs ZIP is refreshed with this revision.
+The [engineering PDFs](../output/pdf/) and [reports](../output/reports/) include the
+v1.1.25 wiring and verification summary. The [client demo folder](../CLIENT-demo-ppt/)
+contains copies of the distributed files. Screenshots and measured reports show
+their recorded dates and build numbers. The [source and docs ZIP](../output/NavSphere_Source_and_Docs.zip)
+contains the firmware and engineering documents for this release.
 
 ## Historical records kept intact
 
@@ -40,7 +42,5 @@ sections, [superseded HVP record](development/CAN_BMS_IMPLEMENTATION.md),
 Current notices clarify superseded assumptions without rewriting raw results.
 The November 12 screenshots and older binaries remain historical evidence.
 
-This review covers all maintained README/guide/contract/specification/checklist
-documents, the requirements addendum, generated API/schema references, four PDF
-guides, the AI report, stakeholder deck, current release manifest and ZIP.
-The machine-readable audit is [documentation-review.json](testing/documentation-review.json).
+The [documentation review](testing/documentation-review.json) records the
+current GPIO4 refresh and retains the earlier v1.1.8 audit.

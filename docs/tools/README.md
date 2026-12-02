@@ -9,38 +9,34 @@ running database, or change application source/version. Run from project root.
    docs/api/openapi.json and database/schema.sql from the current routes/models.
    It uses SQLAlchemy's MySQL dialect in the backend environment;
    these are references, not database operations. The current migration head is 0004.
-3. Audit both project chats using complete paginated turn records. Store only
-   counts/timing metadata in output/reports/interaction-time.json, not message
-   text or credentials. Exclude unfinished turns from timing and label the cutoff.
-   Update docs/reports/PROJECT_AND_AI_USAGE.md; never infer project credits.
+3. Update the release section of `docs/reports/PROJECT_AND_AI_USAGE.md` with
+   verified results. Keep the recorded interaction audit cutoff unless rerunning
+   it from complete turn records. Store only counts and timing metadata in the
+   metrics file.
 4. Use the bundled document Python runtime, or install the measured dependency
    set in `docs/tools/requirements.txt` into a separate documentation environment.
    Run `python docs/tools/export_current_documents.py`.
    This reuses the existing layout exporter with current version/date footers,
-   regenerates four engineering PDFs, and adds the updated AI report/screenshots.
+   regenerates four engineering PDFs and the AI report. The firmware PDF includes
+   the current circuit drawing. Update the distributed PDF copies in
+   `CLIENT-demo-ppt/` after verification.
    Use this command instead of the older export script's fixed-date footer.
-5. Update the existing five-slide stakeholder PPTX with the same metric cutoff,
-   current feature/status wording and genuine dated screenshots. Preserve its
-   editable text, theme and slide size. The revision helper is
-   docs/tools/update_stakeholder.mjs; it uses the bundled Artifact Tool runtime.
-   Set RUNTIME_NODE_MODULES, RUNTIME_PYTHON and PRESENTATIONS_SKILL_DIR to the
-   bundled package/Python/skill paths, then run it with the bundled Node executable.
-   Its fixed slide wording is for this review; revise text/evidence when metrics
-   or release status change. It validates a temporary copy before replacing the deck.
+5. Update the current pin mapping and release claims in the affected demo and
+   stakeholder decks. Keep the editable text, theme, slide size and dates on
+   older screenshots. Update the distributed PowerPoint copies in `CLIENT-demo-ppt/`.
+   `update_stakeholder.mjs` was used for the archived five-slide v1.1.8 review.
+   Run it only in a separate workspace for that version.
 6. Render every PDF page and slide; inspect for clipping, table overflow, missing
    glyphs, unreadable screenshots and inconsistent dates. Verify local links,
    API paths, schema tables, binary hash and version identity.
-   Run `python docs/tools/verify_documentation.py` for the structural checks.
-   It expects the presentation validation receipt from step 5. The recorded manual
-   visual-review statement belongs to this revision and must be renewed after edits.
+   `verify_documentation.py` and `finalize_docs_package.py` verify the archived
+   v1.1.8 review. Use the current release identity and checks for newer reviews.
 7. Run `backend/.venv/Scripts/python.exe scripts/sync_version.py --check`.
-   A documentation-only edit must not advance firmware/GUI version. Package using
-   scripts/package_release.py --build-directory build (without --hardware-flashed
-   while v1.1.8 remains unverified), then refresh the documentation additions to
-   the manifest/ZIP with docs/tools/finalize_docs_package.py.
-8. Update docs/testing/documentation-review.json with the audit, stage all
-   documentation/artifacts and reviewed temporary work, commit and push the
-   current branch. Verify remote commit equality and a clean working tree.
+   A documentation-only edit keeps the firmware and GUI version. Package with
+   `scripts/package_release.py --build-directory build`. Set the manifest flags
+   from evidence for the exact binary. For v1.1.25, use `--hardware-flashed`
+   for the confirmed USB flash.
+8. Record the reviewed files and checks in `docs/testing/documentation-review.json`.
 
 The original build/test evidence includes failures. A documentation export is
 not a hardware test. Never change hardware_flashed or timing acceptance to true

@@ -1,6 +1,8 @@
 # CAN capture and dashboard
 
-Updated 19 November 2026 for **v1.1.8 / 8148c3afe9b8**. Last hardware-verified firmware: v1.1.7. Flashing v1.1.8 and final CAN timing/GUI ON/OFF checks remain pending. ESP32 BMS diagnostic success remains unverified. See the project `docs/RELEASE_STATUS.md` for current evidence.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. The USB flash and six
+analog channels were verified on the ESP32. See the [release record](../RELEASE_STATUS.md)
+and [CAN TX guide](CAN_TX_GUIDE.md) for the scope of CAN and BMS verification.
 
 CAN capture runs alongside analog acquisition and MQTT telemetry. Control A
 uses GPIO2 and Control B uses GPIO4.

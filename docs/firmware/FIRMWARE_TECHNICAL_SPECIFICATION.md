@@ -55,6 +55,9 @@ serial bootloader.
 Firmware drives both outputs LOW after startup. Use an external driver with an
 independent enable if the load must remain inactive during reset.
 
+The [circuit drawing](navsphere-circuit.svg) shows the GPIO2 and GPIO4 outputs,
+the six ADC1 inputs and the CAN transceiver connections.
+
 Both latches initialize LOW. They reset LOW within one publish cycle (nominal
 100ms) after observed Wi-Fi/MQTT disconnect or clock invalidity, and after a
 configurable 60-second inactivity watchdog per output. The command's delivery

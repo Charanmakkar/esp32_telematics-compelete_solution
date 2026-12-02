@@ -1,6 +1,12 @@
 # MASTER DEVELOPMENT PROMPT
 
 Historical requirements with later scope appended below. Original implementation directives are background, not permission to rerun programming/hardware actions. Current status: docs/RELEASE_STATUS.md.
+
+**Current control pin requirement (2 December 2026, v1.1.25):** Control A uses
+GPIO2 and Control B uses GPIO4. Both are active high and start LOW after firmware
+initialization. This supersedes earlier Control B pin assignments in the dated
+requirements below. See the [wiring diagram](docs/firmware/navsphere-circuit.svg).
+
 ## NavSphere — ESP32 IoT Telemetry, MQTT, Python Backend & React Dashboard
 
 **Confirmed scope (user update, 11 November 2026):** ESP32S-WROOM, six onboard ADC1 channels only (GPIO32, 33, 34, 35, 36, 39), no extra ADC hardware. A = GPIO2 and B = GPIO0, active-high with safe LOW defaults. The supplied firmware is an empty ESP-IDF skeleton; extend it in native C/FreeRTOS.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1460" height="970" viewBox="0 0 1460 970" role="img" aria-labelledby="title description">
   <title id="title">NavSphere ESP32 telematics circuit</title>
-  <desc id="description">Bench wiring for an ESP32-WROOM development board, six ADC1 signals, GPIO2 and GPIO0 controls, and a TJA1042/3 CAN transceiver. A separate drawing illustrates termination at both ends of a 500 kbit/s Classic CAN bus.</desc>
+  <desc id="description">Bench wiring for an ESP32-WROOM development board, six ADC1 signals, Control A on GPIO2, Control B on GPIO4, and a TJA1042/3 CAN transceiver. A separate drawing illustrates termination at both ends of a 500 kbit/s Classic CAN bus.</desc>
   <defs>
     <style>
       text { font: 16px "Segoe UI", Arial, sans-serif; fill: #182a3c; }
@@ -100,7 +100,7 @@
       <text x="653" y="354" text-anchor="end">GPIO25</text>
       <text x="653" y="390" text-anchor="end">GPIO26</text>
       <text x="653" y="506" text-anchor="end">GPIO2 · A</text>
-      <text x="653" y="558" text-anchor="end">GPIO0 · B</text>
+      <text x="653" y="558" text-anchor="end">GPIO4 · B</text>
     </g>
     <text x="534" y="575" text-anchor="middle" class="small">GND</text>
     <path d="M534 584v6" class="wire"/>

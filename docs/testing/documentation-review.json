@@ -96,5 +96,76 @@
   },
   "hardware_status": "v1.1.8 built, not flashed; final CAN timing/GUI acceptance pending; BMS unverified",
   "historical_records": "Dated tests, screenshots, prior releases and prior work snapshots retained without fabricated success.",
-  "application_changes": false
+  "application_changes": false,
+  "gpio4_documentation_refresh": {
+    "reviewed_utc": "2026-12-02T15:56:10+00:00",
+    "current_release": {
+      "sw_version": "1.1.25",
+      "source_sha256": "790080df836e4dfb4f239c40e2a394f0954f3d6fe773adcf7b0ea581e5d1ec3b",
+      "built_at_utc": "2026-12-02T14:25:20+00:00"
+    },
+    "control_gpio": {
+      "A": 2,
+      "B": 4
+    },
+    "circuit_svg": "docs/firmware/navsphere-circuit.svg",
+    "circuit_png_sha256": "b9306be983016cafc2f2f26d7b607072efc6582bb2c16a3662db100e8d1822a9",
+    "pdf_editions": [
+      {
+        "path": "output/pdf/NavSphere_API_Reference.pdf",
+        "pages": 5,
+        "text_within_page": true,
+        "sha256": "7a33b1800a6e2272af285ac298a02e2aaf6cd758296e0f513aa91e68d70863f6"
+      },
+      {
+        "path": "output/pdf/NavSphere_Deployment_and_User_Guide.pdf",
+        "pages": 6,
+        "text_within_page": true,
+        "sha256": "e8aa26b299317208b99aab6cf3a84f86b773e7132e54f1a5b9647b5ab716840a"
+      },
+      {
+        "path": "output/pdf/NavSphere_Firmware_Technical_Specification.pdf",
+        "pages": 6,
+        "text_within_page": true,
+        "sha256": "2e7b2fea19d4804e6d6c73445b1e23209e04279ce56aa108338ce8cc0ab61a8f"
+      },
+      {
+        "path": "output/pdf/NavSphere_Implementation_Report.pdf",
+        "pages": 11,
+        "text_within_page": true,
+        "sha256": "8041e1054b4916fb789094a8e7e094b655e9e5ff0f49da90f48f2873653fd403"
+      },
+      {
+        "path": "output/reports/NavSphere_Project_and_AI_Usage_Report.pdf",
+        "pages": 10,
+        "text_within_page": true,
+        "sha256": "4ea225d8dbbabf9c09884d82390314092f6d1f4071fd962b2472139298e953cf"
+      }
+    ],
+    "presentation_editions": [
+      {
+        "path": "output/reports/NavSphere — Product Demo and Recording Guide.pptx",
+        "slides": 30,
+        "sha256": "b6b22ca723c35506f8997a879db4b2130ab4e3fbacc1ad4dff9e3ea40b540542",
+        "client_mirror_matches": true
+      },
+      {
+        "path": "output/reports/NavSphere — Stakeholder Project Review.pptx",
+        "slides": 12,
+        "sha256": "69dfe838041961a29f2a6e9be52013ecd786f03566ca2705fbb61023d005cf1d",
+        "client_mirror_matches": true
+      },
+      {
+        "path": "output/reports/NavSphere_Stakeholder_Presentation.pptx",
+        "slides": 13,
+        "sha256": "270b57d0276f68d295c393482515ad842874b6c96794a08bfa528330132eb788",
+        "client_mirror_matches": true
+      }
+    ],
+    "client_pdf_mirrors_match": true,
+    "release_firmware_sha256": "2022d8f028802b4ad94c74ad4b3df6a7f837a12d5faa9b09cd2a3b973f88d305",
+    "usb_verification": "output/testing/gpio4-usb-verification-20261202.json",
+    "hardware_control_pin_measurement": "pending physical bench check",
+    "application_changes": false
+  }
 }

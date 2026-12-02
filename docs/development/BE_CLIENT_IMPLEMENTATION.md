@@ -2,7 +2,11 @@
 
 20 November 2026 OTA regression check (v1.1.20): the existing read-only hardware-number quick read returned a positive response (`62 F1 91 ...`) and restored listen-only mode. Evidence: `output/testing/ota-live-bms-read.json`. This verifies that one read path only; earlier limitations for other diagnostic/programming workflows are not superseded. No destructive BMS operation was tested.
 
-Status update, 19 November 2026: this remains the active BMS reference. Separate periodic frames were received on v1.1.7 after supply correction; that does not verify BMS/UDS responses. Diagnostics were not rewritten or retested. v1.1.8 timing correction is unflashed. Turn periodic TX OFF before BMS jobs; see ../RELEASE_STATUS.md.
+This guide describes the existing BMS workflows and dated bench results. In
+v1.1.25, Control A uses GPIO2 and Control B uses GPIO4. Turn periodic TX OFF
+before BMS jobs. See the [release record](../RELEASE_STATUS.md) for the latest
+firmware and read-only BMS evidence, and the [circuit drawing](../firmware/navsphere-circuit.svg)
+for current wiring.
 
 Updated 18 November 2026 (India Standard Time). This record supersedes the HVP
 reference assumptions in `CAN_BMS_IMPLEMENTATION.md` for the active BMS page.

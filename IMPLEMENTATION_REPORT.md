@@ -1,6 +1,10 @@
 # NavSphere complete implementation report
 
-Current documentation review: 20 November 2026. Dated sections below are chronological evidence; docs/RELEASE_STATUS.md records the current v1.1.20 hardware validation.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control A uses GPIO2
+and Control B uses GPIO4. The ESP32 confirmed the USB-flashed image and resumed
+sending six analog channels. The dated sections below describe earlier builds
+and tests. See the [current release record](docs/RELEASE_STATUS.md) and
+[circuit drawing](docs/firmware/navsphere-circuit.svg) for the current setup.
 
 11 November 2026 · ESP32S-WROOM · Six onboard ADC1 channels
 
@@ -69,7 +73,7 @@ measurement. Telemetry construction uses bounded buffers; cJSON command parsing
 and SDK MQTT allocations are documented exceptions to static-memory preference.
 No formal MISRA or CERT compliance certification is claimed.
 
-## 5. ADC and output mapping
+## 5. ADC and output mapping at the November 12 baseline
 
 | Logical signal | Physical function |
 |---|---|
@@ -571,3 +575,15 @@ Release v1.1.22 / 1e17f3d0dbcc hides previously staged image details after a rej
 selection and retains the chosen filename in the native picker. Both build
 folders were refreshed. Eight OTA GUI tests and live old-file rejection/new-file
 acceptance checks passed; the board remained on v1.1.21, with no flash started.
+
+## Control B moved to GPIO4 - 2 December 2026
+
+Release v1.1.25 sets GPIO4 in the firmware build settings, dashboard and release
+manifest. The host control tests passed for GPIO2 and GPIO4. Both firmware build
+folders and the dashboard production build were regenerated. After a private
+4 MiB backup, USB updated the application in the active OTA slot. The board
+reported the new build and matching fingerprint, and all six analog channels
+resumed. GPIO4 voltage and attached loads still require the physical checks in
+the [hardware test plan](docs/testing/HARDWARE_TEST_PLAN.md).
+
+[USB and telemetry evidence](output/testing/gpio4-usb-verification-20261202.json).

@@ -16,16 +16,19 @@ wire to GPIO4 with the board powered off.
 - The host test verifies pin selection. GPIO4 output voltage still needs a meter
   or scope check on the connected circuit. Use the hardware acceptance plan.
 
+References for this release include the [circuit drawing](firmware/navsphere-circuit.svg),
+the [hardware test plan](testing/HARDWARE_TEST_PLAN.md) and the
+[USB verification record](../output/testing/gpio4-usb-verification-20261202.json).
+
 ## Previous release verification — v1.1.23
 
-Updated 2 December 2026. **v1.1.23 / 1caab3ec6493** moves the active-high Control B
-output to GPIO23. Control A uses GPIO2. Move any existing Control B signal wire
-from GPIO0 to GPIO23 with the board powered off.
+On 2 December 2026, **v1.1.23 / 1caab3ec6493** was built with Control B on GPIO23
+and Control A on GPIO2. The current GPIO4 mapping is documented above.
 
 - ESP-IDF and GUI builds passed. Host tests confirmed GPIO23 selection and LOW
   startup, disconnect, and watchdog behavior. The 13 targeted GUI tests passed.
-- The connected ESP32 remains on v1.1.21. Two Wi-Fi OTA attempts stopped before
-  image confirmation, and Windows could not open the USB serial port.
+- The ESP32 stayed on v1.1.21 during three incomplete Wi-Fi OTA attempts.
+  Windows could not open the USB serial port during those attempts.
 - The ESP32 continued reporting six live analog channels after the attempts.
 
 ## Previous release verification — v1.1.22

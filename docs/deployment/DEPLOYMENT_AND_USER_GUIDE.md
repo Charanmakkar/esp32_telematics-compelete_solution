@@ -246,6 +246,9 @@ remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or
 floating when entering the serial bootloader. An attached load must tolerate
 reset-time levels or use a separately enabled driver.
 
+Use the [circuit drawing](../firmware/navsphere-circuit.svg) and the
+[hardware acceptance plan](../testing/HARDWARE_TEST_PLAN.md) to check wiring.
+
 ## Current application update and CAN operation
 
 The GUI and packaged application are v1.1.25 / 790080df836e. The connected ESP32 confirmed this firmware after USB flashing.
@@ -292,7 +295,9 @@ PCAN active receive can supply ACK without application messages; listen-only can
 The preserved receiver helper is in output/work_snapshot/can_tx_20261119/runtime;
 restore it to .runtime before use. Only one test/helper should own PCAN.
 Do not stop unrelated processes. Power correction restored payload delivery on
-v1.1.7, but v1.1.8 timing acceptance is still pending.
+v1.1.7. A later periodic CAN transmission test triggered a driver assertion and
+reset. See the [CAN TX guide](../firmware/CAN_TX_GUIDE.md) for the latest timing
+and transmission evidence.
 
 ## Documentation and release refresh
 

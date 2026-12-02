@@ -110,6 +110,10 @@ Control B signal wire from an older GPIO0 or GPIO23 connection to GPIO4. GPIO0
 remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or
 floating when entering the serial bootloader. An attached load must tolerate
 reset-time levels or use a separately enabled driver.
+
+See the [circuit drawing](docs/firmware/navsphere-circuit.svg) and the
+[hardware test plan](docs/testing/HARDWARE_TEST_PLAN.md) before connecting a load.
+
 # CAN bus support
 
 The `feature/add_CAN` branch adds classic CAN capture at 500 kbit/s using

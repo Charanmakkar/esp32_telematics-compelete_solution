@@ -42,7 +42,8 @@ Earlier firmware was flashed and CAN/telemetry tested, but full electrical/calib
 
 ### Control output wiring
 
-Control A uses GPIO2 and Control B uses GPIO4. Both are active high and start
+Use the [current circuit drawing](../firmware/navsphere-circuit.svg) to check the
+pin labels. Control A uses GPIO2 and Control B uses GPIO4. Both are active high and start
 LOW after firmware initialization. Power off the board before moving the
 Control B signal wire from an older GPIO0 or GPIO23 connection to GPIO4. GPIO0
 remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or

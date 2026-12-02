@@ -33,18 +33,23 @@ def export(relative,destination,label,images=()):
 
 def main():
     base.fonts()
-    for relative,filename,label in base.SOURCES:export(relative,'output/pdf/'+filename,label)
+    for relative,filename,label in base.SOURCES:
+        images = ()
+        if filename == 'NavSphere_Firmware_Technical_Specification.pdf':
+            images = [('docs/firmware/navsphere-circuit.png', 'ESP32 circuit wiring',
+                       'Control A uses GPIO2 and Control B uses GPIO4.')]
+        export(relative,'output/pdf/'+filename,label,images)
     export('docs/reports/PROJECT_AND_AI_USAGE.md','output/reports/NavSphere_Project_and_AI_Usage_Report.pdf',
         'PROJECT / AI WORK / MEASURED TIME',[
         ('output/testing/can-tx-awaiting-flash.jpg','CAN transmission controls - 19 November',
-         'Genuine GUI v1.1.8 capture; device last seen v1.1.7 and offline. Flash/timing verification remains pending.'),
+         'In this 19 November capture, GUI v1.1.8 last saw device v1.1.7. The device was offline.'),
         ('output/testing/bms/redeploy-20261119-gui.jpg','Earlier live CAN dashboard - 19 November',
-         'Historical v1.1.4 deployment capture. This is not evidence that the v1.1.8 timing correction is deployed.'),
+         'The 19 November capture shows the earlier v1.1.4 deployment.'),
         ('output/reports/telematics-overview.png','Telematics overview - 12 November',
          'Historical capture of six-channel telemetry and service/persistence status.'),
         ('output/reports/telematics-analytics.png','Channel analytics - 12 November',
          'Historical capture of live/history charts and channel analysis.'),
         ('output/reports/telematics-controls.png','GPIO controls - 12 November',
-         'Historical capture of Control A on GPIO2 and Control B on GPIO0.')])
+         'This 12 November capture shows the former GPIO0 wiring for Control B. v1.1.25 uses GPIO4.')])
 
 if __name__=='__main__':main()
