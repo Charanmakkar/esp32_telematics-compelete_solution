@@ -1,6 +1,6 @@
 # NavSphere deployment and user guide
 
-Updated 20 November 2026 for **v1.1.22 / 1e17f3d0dbcc**. File-selection feedback is fixed and the rebuilt firmware passed live GUI upload validation. The connected chip reported v1.1.21; this new image has not been flashed. See `docs/RELEASE_STATUS.md` for evidence and limitations.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
 
 ## Prerequisites and local environment
 
@@ -92,7 +92,7 @@ queries. UTC and local timestamp columns are both included.
 
 Controls lets an administrator set A/B to1 or0. Pending and accepted do not
 mean applied. Wait for the matching device acknowledgement. A stale/offline
-device is blocked. GPIO2/0 are active high; firmware resets them LOW after
+device is blocked. GPIO2 and GPIO4 are active high. Firmware resets them LOW after
 network loss or a configurable 60second inactivity watchdog. Send another
 valid command to refresh the corresponding output's watchdog. An applied ack
 confirms software latch state; verify electrical behavior on the actual board.
@@ -141,7 +141,7 @@ not make pins5V tolerant. Verify the usable calibrated voltage range in the
 ESP32 documentation and protect/scale signals as needed. GPIO34/35/36/39
 have no internal pulls. Floating inputs cannot be treated as valid sensor data.
 GPIO2 -> suitable series resistor -> LED -> GND is the selected A output.
-GPIO0 is B. High-current loads require a suitable driver circuit.
+GPIO4 is the B output. High-current loads require a suitable driver circuit.
 
 Build with the existing IDF installation:
 
@@ -237,15 +237,19 @@ the helper does not change system execution policy. Native stop starts no
 system-wide kills and does not stop Apache or MariaDB.
 
 
-### Control pin update 12 November 2026
+### Control output wiring
 
-Control A uses GPIO2 and Control B uses GPIO0, active high. Both pins affect boot selection. Keep GPIO0 HIGH during reset for normal boot; do not add a Control B pull-down. GPIO2 must be LOW or floating for serial flashing. Firmware sets both outputs LOW after startup. An attached load must tolerate reset-time levels or use a separately enabled driver.
+Control A uses GPIO2 and Control B uses GPIO4. Both are active high and start
+LOW after firmware initialization. Power off the board before moving the
+Control B signal wire from an older GPIO0 or GPIO23 connection to GPIO4. GPIO0
+remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or
+floating when entering the serial bootloader. An attached load must tolerate
+reset-time levels or use a separately enabled driver.
 
 ## Current application update and CAN operation
 
-Source, GUI and packaged application are v1.1.22 / 1e17f3d0dbcc. The connected
-board reported v1.1.21 during final upload validation. This new image is ready for
-installation through `/ota`; the board has already received its one-time migration.
+The GUI and packaged application are v1.1.25 / 790080df836e. The connected ESP32 confirmed this firmware after USB flashing.
+Use `/ota` for routine application updates on a board with the OTA layout.
 For another board that still has the factory-only layout, close serial monitors,
 detect its port and run the one-time migration from the project root:
 

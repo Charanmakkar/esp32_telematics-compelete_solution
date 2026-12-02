@@ -7,6 +7,7 @@
 **/.ruff_cache/
 **/node_modules/
 **/dist/
+!/frontend/dist/
 **/build/
 **/.env
 **/.env.local
@@ -16,4 +17,5 @@
 *.db-shm
 *.db-wal
 **/*.tsbuildinfo
+~$*.pptx
 !.env.example

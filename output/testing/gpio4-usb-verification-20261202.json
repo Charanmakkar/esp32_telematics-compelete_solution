@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "before": {
+    "version": "1.1.21",
+    "build": "bd9ed0ad6a1b",
+    "boot_id": "77b00545-3eba-684d-76b8-8ebca15bfb76",
+    "confirmed": true,
+    "partition": "ota_0",
+    "state": "idle",
+    "image_sha256": "8a5eb2d4fd87ab87b57d6bbe5c98acf50418897bb16398b47e310e0c33a6ead6",
+    "wifi_rssi_dbm": -74
+  },
+  "after": {
+    "version": "1.1.25",
+    "build": "790080df836e",
+    "boot_id": "bdc64b42-7161-f3a4-9f1f-8566ced49c1a",
+    "confirmed": true,
+    "partition": "ota_0",
+    "state": "idle",
+    "image_sha256": "facaeffb56c289a6bbefc622bf44c1e32b8deffd0038011cec5720d9ab40f7da",
+    "wifi_rssi_dbm": -89
+  },
+  "flash_method": "USB",
+  "active_app_offset": "0x10000",
+  "image": {
+    "filename": "firmware.bin",
+    "version": "1.1.25",
+    "project": "firmware",
+    "size": 1038608,
+    "sha256": "2022d8f028802b4ad94c74ad4b3df6a7f837a12d5faa9b09cd2a3b973f88d305",
+    "image_sha256": "facaeffb56c289a6bbefc622bf44c1e32b8deffd0038011cec5720d9ab40f7da",
+    "elf_sha256": "4ace9c2fee4a9998cd6cfce5fbe083b076344d1b8603520c042b5d4fc0c3adc7"
+  },
+  "channels": [
+    "analog_1",
+    "analog_2",
+    "analog_3",
+    "analog_4",
+    "analog_5",
+    "analog_6"
+  ],
+  "telemetry": {
+    "channels": 6,
+    "sequence_advance_over_five_seconds": 35,
+    "controls": {
+      "A": 0,
+      "B": 0
+    }
+  },
+  "hardware_control_pin_measurement": "not performed"
+}

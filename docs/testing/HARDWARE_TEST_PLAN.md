@@ -6,14 +6,16 @@ on the identified ESP32S-WROOM after provisioning. Record board revision, ESP-ID
 version, wiring, calibration source, instrument and test duration.
 
 1. Confirm six sensor inputs connect in order to GPIO32, 33, 34, 35, 36, 39 and
-   share ground. Leave ADC2 unused. Keep signals inside the calibrated ADC range;
-   attenuation does not make an input 5 V tolerant.
-2. Connect A's LED through a suitable resistor to GPIO2; observe GPIO0 as B
+   share ground. Use ADC1 for all analog acquisition. Keep signals inside the
+   calibrated ADC range. Attenuation does not make an input 5 V tolerant.
+2. Connect A's LED through a suitable resistor to GPIO2. Observe GPIO4 as B
    with a meter or a logic-level compatible circuit. Never drive a high-current
    load directly. Measure both LOW at boot before Wi-Fi connection.
-3. Build and flash the configured firmware and provision its separate NVS image.
-   Verify serial log board target and calibration result. If calibration is
-   unsupported, readings must remain invalid rather than report invented mV.
+3. Build and flash the configured firmware. Preserve the existing NVS settings
+   when reflashing and provision NVS separately for a new board. Verify the
+   running version and build ID against the image, then check the serial log for
+   the board target and calibration result. If calibration is unsupported,
+   readings must remain invalid rather than report invented mV.
 4. Apply measured 0.2, 0.8, 1.5 and 2.2 V to each input; compare raw ADC and
    calibrated millivolts with a calibrated meter. Characterize noise and offset.
    Recheck valid_mask=63 when all channels succeed; unplug a sensor only if its
@@ -24,8 +26,10 @@ version, wiring, calibration source, instrument and test duration.
 6. Disable Wi-Fi, then restore it. Repeat with the broker stopped. ADC acquisition
    must continue, outputs must reach LOW, and reconnect must remain bounded.
    Verify no unbounded telemetry backlog is replayed after recovery.
-7. Send authorized A/B values1/0 and observe pins HIGH/LOW. Match command ID,
-   accepted/applied messages, audit log and physical measurements. Publish
+7. With external loads disconnected, send A=1 then A=0 and measure GPIO2 going
+   HIGH then LOW while GPIO4 stays LOW. Send B=1 then B=0 and measure GPIO4 going
+   HIGH then LOW while GPIO2 stays LOW. Match command IDs, accepted/applied
+   messages, audit records and physical measurements. Publish
    malformed, duplicate, mismatched, expired and retained commands. Verify no
    unauthorized state transition and safe return after the inactivity watchdog.
 8. Disconnect the broker while A/B are HIGH; measure safe-state delay. Delay SNTP
@@ -36,9 +40,14 @@ version, wiring, calibration source, instrument and test duration.
 Earlier firmware was flashed and CAN/telemetry tested, but full electrical/calibration/soak acceptance is incomplete. See ../RELEASE_STATUS.md. integration-results.json is historical simulator evidence.
 
 
-### Control pin update 12 November 2026
+### Control output wiring
 
-Control A uses GPIO2 and Control B uses GPIO0, active high. Both pins affect boot selection. Keep GPIO0 HIGH during reset for normal boot; do not add a Control B pull-down. GPIO2 must be LOW or floating for serial flashing. Firmware sets both outputs LOW after startup. An attached load must tolerate reset-time levels or use a separately enabled driver.
+Control A uses GPIO2 and Control B uses GPIO4. Both are active high and start
+LOW after firmware initialization. Power off the board before moving the
+Control B signal wire from an older GPIO0 or GPIO23 connection to GPIO4. GPIO0
+remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or
+floating when entering the serial bootloader. An attached load must tolerate
+reset-time levels or use a separately enabled driver.
 
 ## Periodic CAN TX acceptance, v1.1.8
 

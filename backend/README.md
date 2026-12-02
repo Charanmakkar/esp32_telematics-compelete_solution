@@ -1,6 +1,6 @@
 # Backend
 
-Updated 20 November 2026 for **v1.1.22 / 1e17f3d0dbcc**. File-selection feedback is fixed and the rebuilt firmware passed live GUI upload validation. The connected chip reported v1.1.21; this new image has not been flashed. See `docs/RELEASE_STATUS.md` for evidence and limitations.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
 
 Python3.13 was used for the executed tests. From this directory:
 

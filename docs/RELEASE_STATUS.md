@@ -1,5 +1,35 @@
 # Current release and verification status
 
+Updated 2 December 2026. **v1.1.25 / 790080df836e** uses GPIO4 for the active-high
+Control B output and GPIO2 for Control A. Move an existing Control B signal
+wire to GPIO4 with the board powered off.
+
+- Root and standalone ESP-IDF builds, 13 targeted frontend tests and the GUI
+  production build passed. The firmware host test checks the GPIO4 mapping,
+  independent output behavior and LOW startup, disconnect and timeout behavior.
+- After a private 4 MiB backup, USB updated the active application at
+  `0x10000` in `ota_0`. The partition table,
+  OTA metadata and saved Wi-Fi/MQTT settings remain in their existing regions.
+- The ESP32 rebooted and reported the exact uploaded image fingerprint, version
+  and build. MySQL received fresh readings from all six analog channels with
+  control states A=0 and B=0.
+- The host test verifies pin selection. GPIO4 output voltage still needs a meter
+  or scope check on the connected circuit. Use the hardware acceptance plan.
+
+## Previous release verification — v1.1.23
+
+Updated 2 December 2026. **v1.1.23 / 1caab3ec6493** moves the active-high Control B
+output to GPIO23. Control A uses GPIO2. Move any existing Control B signal wire
+from GPIO0 to GPIO23 with the board powered off.
+
+- ESP-IDF and GUI builds passed. Host tests confirmed GPIO23 selection and LOW
+  startup, disconnect, and watchdog behavior. The 13 targeted GUI tests passed.
+- The connected ESP32 remains on v1.1.21. Two Wi-Fi OTA attempts stopped before
+  image confirmation, and Windows could not open the USB serial port.
+- The ESP32 continued reporting six live analog channels after the attempts.
+
+## Previous release verification — v1.1.22
+
 Updated 20 November 2026. **v1.1.22 / 1e17f3d0dbcc** fixes firmware-file feedback.
 The connected board remained on **v1.1.21** during the final upload validation; no flash
 or reboot was requested by the upload-only test.

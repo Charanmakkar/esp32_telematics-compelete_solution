@@ -47,7 +47,7 @@ def main() -> None:
     manifest = {"sw_version":release["sw_version"], "sw_build":release["source_sha256"][:12],
         "version_prepared_at_utc":release["built_at_utc"],
         "target":"esp32", "module":"ESP32S-WROOM", "esp_idf":"6.0.2",
-        "channels":6, "adc1_gpio":[32,33,34,35,36,39], "control_gpio":{"A":2,"B":0},
+        "channels":6, "adc1_gpio":[32,33,34,35,36,39], "control_gpio":{"A":2,"B":4},
         "can":{"bitrate":500000,"tx_gpio":25,"rx_gpio":26,"mode":"listen_only","classic_only":True,
                "diagnostics":{"enabled":True,"transport":"ISO-TP","maximum_payload_bytes":4095,
                               "temporary_normal_mode":True,"request_ids":"0x640-0x64F, 0x7E4, 0x7DF",

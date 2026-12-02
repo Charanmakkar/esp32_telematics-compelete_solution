@@ -2,8 +2,8 @@
 
 Updated 19 November 2026 for **v1.1.8 / 8148c3afe9b8**. Last hardware-verified firmware: v1.1.7. Flashing v1.1.8 and final CAN timing/GUI ON/OFF checks remain pending. ESP32 BMS diagnostic success remains unverified. See the project `docs/RELEASE_STATUS.md` for current evidence.
 
-The CAN feature is additive. Analog acquisition, existing MQTT telemetry,
-GPIO2/GPIO0 controls and their existing pages are unchanged.
+CAN capture runs alongside analog acquisition and MQTT telemetry. Control A
+uses GPIO2 and Control B uses GPIO4.
 
 ## Wiring and firmware
 

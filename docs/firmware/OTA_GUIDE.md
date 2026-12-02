@@ -11,8 +11,8 @@ a telemetry gap. Schedule updates while measurement interruptions are acceptable
 
 The old factory-only partition layout cannot receive OTA. A USB migration is
 required once. Connect the actual ESP32, close serial monitors, turn A/B and
-periodic CAN transmission OFF, and close BMS diagnostic sessions. GPIO0/2 retain
-their existing boot-strapping requirements. From the repository root:
+periodic CAN transmission OFF, and close BMS diagnostic sessions. Control B uses
+GPIO4. GPIO0 and GPIO2 still affect boot selection. From the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/migrate_ota.ps1 -Port COMx

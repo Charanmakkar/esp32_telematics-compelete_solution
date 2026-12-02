@@ -1,9 +1,9 @@
 # Compiled ESP32S-WROOM firmware
 
-Updated 20 November 2026 for **v1.1.22 / 1e17f3d0dbcc**. File-selection feedback is fixed and the rebuilt firmware passed live GUI upload validation. The connected chip reported v1.1.21; this new image has not been flashed. See `docs/RELEASE_STATUS.md` for evidence and limitations.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
 
 Built with ESP-IDF 6.0.2 for classic `esp32`, six ADC1 inputs, ControlA on
-GPIO2 and ControlB on GPIO0. CAN uses GPIO25 TX / GPIO26 RX at 500 kbit/s.
+GPIO2 and ControlB on GPIO4. CAN uses GPIO25 TX / GPIO26 RX at 500 kbit/s.
 It starts in listen-only; diagnostics or periodic ON temporarily enable transmission, with mutually exclusive ownership.
 `manifest.json` records offsets, sizes and SHA256 hashes. This is the
 development configuration:4MB flash, DIO40MHz, default navsphere topic prefix,
@@ -54,7 +54,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/migrate_ota.ps1 -Por
 The helper backs up flash and preserves NVS while installing the OTA layout.
 Use `manifest.json` for the current application SHA-256 and release identity.
 Future updates use /ota; writing only 0x10000 cannot select the active OTA slot.
-The manifest records this new image as built and upload-validated, not yet hardware flashed. The periodic frames are 0x014/006000/100ms and
+The manifest records this image as installed and confirmed on the ESP32 over USB. The periodic frames are 0x014/006000/100ms and
 0x548/0000000000000008/10ms, switched together on /can. See the root
 docs/firmware/CAN_TX_GUIDE.md for operation and pending acceptance.
 

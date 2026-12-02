@@ -1,6 +1,6 @@
 # NavSphere
 
-Updated 20 November 2026 for **v1.1.22 / 1e17f3d0dbcc**. File-selection feedback is fixed and the rebuilt firmware passed live GUI upload validation. The connected chip reported v1.1.21; this new image has not been flashed. See `docs/RELEASE_STATUS.md` for evidence and limitations.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
 
 **360° Visibility and Comprehensive Tracking**
 
@@ -73,7 +73,7 @@ also exposes both project folders; choose the matching current project in ESP-ID
 |---|---|
 | Analog 1–6 | 32, 33, 34, 35, 36, 39, respectively |
 | Control A, active high | 2; external LED with series resistor |
-| Control B, active high | 0 |
+| Control B, active high | 4 |
 
 Both outputs start LOW and return LOW after network loss or the configurable
 60-second inactivity watchdog. An applied acknowledgement confirms the software
@@ -102,9 +102,14 @@ Detailed deliverables: [API reference](docs/api/API_REFERENCE.md),
 database, and has not been executed on this laptop because Docker is unavailable.
 
 
-### Control pin update 12 November 2026
+### Control output wiring
 
-Control A uses GPIO2 and Control B uses GPIO0, active high. Both pins affect boot selection. Keep GPIO0 HIGH during reset for normal boot; do not add a Control B pull-down. GPIO2 must be LOW or floating for serial flashing. Firmware sets both outputs LOW after startup. An attached load must tolerate reset-time levels or use a separately enabled driver.
+Control A uses GPIO2 and Control B uses GPIO4. Both are active high and start
+LOW after firmware initialization. Power off the board before moving the
+Control B signal wire from an older GPIO0 or GPIO23 connection to GPIO4. GPIO0
+remains a boot pin. Keep it HIGH at reset for normal boot. GPIO2 must be LOW or
+floating when entering the serial bootloader. An attached load must tolerate
+reset-time levels or use a separately enabled driver.
 # CAN bus support
 
 The `feature/add_CAN` branch adds classic CAN capture at 500 kbit/s using

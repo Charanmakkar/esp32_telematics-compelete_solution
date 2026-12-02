@@ -1,7 +1,7 @@
 {
-  "sw_version": "1.1.22",
-  "sw_build": "1e17f3d0dbcc",
-  "version_prepared_at_utc": "2026-11-20T10:21:23+00:00",
+  "sw_version": "1.1.25",
+  "sw_build": "790080df836e",
+  "version_prepared_at_utc": "2026-12-02T14:25:20+00:00",
   "target": "esp32",
   "module": "ESP32S-WROOM",
   "esp_idf": "6.0.2",
@@ -16,7 +16,7 @@
   ],
   "control_gpio": {
     "A": 2,
-    "B": 0
+    "B": 4
   },
   "can": {
     "bitrate": 500000,
@@ -60,12 +60,12 @@
   },
   "nvs_offset": "0x9000",
   "nvs_included": false,
-  "hardware_flashed": false,
-  "build_directory": "firmware/build",
+  "hardware_flashed": true,
+  "build_directory": "build",
   "files": {
     "bootloader.bin": {
       "bytes": 26176,
-      "sha256": "d8fc5837decc008bb96fd39c594b187d52765b93db3eec27d111421fbc6d90fb"
+      "sha256": "83c12c602c896d1cbba07d9ff57183fd7fac10029322152bfb4472a0b902cfe2"
     },
     "partition-table.bin": {
       "bytes": 3072,
@@ -76,9 +76,9 @@
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     },
     "navsphere.bin": {
-      "bytes": 1038592,
-      "sha256": "787f925df445586d4003ac2aa1e17b45202500101c33e9e6fb18c0f6fc15b070"
+      "bytes": 1038608,
+      "sha256": "2022d8f028802b4ad94c74ad4b3df6a7f837a12d5faa9b09cd2a3b973f88d305"
     }
   },
-  "packaged_at_utc": "2026-11-20T10:27:22.403500+00:00"
+  "packaged_at_utc": "2026-12-02T14:49:07.319022+00:00"
 }

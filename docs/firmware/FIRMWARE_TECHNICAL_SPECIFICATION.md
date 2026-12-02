@@ -1,6 +1,6 @@
 # NavSphere firmware technical specification
 
-Updated 20 November 2026 for **v1.1.22 / 1e17f3d0dbcc**. File-selection feedback is fixed and the rebuilt firmware passed live GUI upload validation. The connected chip reported v1.1.21; this new image has not been flashed. See `docs/RELEASE_STATUS.md` for evidence and limitations.
+Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
 
 The supplied project was an ESP-IDF CMake skeleton with an empty `app_main()`.
 It had no Wi-Fi code, target selection, pin map, SDK version or credentials.
@@ -43,12 +43,17 @@ values are calibrated. Per-channel read/calibration failures clear that bit.
 
 ## A/B output mapping
 
-The user authorized physical GPIO HIGH/LOW controls. A is GPIO2 and B is
-GPIO0, active high. For an external LED use GPIO2 -> series resistor (for
-example 1kOhm) -> LED anode, cathode -> GND. GPIO0 can drive a second LED with
+Control A is GPIO2 and Control B is GPIO4. Both are active high digital outputs.
+For an external LED use GPIO2 -> series resistor (for
+example 1kOhm) -> LED anode, cathode -> GND. GPIO4 can drive a second LED with
 its own resistor or a logic-level input within ESP32 pad current/voltage limits.
 No built-in LED mapping is assumed. Do not drive motors, relays or loads directly.
-GPIO0 must remain HIGH during reset for normal boot; do not fit a pull-down to Control B. GPIO2 must be LOW or floating to enter the serial bootloader. Firmware drives both outputs LOW after startup. Use an external driver with an independent enable if the load must remain inactive during reset.
+Power off the board before moving the Control B signal wire from an older GPIO0
+or GPIO23 connection to GPIO4. GPIO0 still selects the boot mode and must remain
+HIGH during reset for normal boot. GPIO2 must be LOW or floating to enter the
+serial bootloader.
+Firmware drives both outputs LOW after startup. Use an external driver with an
+independent enable if the load must remain inactive during reset.
 
 Both latches initialize LOW. They reset LOW within one publish cycle (nominal
 100ms) after observed Wi-Fi/MQTT disconnect or clock invalidity, and after a

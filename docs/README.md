@@ -1,7 +1,7 @@
 # Documentation index
 
-Updated 20 November 2026 for OTA release v1.1.22 / 1e17f3d0dbcc.
-Start with [release status](RELEASE_STATUS.md): this build passed live file-upload validation; v1.1.20 remains the last fully flashed and hardware-verified release. Earlier positive test results retain their actual version and date.
+Updated 2 December 2026 for release v1.1.25 / 790080df836e.
+Start with the [release status](RELEASE_STATUS.md) for the GPIO4 wiring and the latest USB flash and live telemetry verification.
 
 ## Current instructions
 

@@ -1,6 +1,6 @@
 # NavSphere API reference
 
-Updated 20 November 2026 for application v1.1.22 / 1e17f3d0dbcc. Existing interfaces are retained; OTA routes are additive.
+Updated 2 December 2026 for application v1.1.25 / 790080df836e. Existing interfaces are retained; OTA routes are additive.
 
 All URLs are relative to the configured backend. Production uses HTTPS. The final hardware requirement is **six** channels, GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO39 in that order. No external acquisition hardware is used.
 
@@ -71,7 +71,7 @@ Acknowledgements publish accepted then applied, or rejected:
 {"command_id":"550e8400-e29b-41d4-a716-446655440000","key":"A","value":1,"status":"applied","reason":"GPIO2 set high","boot_id":"a-new-id-each-boot"}
 ```
 
-Status example (retained): `{"online":true,"boot_id":"a-new-id-each-boot","controls":{"A":0,"B":0}}`. Configure device Last Will as `{"online":false}`. An online announcement alone does not refresh stale telemetry. Report control states only after the corresponding physical state has been set. Firmware A maps to GPIO2 and B to GPIO0, active high; safe startup/disconnection level is0.
+Status example (retained): `{"online":true,"boot_id":"a-new-id-each-boot","controls":{"A":0,"B":0}}`. Configure device Last Will as `{"online":false}`. An online announcement alone does not refresh stale telemetry. Report control states only after the corresponding physical state has been set. Firmware A maps to GPIO2 and B to GPIO4. Both are active high with a safe level of 0 at startup and on disconnection.
 
 ## WebSocket
 

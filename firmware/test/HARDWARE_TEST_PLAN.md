@@ -1,6 +1,10 @@
 # ESP32-WROOM hardware verification
 
-Status: v1.1.20 is installed and BIN/HEX OTA, startup rollback, telemetry and passive CAN paths were exercised on hardware. Full electrical/calibration/soak acceptance remains incomplete. Periodic CAN transmission triggered a driver assertion/reset and remains unresolved; see docs/RELEASE_STATUS.md. Disconnect external loads while first verifying the GPIO map.
+Prior v1.1.20 hardware tests exercised BIN/HEX OTA, startup rollback, telemetry
+and passive CAN. Full electrical, calibration and soak acceptance remains
+incomplete. Periodic CAN transmission triggered a driver assertion and reset.
+See `docs/RELEASE_STATUS.md` for the current release and test status. Disconnect
+external loads while first verifying the GPIO map.
 
 | Check | Procedure | Acceptance / evidence |
 |---|---|---|
@@ -12,7 +16,7 @@ Status: v1.1.20 is installed and BIN/HEX OTA, startup rollback, telemetry and pa
 | ADC independence | Disconnect broker for 60s while monitoring serial acquisition/resource counters | Acquisition continues; bounded queues; dropped count increases; no heap growth from offline samples |
 | Wi-Fi recovery | Remove access point for 60s, restore it, repeat three times | Bounded backoff to 30s, automatic IP and MQTT recovery; original boot_id preserved |
 | Broker recovery | Stop/restart broker with device powered | LWT reports offline; recovery restores subscription; old expired commands cannot actuate |
-| A/B mapping | Place meter or high-impedance scope on GPIO2 and GPIO0 | Startup LOW; authorized A=1 drives only GPIO2 HIGH; B=1 drives only GPIO0 HIGH; zero clears corresponding output |
+| A/B mapping | Disconnect external loads and place a meter or high-impedance scope on GPIO2 and GPIO4 | Both start LOW. Authorized A=1 drives GPIO2 HIGH while GPIO4 stays LOW, then A=0 clears it. B=1 drives GPIO4 HIGH while GPIO2 stays LOW, then B=0 clears it. |
 | Command rejection | Through an authorized test fixture send retained, expired, wrong-type, unknown-key and duplicate commands | No forbidden execution; correlated valid IDs receive rejection; duplicate never reapplies an old state |
 | Disconnect safety | Set both HIGH then remove Wi-Fi or broker | LOW within one observed publisher cycle after disconnect event; report measured delay |
 | Watchdog | Set HIGH and leave that control untouched for 60 seconds | LOW after configured monotonic watchdog; SNTP correction cannot extend it |
