@@ -1,7 +1,9 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useEffect, useRef, useState } from "react";
 import { Activity, FileCode2, History, Play, Search, ShieldCheck } from "lucide-react";
 import { request } from "../services/api";
 import { useTelemetry } from "../hooks/useTelemetry";
+import { recordInteraction } from "../services/activity";
 import { useAuth } from "../hooks/useAuth";
 
 type Field = {key:string; name?:string; label?:string; kind:string; bytes?:number|null; default?:string; constant?:string; choices?:Record<string,string>};
@@ -115,6 +117,7 @@ export function BmsPage() {
     catch(e){setError((e as Error).message);}finally{setBusy(false);}
   }
   async function openJob(id:string) {
+    void recordInteraction("bms_history_opened", { device_id: deviceId, job_id: id });
     try {setJob(await request<Job>("/api/v1/bms/jobs/"+id));setOffset(0);}
     catch(e){setError((e as Error).message);}
   }
@@ -124,7 +127,8 @@ export function BmsPage() {
     catch(e){setError((e as Error).message);}
   }
   return <div className="bms-page">
-    <div className="page-heading"><div><div className="eyebrow">BMS WORKSPACE</div><h1>BMS diagnostics</h1><p>BE project commands, clear responses, and a saved record of every request.</p></div><ShieldCheck size={30}/></div>
+    <WorkspaceHero icon={ShieldCheck} art="board" title="BMS diagnostics"
+      description="Select a BMS, run a diagnostic request, and inspect its response and request history." />
     <div className={"bms-connection "+(ready?"ready":"")}><Activity size={18}/><strong>{mode}</strong><span>ESP32 + TJA1042 · 500 kbit/s · TX25 / RX26</span></div>
     {error && <div className="error-banner" role="alert">{error}</div>}
     {catalog?.error && <div className="error-banner" role="alert">{catalog.error}</div>}

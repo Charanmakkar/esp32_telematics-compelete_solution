@@ -1,0 +1,116 @@
+{
+  "verified_utc": "2026-12-02T18:07:06+00:00",
+  "gateway": {
+    "gateway": "ESP32_001",
+    "status": "confirmed",
+    "partition": "ota_1",
+    "version": "1.1.31",
+    "build": "ba05dcf929f6",
+    "image_sha256": "235b7bc96a22ec27cdd41f2679843b8d949969348306b8c8857efe67ae3d3f3c"
+  },
+  "release_target": {
+    "instance": 1,
+    "can_request": "0x7E4",
+    "can_response": "0x7EC",
+    "bitrate": 500000
+  },
+  "old_gateway_check": {
+    "diagnostic_protocol": 3,
+    "status": "failed",
+    "job": "f0bb74fd-b625-4826-a238-270895f2bac7",
+    "message": "Target check stopped before reset or erase. CAN transmission failed. Check TXD wiring, STB, power, termination and an acknowledging node. No request retry was sent.",
+    "listen_only_restored": true
+  },
+  "new_gateway_check": {
+    "diagnostic_protocol": 4,
+    "job": "54f0fbf9-1080-40e0-ae65-487f839c96f1",
+    "mode": "application",
+    "operations": [
+      "wake_bms",
+      "read_run_mode",
+      "close"
+    ],
+    "pcan_wake_used": false
+  },
+  "calibration": {
+    "job": "885ffd21-b621-4f63-9af5-32d16b7a7767",
+    "filename": "hva_cal.hex",
+    "status": "completed",
+    "acknowledged_blocks": 64,
+    "acknowledged_bytes": 65536,
+    "crc32": "F8EDD468",
+    "mode": "application",
+    "listen_only_restored": true,
+    "duration_seconds": 96.7
+  },
+  "dashboard": {
+    "intermediate_acknowledged_byte_samples": [
+      0,
+      7168,
+      13312,
+      19456,
+      25600,
+      32768,
+      39936,
+      48128,
+      54272,
+      60416
+    ],
+    "live_exchange_visible": true,
+    "transfer_reattached_after_reload": true,
+    "operator_activity_verified": true
+  },
+  "previous_gateway_programming": {
+    "version": "1.1.25",
+    "application": {
+      "job": "db7c922a-f7ad-4b81-b33f-4fd9b337d152",
+      "filename": "abs_app.hex",
+      "image_version": "6.4.2",
+      "size_bytes": 917504,
+      "crc32": "08041902",
+      "acknowledged_blocks": 896,
+      "duration_seconds": 1046.4,
+      "application_mode": true,
+      "listen_only_restored": true
+    },
+    "calibration": {
+      "job": "d6bfbe91-8b21-42a7-b177-48195d34b0db",
+      "filename": "hva_cal.hex",
+      "image_version": "6.4.2",
+      "size_bytes": 65536,
+      "crc32": "F8EDD468",
+      "acknowledged_blocks": 64,
+      "duration_seconds": 93.5,
+      "application_mode": true,
+      "listen_only_restored": true
+    }
+  },
+  "software_tests": {
+    "backend_passed": 130,
+    "frontend_passed": 61,
+    "firmware_host": "passed",
+    "esp_idf_builds": [
+      "root",
+      "standalone"
+    ],
+    "browser_widths": [
+      320,
+      390,
+      1440
+    ],
+    "container_startup": "not tested; Docker unavailable"
+  },
+  "final_release": {
+    "gateway": "ESP32_001",
+    "status": "confirmed",
+    "partition": "ota_0",
+    "version": "1.1.32",
+    "build": "8b34cb30a70c",
+    "image_sha256": "2c8cb2d14a61cf4dd6b005849f25c1af11b40d05267f5c03f39e4f30ff298e52",
+    "check_job": "f305841a-499b-41e7-9761-071bc0b8ab96",
+    "mode": "application",
+    "listen_only_restored": true,
+    "production_guide_chapters_verified": 27,
+    "component_selector_after_reload": "frontend regression passed"
+  }
+}

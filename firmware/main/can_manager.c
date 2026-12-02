@@ -170,18 +170,18 @@ bool can_manager_send_periodic(unsigned index)
     return ok;
 }
 
-bool can_manager_send(uint32_t id, const uint8_t data[8])
+static bool send_diagnostic_frame(uint32_t id, const uint8_t data[8], bool single_shot)
 {
-    if (!driver_lock || !nav_diag_tx_allowed(id)) { return false; }
+    if (!driver_lock) { return false; }
     xSemaphoreTake(driver_lock, portMAX_DELAY);
     twai_status_info_t status = {0};
     /* Normal CAN arbitration/retransmission, bounded by the diagnostic deadline.
        A failed transfer is stopped when the manager restores listen-only. */
-    twai_message_t frame = {.identifier=id, .data_length_code=8};
+    twai_message_t frame = {.identifier=id, .data_length_code=8, .ss=single_shot};
     memcpy(frame.data, data, 8);
     uint32_t alerts = 0;
     if (driver_ready) { (void)twai_read_alerts(&alerts, 0); }
-    bool ok = driver_ready && normal_mode && twai_get_status_info(&status) == ESP_OK &&
+    bool ok = driver_ready && normal_mode && diagnostic_requested && twai_get_status_info(&status) == ESP_OK &&
         status.state == TWAI_STATE_RUNNING && twai_transmit(&frame, pdMS_TO_TICKS(20)) == ESP_OK;
     if (ok) {
         ok = twai_read_alerts(&alerts, pdMS_TO_TICKS(100)) == ESP_OK &&
@@ -190,6 +190,18 @@ bool can_manager_send(uint32_t id, const uint8_t data[8])
     if (ok) { ++tx_frames; }
     xSemaphoreGive(driver_lock);
     return ok;
+}
+
+bool can_manager_send(uint32_t id, const uint8_t data[8])
+{
+    return nav_diag_tx_allowed(id) && send_diagnostic_frame(id, data, false);
+}
+
+bool can_manager_send_bms_wake(void)
+{
+    /* The ABS HV network-management heartbeat has a fixed ID, DLC and payload. */
+    static const uint8_t network_management[8] = {0x84};
+    return send_diagnostic_frame(0x584, network_management, true);
 }
 
 void can_manager_stats(char *json, size_t capacity)
@@ -205,7 +217,7 @@ void can_manager_stats(char *json, size_t capacity)
         ",\"arb_lost\":%" PRIu32 ",\"tx_failed\":%" PRIu32 ",\"tx_frames\":%" PRIu32
         ",\"rx_error_counter\":%" PRIu32 ",\"tx_error_counter\":%" PRIu32
         ",\"controller_state\":%d,\"mode\":\"%s\",\"mode_changes\":%" PRIu32
-        ",\"mode_switch_drops\":%" PRIu32 ",\"diag_supported\":true,\"diag_version\":3"
+        ",\"mode_switch_drops\":%" PRIu32 ",\"diag_supported\":true,\"diag_version\":4"
         ",\"sw_version\":\"%s\",\"sw_build\":\"%s\"",
         app_uptime_ms(), rx_total, rx_bytes, standard_frames, extended_frames, rtr_frames, bits_min, bits_max,
         s.rx_missed_count+accumulated.rx_missed_count, s.rx_overrun_count+accumulated.rx_overrun_count,
@@ -356,7 +368,7 @@ esp_err_t can_manager_start(void)
     ESP_LOGI("can", "Listen-only classic CAN 500 kbit/s TX=25 RX=26; accepting all IDs");
     char elf_sha[17];
     esp_app_get_elf_sha256(elf_sha, sizeof(elf_sha));
-    ESP_LOGI("can", "CAN_BUILD SW_VERSION=%s BUILD=%s diag_version=3 ELF=%s; serial CAN ID/data enabled",
+    ESP_LOGI("can", "CAN_BUILD SW_VERSION=%s BUILD=%s diag_version=4 ELF=%s; serial CAN ID/data enabled",
              SW_VERSION, SW_BUILD_ID, elf_sha);
     return ESP_OK;
 }

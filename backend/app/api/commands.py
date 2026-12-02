@@ -17,6 +17,7 @@ async def submit(body: CommandRequest, request: Request):
     import asyncio
 
     user, _ = await asyncio.to_thread(authenticate, request, mutation=True, admin=True)
+    request.state.activity_details = body.model_dump()
     if user.must_change_password:
         raise HTTPException(403, "Change the initial password before issuing commands")
     rt = request.app.state.runtime

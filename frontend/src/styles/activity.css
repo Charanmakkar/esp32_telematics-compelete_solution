@@ -1,0 +1,40 @@
+.activity-page { display: grid; gap: 20px; min-width: 0; }
+.activity-panel { padding: clamp(16px, 2.4vw, 30px); min-width: 0; }
+.activity-heading, .activity-heading > div, .activity-filters, .activity-pager, .activity-actor {
+  display: flex; align-items: center; gap: 10px;
+}
+.activity-heading { justify-content: space-between; flex-wrap: wrap; }
+.activity-heading > div > svg { color: var(--cyan); }
+.activity-heading h2 { margin: 0; font-size: 1.15rem; }
+.activity-filters { flex-wrap: wrap; align-items: end; margin: 20px 0; }
+.activity-filters label { display: grid; gap: 6px; font-size: .8rem; color: var(--text-secondary); }
+.activity-filters :is(input, select) {
+  background: var(--surface-muted); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; color: var(--text-primary); font: inherit; min-height: 36px;
+}
+.activity-message { padding: 25px 10px; text-align: center; color: var(--text-secondary); }
+.activity-table-wrap { overflow-x: auto; }
+.activity-table { border-collapse: collapse; width: 100%; text-align: left; font-size: .85rem; }
+.activity-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.activity-table th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; background: var(--surface-muted); }
+.activity-table :is(th, td) { border-bottom: 1px solid var(--border); padding: 11px 12px; vertical-align: top; }
+.activity-table strong { font-weight: 600; }
+.activity-table small { display: block; padding-top: 4px; color: var(--text-secondary); font-size: .75rem; }
+.activity-actor { overflow-wrap: anywhere; gap: 6px; }
+.activity-actor svg { color: var(--text-muted); flex-shrink: 0; }
+.activity-table td:last-child { max-width: 22rem; overflow-wrap: anywhere; }
+.activity-table summary { cursor: pointer; color: var(--cyan); }
+.activity-table dl { padding: 8px 0; margin: 0; }
+.activity-table dl div { display: grid; grid-template-columns: max-content 1fr; gap: 8px; padding: 3px 0; }
+.activity-table dt { color: var(--text-secondary); }
+.activity-table dd { margin: 0; }
+.activity-status { display: inline-block; background: var(--surface-muted); border: 1px solid var(--border);
+  color: var(--text-secondary); padding: 3px 8px; border-radius: 12px; font-size: .75rem; white-space: nowrap; }
+.activity-status:is([data-status="failed"], [data-status="rejected"], [data-status="unconfirmed"]) { color: var(--amber); }
+.activity-status:is([data-status="completed"], [data-status="applied"], [data-status="confirmed"]) { color: var(--green); }
+.activity-pager { justify-content: flex-end; margin-top: 16px; }
+.activity-pager > span { color: var(--text-secondary); font-size: .8rem; margin-right: auto; }
+@media (max-width: 600px) {
+  .activity-filters label { width: 100%; }
+  .activity-table { min-width: 640px; }
+}

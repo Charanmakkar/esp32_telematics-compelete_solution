@@ -18,5 +18,6 @@ list(FILTER NAV_VERSION_INPUTS EXCLUDE REGEX "(__pycache__|/test/|sw_version\\.(
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${NAV_VERSION_INPUTS}
     "${NAV_ROOT}/version.json" "${NAV_ROOT}/frontend/package.json"
     "${NAV_ROOT}/frontend/package-lock.json" "${NAV_ROOT}/frontend/vite.config.ts"
+    "${NAV_ROOT}/frontend/guide-plugin.ts"
     "${NAV_ROOT}/frontend/tsconfig.json" "${NAV_ROOT}/backend/requirements.txt"
     "${NAV_ROOT}/sdkconfig.defaults" "${NAV_ROOT}/firmware/sdkconfig.defaults")

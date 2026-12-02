@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Activity,
+  BatteryCharging,
   BookOpen,
   ChevronDown,
   ChevronRight,
-  CircleHelp,
   Cpu,
-  Gauge,
+  History,
+  FileCode2,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -23,6 +24,19 @@ import { useTelemetry } from "../hooks/useTelemetry";
 import { documentationUrl } from "../services/api";
 import { StatusBadge } from "./StatusBadge";
 import { SoftwareVersion } from "./SoftwareVersion";
+import { ActivityRecorder, recordInteraction } from "./ActivityRecorder";
+
+const pageNames: Record<string, string> = {
+  "/": "Overview",
+  "/controls": "Device controls",
+  "/can": "CAN data",
+  "/bms": "BMS diagnostics",
+  "/ota": "OTA over Wi-Fi",
+  "/ota-bms": "OTA-BMS",
+  "/account": "Account security",
+  "/activity": "Activity log",
+  "/guide": "Project guide",
+};
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
@@ -41,27 +55,35 @@ export function Brand({ compact = false }: { compact?: boolean }) {
 }
 export function Layout() {
   const { user, logout } = useAuth();
-  const { deviceId, devices, selectDevice, connection, health } =
+  const { deviceId, devices, selectDevice, connection } =
     useTelemetry();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    closeButton.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
   const [light, setLight] = useState(
     () => localStorage.getItem("navsphere-theme") === "light",
   );
   const [logoutError, setLogoutError] = useState("");
   const location = useLocation();
   const analytics = location.pathname.startsWith("/analytics");
-  const section = location.pathname === "/bms" ? "BMS diagnostics" : location.pathname === "/can" ? "CAN data" : analytics
-    ? "Channel analytics"
-    : location.pathname === "/controls"
-      ? "Device controls"
-      : location.pathname === "/ota" ? "OTA over Wi-Fi"
-      : location.pathname === "/account"
-        ? "Account security"
-        : "Overview";
+  const section = analytics ? "Channel analytics" : pageNames[location.pathname] ?? "Overview";
   function theme() {
     const next = !light;
     setLight(next);
     localStorage.setItem("navsphere-theme", next ? "light" : "dark");
+    void recordInteraction("theme_changed", { theme: next ? "light" : "dark" });
   }
   async function signOut() {
     try {
@@ -72,6 +94,7 @@ export function Layout() {
   }
   return (
     <div className={`app-shell ${light ? "light" : ""}`}>
+      <ActivityRecorder />
       {mobileOpen && (
         <button
           className="sidebar-scrim"
@@ -79,28 +102,17 @@ export function Layout() {
           onClick={() => setMobileOpen(false)}
         />
       )}
-      <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
+      <aside id="workspace-navigation" className={`sidebar ${mobileOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
           <Brand />
           <button
+            ref={closeButton}
             className="icon-button mobile-only"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
           >
             <X size={19} />
           </button>
-        </div>
-        <div className="workspace-label">
-          WORKSPACE <span>LOCAL NETWORK</span>
-        </div>
-        <div className="workspace-card">
-          <span className="workspace-icon">
-            <Cpu size={20} />
-          </span>
-          <div>
-            <strong>Device workspace</strong>
-            <small>ESP32 telemetry platform</small>
-          </div>
         </div>
         <div className="nav-label">MONITOR</div>
         <nav aria-label="Main navigation" onClick={() => setMobileOpen(false)}>
@@ -133,40 +145,22 @@ export function Layout() {
             <span>Account & security</span>
           </NavLink>
           <NavLink to="/ota"><Radio size={18} /><span>OTA over Wi-Fi</span></NavLink>
-          <a href={documentationUrl} target="_blank" rel="noreferrer">
-            <BookOpen size={18} />
+          <NavLink to="/ota-bms"><BatteryCharging size={18} /><span>OTA-BMS</span></NavLink>
+          <NavLink to="/activity"><History size={18} /><span>Activity log</span></NavLink>
+          <NavLink to="/guide"><BookOpen size={18} /><span>Project guide</span></NavLink>
+          <a href={documentationUrl} target="_blank" rel="noreferrer" onClick={() => recordInteraction("api_docs_opened")}>
+            <FileCode2 size={18} />
             <span>API documentation</span>
             <ChevronRight size={15} />
           </a>
         </nav>
         <div className="sidebar-bottom">
-          <div className="edge-card">
-            <div>
-              <span
-                className={`status-dot ${health?.mqtt_connected ? "online" : ""}`}
-              />{" "}
-              LOCAL EDGE NETWORK
-            </div>
-            <strong>360° visibility.</strong>
-            <p>Your signals, in one clear view.</p>
-            <Gauge className="edge-watermark" size={64} />
-          </div>
-          <button
-            className="help-link"
-            onClick={() =>
-              window.open(documentationUrl, "_blank", "noopener,noreferrer")
-            }
-          >
-            <CircleHelp size={17} />
-            Documentation & support
-            <ChevronRight size={14} />
-          </button>
           <div className="user-card">
             <span className="avatar">
               {user?.username.slice(0, 2).toUpperCase()}
             </span>
             <div>
-              <strong>{user?.username}</strong>
+              <strong title={user?.username}>{user?.username}</strong>
               <small>
                 {user?.role === "admin" ? "Administrator" : "Viewer"}
               </small>
@@ -190,8 +184,11 @@ export function Layout() {
         <header className="topbar">
           <div className="breadcrumb">
             <button
+              ref={menuButton}
               className="icon-button mobile-only"
               aria-label="Open navigation"
+              aria-expanded={mobileOpen}
+              aria-controls="workspace-navigation"
               onClick={() => setMobileOpen(true)}
             >
               <Menu size={21} />
@@ -225,36 +222,35 @@ export function Layout() {
         </header>
         <main className="page-content">
           <div className="page-toolbar">
-            <span className="eyebrow">
-              <span className="cyan-line" /> NAVSPHERE / TELEMETRY
-            </span>
-            <label className="device-picker">
-              <Cpu size={15} />
-              <select
-                aria-label="Select device"
-                value={deviceId}
-                onChange={(event) => selectDevice(event.target.value)}
-              >
-                {devices.length ? (
-                  devices.map((device) => (
-                    <option key={device.device_id} value={device.device_id}>
-                      {device.device_id}
-                    </option>
-                  ))
-                ) : (
-                  <option value="ESP32_001">ESP32_001</option>
-                )}
-              </select>
-              <ChevronDown size={14} />
-            </label>
+            <div className="toolbar-device">
+              <span className="toolbar-label">Selected device</span>
+              <label className="device-picker">
+                <Cpu size={15} />
+                <select
+                  aria-label="Select device"
+                  value={deviceId}
+                  onChange={(event) => selectDevice(event.target.value)}
+                >
+                  {devices.length ? (
+                    devices.map((device) => (
+                      <option key={device.device_id} value={device.device_id}>
+                        {device.device_id}
+                      </option>
+                    ))
+                  ) : (
+                    <option value="ESP32_001">ESP32_001</option>
+                  )}
+                </select>
+                <ChevronDown size={14} />
+              </label>
+            </div>
+            <SoftwareVersion deviceId={deviceId} />
           </div>
-          <SoftwareVersion deviceId={deviceId} />
           <Outlet />
         </main>
         <footer className="app-footer">
           <span>
-            NavSphere <span className="footer-separator">/</span> 360°
-            Visibility and Comprehensive Tracking
+            NavSphere <span className="footer-separator">/</span> {section}
           </span>
           <span>
             All timestamps shown in local time{" "}

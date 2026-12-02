@@ -82,6 +82,7 @@ def authenticate(request: Request, mutation: bool = False, admin: bool = False):
             origin = request.headers.get("origin")
             if origin and origin not in request.app.state.runtime.settings.origins:
                 raise HTTPException(403, "Origin is not allowed")
+            request.state.activity_actor = user.username
         if admin and user.role != "admin":
             raise HTTPException(403, "Administrator role required")
         return user, session

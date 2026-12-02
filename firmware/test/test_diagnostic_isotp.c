@@ -56,6 +56,9 @@ int main(void)
     nav_isotp_poll(&s,5000000);assert(s.error);
     assert(!nav_isotp_start(&s,read,0,0,5000,send,NULL));
     assert(nav_diag_tx_allowed(0x7E4) && nav_diag_pair_allowed(0x7E4,0x7EC));
+    assert(nav_diag_wake_pair_allowed(0x7E4,0x7EC) && !nav_diag_wake_pair_allowed(0x641,0x651));
+    assert(!nav_diag_wake_pair_allowed(0x7DF,0x7EC) && !nav_diag_wake_pair_allowed(0x641,0x653));
+    assert(!nav_diag_tx_allowed(0x584));
     assert(nav_diag_pair_allowed(0x640,0x650) && nav_diag_pair_allowed(0x7DF,0x7EC));
     assert(!nav_diag_pair_allowed(0x7E4,0x7F4) && !nav_diag_pair_allowed(0x640,0x7EC));
     assert(!nav_diag_tx_allowed(0x100) && !nav_diag_tx_allowed(0x7EC));

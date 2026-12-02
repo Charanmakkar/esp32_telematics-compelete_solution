@@ -1,7 +1,7 @@
 {
-  "sw_version": "1.1.25",
-  "sw_build": "790080df836e",
-  "version_prepared_at_utc": "2026-12-02T14:25:20+00:00",
+  "sw_version": "1.1.32",
+  "sw_build": "8b34cb30a70c",
+  "version_prepared_at_utc": "2026-12-02T18:07:08+00:00",
   "target": "esp32",
   "module": "ESP32S-WROOM",
   "esp_idf": "6.0.2",
@@ -30,9 +30,14 @@
       "maximum_payload_bytes": 4095,
       "temporary_normal_mode": true,
       "request_ids": "0x640-0x64F, 0x7E4, 0x7DF",
-      "protocol_version": 3,
+      "protocol_version": 4,
       "be_request_id": "0x7E4",
       "be_response_id": "0x7EC",
+      "network_wake": {
+        "id": "0x584",
+        "payload_hex": "8400000000000000",
+        "maximum_frames": 4
+      },
       "tester_present_burst": {
         "count": 20,
         "interval_ms": 100
@@ -56,7 +61,7 @@
     "ota_0": "0x10000",
     "ota_1": "0x200000",
     "initial_usb_migration_required": true,
-    "hardware_ota_verified": false
+    "hardware_ota_verified": true
   },
   "nvs_offset": "0x9000",
   "nvs_included": false,
@@ -76,9 +81,9 @@
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     },
     "navsphere.bin": {
-      "bytes": 1038608,
-      "sha256": "2022d8f028802b4ad94c74ad4b3df6a7f837a12d5faa9b09cd2a3b973f88d305"
+      "bytes": 1039040,
+      "sha256": "4c877b55eb46aecf29cc148d9449c103ca2991a8ff2a68fe0a1a8e4026c05b12"
     }
   },
-  "packaged_at_utc": "2026-12-02T15:56:10.297731+00:00"
+  "packaged_at_utc": "2026-12-02T18:14:59.744491+00:00"
 }

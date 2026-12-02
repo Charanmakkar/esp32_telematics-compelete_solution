@@ -20,6 +20,7 @@ typedef struct {
     uint64_t expires;
     size_t length;
     bool close;
+    bool wake;
     bool expect_response;
     unsigned repeat;
     uint8_t data[NAV_ISOTP_MAX];
@@ -76,6 +77,7 @@ static void accept_request(void)
     strcpy(r->id,string(root,"id")); strcpy(r->lease,string(root,"lease"));
     r->expires = (uint64_t)expires_value;
     r->close = !strcmp(string(root,"op"),"close");
+    r->wake = !strcmp(string(root,"op"),"wake_bms");
     cJSON *expect = cJSON_GetObjectItemCaseSensitive(root,"expect_response");
     r->expect_response = !cJSON_IsFalse(expect);
     r->repeat = cJSON_HasObjectItem(root,"repeat") ? (unsigned)number(root,"repeat") : 1;
@@ -84,7 +86,10 @@ static void accept_request(void)
     r->timeout = (uint32_t)number(root,"timeout_ms");
     const char *hex = string(root,"data");
     r->length = strlen(hex)/2;
-    bool valid = r->close || (!strcmp(string(root,"op"),"request") &&
+    bool valid_wake = r->wake && nav_diag_wake_pair_allowed(r->tx_id, r->rx_id) &&
+        cJSON_IsString(cJSON_GetObjectItemCaseSensitive(root,"data")) && hex[0]=='\0' &&
+        !r->expect_response && r->repeat==1 && r->timeout==5000;
+    bool valid = r->close || valid_wake || (!strcmp(string(root,"op"),"request") &&
         nav_diag_pair_allowed(r->tx_id,r->rx_id) && r->timeout>=100 && r->timeout<=60000 &&
         strlen(hex)%2==0 && r->length>0 && r->length<=NAV_ISOTP_MAX);
     for (size_t i=0; valid && !r->close && i<r->length; ++i) {
@@ -92,7 +97,7 @@ static void accept_request(void)
         if(a<0 || b<0) valid=false; else r->data[i]=(uint8_t)((a<<4)|b);
     }
     /* Repetition is exclusively a bounded TesterPresent burst, never a write retry. */
-    if (!r->close && (!r->repeat || r->repeat>20 ||
+    if (!r->close && !r->wake && (!r->repeat || r->repeat>20 ||
         (r->repeat>1 && (r->expect_response || r->length!=2 || r->data[0]!=0x3E || r->data[1]!=0x80)) ||
         (!r->expect_response && (r->length!=2 ||
          !((r->data[0]==0x3E && r->data[1]==0x80) ||
@@ -176,7 +181,17 @@ static void worker(void *unused)
         else {
             strcpy(lease,r->lease);
             response_id=0; xQueueReset(incoming_frames); frame_overflows=0;
-            if (!r->expect_response) {
+            if (r->wake) {
+                /* A sleeping node may miss the first frame. Bus ACK can come
+                   from another node, so the caller must still read the target. */
+                bool acknowledged = false;
+                for (unsigned pulse = 0; pulse < 4; ++pulse) {
+                    if (!mqtt_manager_is_connected()) { error="MQTT disconnected"; break; }
+                    if (can_manager_send_bms_wake()) acknowledged = true;
+                    if (pulse < 3) vTaskDelay(pdMS_TO_TICKS(1000));
+                }
+                if (!error && !acknowledged) error="No CAN acknowledgement during BMS wake";
+            } else if (!r->expect_response) {
                 for (unsigned index=0; index<r->repeat; ++index) {
                     uint64_t tick=app_uptime_ms();
                     if (!mqtt_manager_is_connected()) { error="MQTT disconnected"; break; }
@@ -204,7 +219,7 @@ static void worker(void *unused)
             }
         }
         if(error) { (void)can_manager_diagnostic_mode(false); lease[0]=0; }
-        respond(r,error,r->close ? NULL : s,started,pending);
+        respond(r,error,r->close || r->wake ? NULL : s,started,pending);
         idle=app_uptime_ms();
         memset(r,0,sizeof(*r)); free(r);
         if(s) memset(s,0,sizeof(*s));

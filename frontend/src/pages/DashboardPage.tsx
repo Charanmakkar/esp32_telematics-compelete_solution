@@ -1,3 +1,4 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useMemo, useState } from "react";
 import {
   Activity,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTelemetry } from "../hooks/useTelemetry";
+import { recordInteraction } from "../services/activity";
 import { StatusBadge } from "../components/StatusBadge";
 import { ChannelCard } from "../components/ChannelCard";
 import {
@@ -68,6 +70,7 @@ export function DashboardPage() {
     [samples, received],
   );
   function toggle(channel: number) {
+    void recordInteraction("channel_toggle", { device_id: deviceId, channel });
     setVisible((current) =>
       current.includes(channel)
         ? current.length > 1
@@ -78,33 +81,26 @@ export function DashboardPage() {
   }
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <div className="heading-row">
-            <h1>Telemetry overview</h1>
-            <StatusBadge
-              state={fresh ? "good" : received ? "warning" : "neutral"}
-            >
-              {fresh
-                ? "Device online"
-                : received
-                  ? "Data stale"
-                  : "Awaiting device"}
-            </StatusBadge>
-          </div>
-          <p>
-            Every signal. Every moment. A clearer view of your connected world.
-          </p>
-        </div>
+      <WorkspaceHero icon={Activity} art="gateway" title="Telemetry overview"
+        description={`Monitor analog channels, output states, and the live connection to ${deviceId}.`}>
+        <StatusBadge
+          state={fresh ? "good" : received ? "warning" : "neutral"}
+        >
+          {fresh
+            ? "Device online"
+            : received
+              ? "Data stale"
+              : "Awaiting device"}
+        </StatusBadge>
         <button
           className="button secondary"
-          onClick={() => void refresh()}
+          onClick={() => { void recordInteraction("refresh_view", { device_id: deviceId }); void refresh(); }}
           disabled={loading}
         >
           <RefreshCw size={15} className={loading ? "spinning" : ""} />
           Refresh status
         </button>
-      </div>
+      </WorkspaceHero>
       {error && (
         <div className="notice warning" role="alert">
           <TriangleAlert size={17} />

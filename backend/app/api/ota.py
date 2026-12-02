@@ -44,6 +44,7 @@ async def upload(request: Request, device_id: str, filename: str = Query(max_len
         if len(data) + len(chunk) > MAX_UPLOAD:
             raise HTTPException(413, "Upload exceeds 6 MiB")
         data.extend(chunk)
+    request.state.activity_details = {"upload_bytes": len(data)}
     try:
         return request.app.state.runtime.ota.prepare(device_id, filename, bytes(data))
     except ValueError as exc:
@@ -59,6 +60,7 @@ class StartRequest(BaseModel):
 @router.post("/start", dependencies=[Depends(csrf_header)])
 def start(body: StartRequest, request: Request):
     user = administrator(request)
+    request.state.activity_details = {"device_id": body.device_id}
     try:
         return request.app.state.runtime.ota.begin(body.device_id, body.upload_id, user.username)
     except ValueError as exc:

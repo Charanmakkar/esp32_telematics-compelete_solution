@@ -9,11 +9,12 @@ from fastapi.security import APIKeyCookie
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse
 
-from app.api import auth, bms, can, can_tx, commands, devices, health, ota, telemetry
+from app.api import activity, auth, bms, can, can_tx, commands, devices, health, ota, telemetry
 from app.core.config import Settings
 from app.core.logging import configure_logging
 from app.core.security import COOKIE_NAME, authenticate
 from app.schemas.telemetry import Telemetry
+from app.services.activity import OPERATIONS, record_operation
 from app.services.telemetry_service import Runtime
 
 cookie_scheme = APIKeyCookie(name=COOKIE_NAME, auto_error=False)
@@ -52,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["Content-Type", "X-CSRF-Token"],
     )
     for router in (
+        activity.router,
         auth.router,
         commands.router,
         devices.router,
@@ -71,7 +73,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def security_headers(request, call_next):
-        response = await call_next(request)
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+        finally:
+            if request.method == "POST":
+                route = getattr(request.scope.get("route"), "path", "")
+                operation = OPERATIONS.get(route.removeprefix("/api/v1"))
+                if operation:
+                    await asyncio.to_thread(record_operation, request, operation, status)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "same-origin"

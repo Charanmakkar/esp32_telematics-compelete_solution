@@ -1,3 +1,4 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -67,18 +68,13 @@ export function ControlsPage() {
   const online = !!device?.online && !!health?.mqtt_connected;
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <div className="heading-row">
-            <h1>Device controls</h1>
-            <StatusBadge state="neutral">
-              <ShieldCheck size={12} />
-              Admin access
-            </StatusBadge>
-          </div>
-          <p>Two independent controls, with acknowledgement from the device.</p>
-        </div>
-      </div>
+      <WorkspaceHero icon={Power} art="gateway" title="Device controls"
+        description="Switch the two GPIO outputs and check the acknowledgement from the ESP32.">
+        <StatusBadge state="neutral">
+          <ShieldCheck size={12} />
+          {canControl ? "Admin access" : "Read-only access"}
+        </StatusBadge>
+      </WorkspaceHero>
       <div className="notice info">
         <LockKeyhole size={18} />
         <span>

@@ -1,4 +1,5 @@
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { Radio } from "lucide-react";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import { TelemetryProvider } from "./hooks/useTelemetry";
@@ -11,6 +12,12 @@ import { AccountPage } from "./pages/AccountPage";
 import { CanPage } from "./pages/CanPage";
 import { BmsPage } from "./pages/BmsPage";
 import { OtaPage } from "./pages/OtaPage";
+import { OtaBmsPage } from "./pages/OtaBmsPage";
+import { ActivityPage } from "./pages/ActivityPage";
+
+const ProjectGuidePage = lazy(() => import("./pages/ProjectGuidePage").then(
+  ({ ProjectGuidePage }) => ({ default: ProjectGuidePage }),
+));
 
 function Protected() {
   const { user, loading } = useAuth();
@@ -43,7 +50,10 @@ export function App() {
             <Route path="can" element={<CanPage />} />
             <Route path="bms" element={<BmsPage />} />
             <Route path="ota" element={<OtaPage />} />
+            <Route path="ota-bms" element={<OtaBmsPage />} />
             <Route path="account" element={<AccountPage />} />
+            <Route path="activity" element={<ActivityPage />} />
+            <Route path="guide" element={<Suspense fallback={<p role="status">Loading project guide…</p>}><ProjectGuidePage /></Suspense>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

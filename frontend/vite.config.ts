@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { projectGuide } from "./guide-plugin";
 import { SW_VERSION, SW_BUILD_ID } from "./src/sw_version";
 
 export default defineConfig({
-  plugins: [react(), {
+  plugins: [react(), projectGuide(), {
     name: "software-version",
     generateBundle() {
       this.emitFile({ type: "asset", fileName: "sw-version.json",

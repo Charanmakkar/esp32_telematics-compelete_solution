@@ -1,6 +1,6 @@
 # NavSphere
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+Open **Project guide** in the dashboard for setup, operation and engineering references. The [dashboard guide](docs/DASHBOARD_GUIDE.md) covers BMS updates, instance selection, live progress, activity history and recovery. See the [release record](docs/RELEASE_STATUS.md) for hardware verification.
 
 **360° Visibility and Comprehensive Tracking**
 
@@ -156,6 +156,8 @@ and mode requests. The current BMS uses `0x7E4 → 0x7EC`; migration scripts sel
 their required current or legacy address automatically. The page provides
 confirmation for state changes, decoded/raw responses and saved job history.
 Diagnostic transmission is enabled during its job and returns to listen-only afterward. Periodic TX is a separate, mutually exclusive control. Optional replacement images go in `bms_images`.
+
+For a release application or calibration, open **OTA-BMS**. The [programming instructions](docs/DASHBOARD_GUIDE.md) cover wake, target check, image validation and live acknowledged bytes. Both release images were programmed and verified on instance 1 on 2 December 2026. The [BMS report](docs/development/BE_CLIENT_IMPLEMENTATION.md) records their sizes, durations and checksums.
 
 Historical verification on 18 November: firmware was flashed on COM3; 75 backend and 27 frontend tests,
 firmware host tests and builds passed. All 44 workflows and six programming

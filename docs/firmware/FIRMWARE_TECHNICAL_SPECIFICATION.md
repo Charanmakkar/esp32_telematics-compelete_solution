@@ -1,6 +1,6 @@
 # NavSphere firmware technical specification
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+Diagnostic protocol v4 adds the fixed ABS HV network wake inside an exclusive diagnostic lease. The gateway attempts four single-shot standard CAN frames on ID `0x584` with payload `84 00 00 00 00 00 00 00` at approximately one-second intervals. The backend then reads the selected target's run mode. The operation is restricted to the release's physical request/response pair (`0x7E4`, `0x7EC`). Close, disconnect and idle-timeout handling return the gateway to listen-only. See the [BMS workflow](../development/BE_CLIENT_IMPLEMENTATION.md) and [hardware verification](../RELEASE_STATUS.md).
 
 The supplied project was an ESP-IDF CMake skeleton with an empty `app_main()`.
 It had no Wi-Fi code, target selection, pin map, SDK version or credentials.

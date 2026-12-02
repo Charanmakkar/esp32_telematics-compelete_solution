@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="970" viewBox="0 0 1460 970" role="img" aria-labelledby="title description">
+  <title id="title">NavSphere ESP32 telematics circuit</title>
+  <desc id="description">Bench wiring for an ESP32-WROOM development board, six ADC1 signals, Control A on GPIO2, Control B on GPIO4, and a TJA1042/3 CAN transceiver. A separate drawing illustrates termination at both ends of a 500 kbit/s Classic CAN bus.</desc>
+  <defs>
+    <style>
+      text { font: 16px "Segoe UI", Arial, sans-serif; fill: #182a3c; }
+      .title { font-size: 42px; font-weight: 700; letter-spacing: -1px; }
+      .subtitle { font-size: 20px; fill: #455b70; }
+      .section { font-size: 20px; font-weight: 700; }
+      .device { font-size: 21px; font-weight: 700; }
+      .label { font-weight: 650; }
+      .mono, .mono text { font: 600 16px Consolas, "Courier New", monospace; }
+      .small { font-size: 14px; fill: #40556b; }
+      .caption { font-size: 16px; fill: #40556b; }
+      .adc-text text { fill: #066e65; }
+      .can-text { fill: #1757a4; }
+      .power-text { fill: #934419; }
+      .panel { fill: #fff; stroke: #cbd7e3; stroke-width: 1.5; }
+      .part { fill: #f5f8fc; stroke: #4c6278; stroke-width: 2; }
+      .rule { stroke: #cbd7e3; stroke-width: 1.4; }
+      .wire { fill: none; stroke: #344b61; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .adc { stroke: #087d75; }
+      .can { stroke: #2166b6; }
+      .power { stroke: #aa5630; }
+      .control { stroke: #694398; }
+      .can-junction { fill: #2166b6; }
+    </style>
+    <g id="ground" class="wire">
+      <path d="M0 0v8m-11 0h22m-7 5h-8m2 5h4"/>
+    </g>
+    <g id="power-port" class="wire power">
+      <path d="M-9 0H9"/>
+    </g>
+    <g id="arrow" fill="currentColor">
+      <path d="M0-5 9 0 0 5Z"/>
+    </g>
+    <g id="termination" class="wire">
+      <path d="M0 0v15l-6 3.5 12 5-12 5 12 5-12 5 12 5-6 3.5v17"/>
+    </g>
+  </defs>
+
+  <rect width="1460" height="970" fill="#eef3f8"/>
+  <text x="46" y="64" class="title">NavSphere ESP32 telematics circuit</text>
+  <text x="48" y="98" class="subtitle">Bench wiring for six analog inputs, two active-high outputs and Classic CAN</text>
+
+  <rect x="40" y="127" width="1380" height="511" rx="15" class="panel"/>
+  <text x="68" y="164" class="section">Board connections</text>
+
+  <!-- Development board power and CAN transceiver rails -->
+  <g id="power-connections">
+    <path d="M482 213v50" class="wire power"/>
+    <use href="#power-port" x="482" y="213"/>
+    <text x="482" y="199" text-anchor="middle" class="label power-text">USB 5 V</text>
+    <text x="494" y="249" class="small">USB port</text>
+
+    <path d="M610 263v-39h275v39" class="wire power"/>
+    <text x="749" y="211" text-anchor="middle" class="label power-text">3.3 V logic supply</text>
+    <text x="622" y="250" class="small">3V3</text>
+    <text x="897" y="250" class="small">5 · VIO</text>
+
+    <path d="M1030 213v50" class="wire power"/>
+    <use href="#power-port" x="1030" y="213"/>
+    <text x="1030" y="199" text-anchor="middle" class="label power-text">Regulated +5 V</text>
+    <text x="1042" y="250" class="small">3 · VCC</text>
+  </g>
+
+  <!-- J1 sensor signal connections -->
+  <g id="analog-inputs">
+    <rect x="68" y="263" width="216" height="321" rx="7" class="part"/>
+    <text x="86" y="292" class="device">J1 · Analog inputs</text>
+    <text x="86" y="314" class="small">Conditioned sensor signals</text>
+    <path d="M69 326H283" class="rule"/>
+    <g class="mono adc-text">
+      <text x="86" y="354">Analog 1</text>
+      <text x="86" y="390">Analog 2</text>
+      <text x="86" y="426">Analog 3</text>
+      <text x="86" y="462">Analog 4</text>
+      <text x="86" y="498">Analog 5</text>
+      <text x="86" y="534">Analog 6</text>
+    </g>
+    <text x="86" y="570" class="mono">Sensor GND</text>
+    <path d="M284 348h114m-114 36h114m-114 36h114m-114 36h114m-114 36h114m-114 36h114" class="wire adc"/>
+    <path d="M284 564h114" class="wire"/>
+  </g>
+
+  <!-- ESP32 GPIO names are board labels, independent of header order -->
+  <g id="esp32-board">
+    <rect x="398" y="263" width="273" height="321" rx="7" class="part"/>
+    <text x="416" y="292" class="device">U1 · ESP32-WROOM</text>
+    <text x="416" y="314" class="small">USB-powered development board</text>
+    <path d="M399 326H670" class="rule"/>
+    <g class="mono">
+      <text x="416" y="354">GPIO32</text>
+      <text x="416" y="390">GPIO33</text>
+      <text x="416" y="426">GPIO34</text>
+      <text x="416" y="462">GPIO35</text>
+      <text x="416" y="498">GPIO36 / VP</text>
+      <text x="416" y="534">GPIO39 / VN</text>
+      <text x="416" y="570">GND</text>
+      <text x="653" y="354" text-anchor="end">GPIO25</text>
+      <text x="653" y="390" text-anchor="end">GPIO26</text>
+      <text x="653" y="506" text-anchor="end">GPIO2 · A</text>
+      <text x="653" y="558" text-anchor="end">GPIO4 · B</text>
+    </g>
+    <text x="534" y="575" text-anchor="middle" class="small">GND</text>
+    <path d="M534 584v6" class="wire"/>
+    <use href="#ground" x="534" y="590"/>
+  </g>
+
+  <!-- TWAI controller logic to and from the CAN transceiver -->
+  <g id="twai-logic">
+    <path d="M671 348h161m-161 36h161" class="wire can"/>
+    <use href="#arrow" x="782" y="348" color="#2166b6"/>
+    <use href="#arrow" transform="translate(721 384) rotate(180)" color="#2166b6"/>
+    <text x="752" y="339" text-anchor="middle" class="small can-text">TWAI TX</text>
+    <text x="752" y="375" text-anchor="middle" class="small can-text">TWAI RX</text>
+  </g>
+
+  <g id="can-transceiver">
+    <rect x="832" y="263" width="250" height="175" rx="7" class="part"/>
+    <text x="850" y="292" class="device">U2 · TJA1042/3</text>
+    <text x="850" y="314" class="small">CAN transceiver with VIO</text>
+    <path d="M833 326H1081" class="rule"/>
+    <g class="mono">
+      <text x="850" y="354">1 · TXD</text>
+      <text x="850" y="390">4 · RXD</text>
+      <text x="1064" y="354" text-anchor="end">CANH · 7</text>
+      <text x="1064" y="390" text-anchor="end">CANL · 6</text>
+    </g>
+    <text x="885" y="425" text-anchor="middle" class="small">2 · GND</text>
+    <text x="1030" y="425" text-anchor="middle" class="small">8 · STB</text>
+    <path d="M885 438v13m145-13v13" class="wire"/>
+    <use href="#ground" x="885" y="451"/>
+    <use href="#ground" x="1030" y="451"/>
+    <text x="1048" y="474" class="small">LOW for normal operation</text>
+  </g>
+
+  <g id="can-bus-connector">
+    <rect x="1220" y="263" width="170" height="175" rx="7" class="part"/>
+    <text x="1238" y="292" class="device">J2 · CAN bus</text>
+    <text x="1238" y="314" class="small">500 kbit/s</text>
+    <path d="M1221 326H1389" class="rule"/>
+    <g class="mono">
+      <text x="1238" y="354">CANH</text>
+      <text x="1238" y="390">CANL</text>
+      <text x="1238" y="426">CAN GND</text>
+    </g>
+    <path d="M1082 348h138m-138 36h138" class="wire can"/>
+    <path d="M1220 420h-44v18" class="wire"/>
+    <use href="#ground" x="1176" y="438"/>
+  </g>
+
+  <!-- Active-high A/B outputs and their example loads -->
+  <g id="control-a" class="wire control">
+    <path d="M671 500h58l4-6 7 12 7-12 7 12 7-12 7 12 4-6h64
+             M836 490v20l18-10z M854 490v20 M854 500h60v13"/>
+    <path d="M849 483l11-11m-1 0h1v5m0 6 11-11m-1 0h1v5"/>
+    <use href="#ground" x="914" y="513"/>
+  </g>
+  <text x="751" y="479" text-anchor="middle" class="small">R1 · 1 kΩ</text>
+  <text x="842" y="528" text-anchor="middle" class="small">D1 · Indicator LED</text>
+
+  <g id="control-b">
+    <path d="M671 552h343" class="wire control"/>
+    <rect x="1014" y="531" width="323" height="42" rx="6" class="part"/>
+    <text x="1175" y="558" text-anchor="middle" class="label">High-impedance 3.3 V logic input</text>
+    <path d="M1280 573v9" class="wire"/>
+    <use href="#ground" x="1280" y="582"/>
+  </g>
+
+  <text x="68" y="626" class="caption">ADC1 effective range at 12 dB: approx. 0.15–2.45 V. Scale higher voltages before the ADC.</text>
+  <text x="830" y="626" class="caption">Join ESP32, sensor, 5 V supply and CAN grounds.</text>
+
+  <!-- Example physical bus; endpoint resistors bridge CANH and CANL -->
+  <rect x="40" y="656" width="1380" height="222" rx="15" class="panel"/>
+  <text x="68" y="693" class="section">CAN bus termination</text>
+  <text x="68" y="721" class="caption">Example node placement with J2 on a short stub and CANH/CANL on a twisted pair.</text>
+  <g id="can-bus-example">
+    <text x="98" y="760" class="mono can-text">CANH</text>
+    <text x="98" y="824" class="mono can-text">CANL</text>
+    <path d="M164 754h1126m-1126 64h1126" class="wire can"/>
+    <use href="#termination" x="164" y="754"/>
+    <use href="#termination" x="1290" y="754"/>
+    <text x="192" y="792" class="mono">120 Ω</text>
+    <text x="1313" y="792" class="mono">120 Ω</text>
+
+    <path d="M354 754v16m38 32v16m324-64v16m38 32v16m324-64v16m38 32v16" class="wire can"/>
+    <g class="can-junction">
+      <circle cx="354" cy="754" r="4"/>
+      <circle cx="392" cy="818" r="4"/>
+      <circle cx="716" cy="754" r="4"/>
+      <circle cx="754" cy="818" r="4"/>
+      <circle cx="1078" cy="754" r="4"/>
+      <circle cx="1116" cy="818" r="4"/>
+    </g>
+    <rect x="302" y="770" width="142" height="32" rx="5" class="part"/>
+    <rect x="650" y="770" width="170" height="32" rx="5" class="part"/>
+    <rect x="1009" y="770" width="176" height="32" rx="5" class="part"/>
+    <text x="373" y="792" text-anchor="middle" class="label">BMS</text>
+    <text x="735" y="792" text-anchor="middle" class="label">J2 · NavSphere</text>
+    <text x="1097" y="792" text-anchor="middle" class="label">PCAN (optional)</text>
+  </g>
+  <text x="68" y="851" class="caption">Use one 120 Ω terminator across CANH and CANL at each physical end. Count any built-in terminator.</text>
+
+  <text x="48" y="916" class="label">Boot strapping</text>
+  <text x="48" y="941" class="caption">GPIO0 stays HIGH at reset for normal boot. GPIO2 stays LOW or floating for serial flashing.</text>
+  <text x="912" y="916" class="label">Pin identification</text>
+  <text x="912" y="941" class="caption">U2 numbers refer to IC pins. Match the labels on your breakout.</text>
+</svg>

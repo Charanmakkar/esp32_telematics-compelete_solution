@@ -1,6 +1,6 @@
 # Compiled ESP32S-WROOM firmware
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+The [manifest](manifest.json) identifies the packaged gateway image and whether the chip confirmed it on the bench. Diagnostic protocol v4 supports the ABS HV network wake and BMS run-mode check. See [dashboard operation](../../docs/DASHBOARD_GUIDE.md) and the [release record](../../docs/RELEASE_STATUS.md).
 
 Built with ESP-IDF 6.0.2 for classic `esp32`, six ADC1 inputs, ControlA on
 GPIO2 and ControlB on GPIO4. CAN uses GPIO25 TX / GPIO26 RX at 500 kbit/s.

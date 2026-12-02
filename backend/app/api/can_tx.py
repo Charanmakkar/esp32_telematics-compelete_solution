@@ -24,6 +24,7 @@ def status(request: Request, device_id: str = "ESP32_001"):
 @router.post("", dependencies=[Depends(csrf_header)])
 def toggle(body: ToggleRequest, request: Request):
     user, _ = authenticate(request, mutation=True, admin=True)
+    request.state.activity_details = body.model_dump()
     if user.must_change_password:
         raise HTTPException(403, "Change the initial password before controlling CAN transmission")
     try:

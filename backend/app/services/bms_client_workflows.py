@@ -59,6 +59,36 @@ def authenticate_bootloader(exchange, key):
         raise ValueError("Bootloader authentication failed; no erase was sent")
 
 
+def verify_programmed_image(exchange, image_kind, expected_crc, pause=time.sleep):
+    mode = None
+    for _ in range(6):
+        # Every UDS message refreshes the bootloader's five-second inactivity timer.
+        pause(6)
+        try:
+            mode = exchange(b"\x22\xf0\x10", timeout=1000)
+        except ValueError as exc:
+            retryable = ("timeout", "timed out", "can transmission failed")
+            if not any(reason in str(exc).lower() for reason in retryable):
+                raise
+            mode = None
+        else:
+            if mode == b"\x62\xf0\x10\x02":
+                break
+            if mode != b"\x62\xf0\x10\x01":
+                raise ValueError("Invalid post-reset BMS run-mode response")
+    if mode is None:
+        raise ValueError("BMS reset was acknowledged, but application mode could not be confirmed")
+
+    checksum_did = b"\xf0\xfe" if image_kind == "cal" else b"\xf0\xff"
+    response = exchange(b"\x22" + checksum_did, timeout=3000)
+    if len(response) != 7 or response[:3] != b"\x62" + checksum_did:
+        raise ValueError("BMS returned an invalid post-reset checksum response")
+    crc = response[3:].hex().upper()
+    if not hmac.compare_digest(crc, expected_crc):
+        raise ValueError(f"Post-reset BMS checksum {crc} differs from expected {expected_crc}")
+    return dict(mode="application" if mode[-1] == 2 else "bootloader", crc32=crc)
+
+
 def program_client_image(
     exchange,
     segments,
@@ -69,6 +99,7 @@ def program_client_image(
     data_only_block_length=False,
     reset_after=True,
     pause=time.sleep,
+    transfer_progress=None,
 ):
     erase, integrity, compatibility = (
         (0x0201, 0x0212, 0x0213) if image_kind == "cal" else (0xFF00, 0x0210, 0x0211)
@@ -117,7 +148,11 @@ def program_client_image(
         chunk = data[offset : offset + block]
         exchange(bytes([0x36, sequence]) + chunk, timeout=10000)
         sequence = (sequence + 1) & 255
-        progress(f"Transferring {offset + len(chunk):,} / {len(data):,} bytes")
+        transferred = offset + len(chunk)
+        if transfer_progress is not None:
+            transfer_progress(transferred, len(data))
+        else:
+            progress(f"Transferring {transferred:,} / {len(data):,} bytes")
     exchange(b"\x37")
     progress("Checking image integrity")
     routine(integrity, verify=True)

@@ -1,3 +1,4 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDownToLine,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTelemetry } from "../hooks/useTelemetry";
+import { recordInteraction } from "../services/activity";
 import { api } from "../services/api";
 import {
   age,
@@ -127,6 +129,7 @@ export function AnalyticsPage() {
       </div>
     );
   function choosePreset(ms: number) {
+    void recordInteraction("history_range", { device_id: deviceId, range_ms: ms });
     setRange(ms);
     setCustom(false);
     setQuery({ start: Date.now() - ms, end: Date.now() });
@@ -144,6 +147,7 @@ export function AnalyticsPage() {
     }
     setMode("history");
     setQuery({ start: from, end: to });
+    void recordInteraction("history_range", { device_id: deviceId, range_ms: to - from });
     setError("");
   }
   function exportCsv() {
@@ -161,6 +165,7 @@ export function AnalyticsPage() {
     link.href = url;
     link.download = `${deviceId}_${key}_${mode}.csv`;
     link.click();
+    void recordInteraction("csv_export", { device_id: deviceId, channel, view: mode, points: data.length });
     URL.revokeObjectURL(url);
   }
   const valid = !!received && !!(received.valid_mask & (1 << (channel - 1)));
@@ -173,23 +178,15 @@ export function AnalyticsPage() {
         <ArrowLeft size={14} />
         Telemetry overview
       </Link>
-      <div className="page-heading">
-        <div>
-          <div className="heading-row">
-            <h1>{channelName(channel)} analytics</h1>
-            <StatusBadge
-              state={isFresh(received, now) && valid ? "good" : "warning"}
-            >
-              {isFresh(received, now) && valid
-                ? "Live signal"
-                : "Signal unavailable"}
-            </StatusBadge>
-          </div>
-          <p>
-            {deviceId} <span className="dot-divider">·</span>{" "}
-            {mapping || channelMapping(channel)}
-          </p>
-        </div>
+      <WorkspaceHero icon={ChartNoAxesCombined} art="scope" title={`${channelName(channel)} analytics`}
+        description={`${deviceId} · ${mapping || channelMapping(channel)}`}>
+        <StatusBadge
+          state={isFresh(received, now) && valid ? "good" : "warning"}
+        >
+          {isFresh(received, now) && valid
+            ? "Live signal"
+            : "Signal unavailable"}
+        </StatusBadge>
         <label className="select-field">
           Channel
           <select
@@ -206,7 +203,7 @@ export function AnalyticsPage() {
             ))}
           </select>
         </label>
-      </div>
+      </WorkspaceHero>
       {received?.source === "simulator" && (
         <div className="notice simulator">
           <ChartNoAxesCombined size={17} />
@@ -287,7 +284,7 @@ export function AnalyticsPage() {
           <div className="segmented">
             <button
               className={mode === "live" ? "active" : ""}
-              onClick={() => setMode("live")}
+              onClick={() => { void recordInteraction("chart_view", { device_id: deviceId, view: "live" }); setMode("live"); }}
             >
               Live
             </button>
@@ -296,6 +293,7 @@ export function AnalyticsPage() {
               onClick={() => {
                 setMode("history");
                 setQuery({ start: Date.now() - range, end: Date.now() });
+                void recordInteraction("chart_view", { device_id: deviceId, view: "history" });
               }}
             >
               Historical
@@ -325,13 +323,14 @@ export function AnalyticsPage() {
             className="icon-button"
             aria-label="Refresh history"
             disabled={loading}
-            onClick={() =>
+            onClick={() => {
+              void recordInteraction("refresh_view", { device_id: deviceId });
               setQuery(
                 custom
                   ? { start: Date.parse(start), end: Date.parse(end) }
                   : { start: Date.now() - range, end: Date.now() },
-              )
-            }
+              );
+            }}
           >
             <RefreshCw size={16} className={loading ? "spinning" : ""} />
           </button>

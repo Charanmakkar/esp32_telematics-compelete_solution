@@ -134,7 +134,7 @@ state is not a durable per-frame TX log. See docs/firmware/CAN_TX_GUIDE.md from 
 ## BMS diagnostics API
 
 Active catalogue: HVBEOSK/be_repo, 55 CDD services and 44 BAT workflows.
-ESP32 diagnostic responses remain unverified. GET requires session; all POST
+The ESP32 must report diagnostic protocol version 3 or later. GET requires a session. All POST
 routes require changed-password admin and CSRF.
 
 | Route | Request / result |
@@ -142,14 +142,56 @@ routes require changed-password admin and CSRF.
 | GET /api/v1/bms/catalog | Catalogue and reference status; no keys |
 | POST /api/v1/bms/preview | device_id, kind cdd/preset, entry_id, values; optional instance, ecu, session, security, image_filename, image_id, inject_crc; returns preview/token |
 | POST /api/v1/bms/jobs | token and confirmation from preview; HTTP 202 job |
-| POST /api/v1/bms/read | device_id; command qr/serial/hardware/manufacturing/mode; optional instance and ecu; HTTP 202 job |
+| POST /api/v1/bms/read | `device_id`, `command` (qr, serial, hardware, manufacturing, mode, ota_target), optional `instance` and `ecu`. Returns HTTP 202 with the job. |
 | GET /api/v1/bms/jobs | device_id; recent saved jobs |
-| GET /api/v1/bms/jobs/{job_id} | optional offset >=0; job and exchanges |
+| GET /api/v1/bms/jobs/{job_id} | optional offset >=0; set `include_exchanges=false` for job status without trace history |
 | POST /api/v1/bms/jobs/{job_id}/cancel | Cancel requested job |
 
 Profile abs_hv uses 0x7E4/0x7EC; abs_hv_old uses 0x640/0x650. State-changing
 workflows require preview confirmation; Quick reads execute documented preparation.
 Turn periodic TX OFF first. See docs/development/BE_CLIENT_IMPLEMENTATION.md.
+
+## OTA-BMS API
+
+`GET /api/v1/bms/ota?device_id=ESP32_001` returns `ready`, an unavailable
+`reason`, the default BMS instance, supported ABS HV `targets` with their
+`instance`, `tx_id`, `rx_id` and `wake_supported`, the reported diagnostic `gateway_version`
+(null when unavailable), and recent OTA-BMS jobs for this gateway.
+Readiness indicates fresh ESP32 CAN status and an idle diagnostic channel.
+
+`POST /api/v1/bms/read` with `{"device_id":"ESP32_001","instance":1,"ecu":"abs_hv","command":"ota_target"}`
+queues a connection check. Poll the returned job ID until terminal. On success,
+`result.target_mode` is `application` or `bootloader`. Both the check and a
+confirmed OTA-BMS job first read DID F010 and require a valid mode reply.
+Diagnostic protocol v4 and later first send the fixed BMS network wake for
+the ABS HV physical pair `0x7E4/0x7EC`. Protocol v3 requires the operator to wake
+a sleeping BMS externally. Both workflows require periodic TX to be off.
+
+`POST /api/v1/bms/ota/preview?device_id=ESP32_001&component=application&filename=abs_app.hex`
+accepts an Intel HEX file as a raw `application/octet-stream` body, up to 8 MiB.
+Select `component=calibration` for calibration. The optional `instance` defaults
+to `1` (`0x7E4` request, `0x7EC` response). Upload requires a signed-in admin
+who has changed the initial password, and a matching CSRF token.
+
+The preview checks Intel HEX records, the component's flash region, the ABS HV
+build descriptor, and its embedded image CRC. It returns the image metadata and
+a one-use, actor-bound token that expires after five minutes. Submit that token
+and `confirmation: "CONFIRM"` to `POST /api/v1/bms/jobs` to start programming.
+The job's `result.progress` counts acknowledged bytes. On success,
+`result.verification` reports application mode and the checksum read back after
+restart. A job that stays in bootloader mode after restart reports failure and
+retains the matching readback checksum if available. The exchange history records
+transfer block numbers and sizes with firmware payload bytes redacted.
+
+`GET /api/v1/bms/ota/jobs/{job_id}/events` returns timestamped CAN events for
+that programming job, newest first. Each event contains its ID, creation time,
+operator-facing action, outcome, elapsed milliseconds and any transport error.
+The default page size is 20 (`limit` accepts 1–100). Request the next older
+page with `before=<older_before>` until `older_before` is null. The browser
+polls the newest page and status every second during programming. Each
+positive TransferData block acknowledgement advances `transferred_bytes`.
+Reaching `total_bytes` still leaves the integrity, compatibility, restart and
+CRC readback stages to finish.
 
 ## CAN and diagnostic MQTT extensions
 
@@ -187,3 +229,34 @@ echo id/op/offset/boot_id, protocol=1, source=hardware, ok and optional error.
 Status contains protocol/source, boot_id, version, build, running image SHA-256,
 partition, slot_size, confirmed and state. Success requires a matching image
 and new confirmed boot. See docs/firmware/OTA_GUIDE.md for full operation.
+
+## User activity
+
+`GET /api/v1/activity` requires a session and returns `events` in descending
+creation order and a nullable `next_cursor`. Each event has a stable `id`, UTC
+`created_at`, `actor`, `action`, display `label`, `category`, `status` and
+`details`. Viewers see their own history. Administrators see all records,
+including unsuccessful sign-in attempts marked with the unverified account name.
+
+| Query parameter | Meaning |
+| --- | --- |
+| `actor` | Exact username. Only an administrator can request another account. |
+| `category` | One of `Account`, `Dashboard`, `Controls`, `CAN`, `ESP32 OTA` or `BMS`. Omit for all categories. |
+| `limit` | Page size, from 1 to 100. Defaults to 40. |
+| `cursor` | Pass the returned cursor with the same filters to fetch the next page. |
+
+The timeline reads retained `audit_events` and `bms_jobs`. A BMS job keeps its
+original start time and shows its latest status, device, instance, image and
+acknowledged byte count when available. A control request shows its latest
+persisted command state. New authenticated API attempts record their HTTP
+outcome for uploads, previews, cancellations and unsuccessful control operations.
+
+`POST /api/v1/activity/interactions` requires a session and a valid CSRF header.
+For example, `{"action":"page_view","page":"/ota-bms","device_id":"ESP32_001"}`
+records a dashboard visit with the session username. The API returns HTTP 201.
+The OpenAPI request schema enumerates supported browser actions and contextual
+fields. Browser actions cover navigation, device and theme changes, chart and
+CAN views, exports, history selections and deliberate searches and refreshes.
+Raw diagnostic exchanges, secrets, search text, query strings and firmware
+contents are excluded from this feed. Automatic device polling emits no user
+activity. Dashboard visits and interactions become available after deployment.

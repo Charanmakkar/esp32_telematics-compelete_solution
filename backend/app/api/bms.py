@@ -2,8 +2,10 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
 
 from app.core.security import authenticate, csrf_header
+from app.services.bms_protocol import MAX_HEX_UPLOAD
 
 router = APIRouter(prefix="/api/v1/bms", tags=["BMS diagnostics"])
 
@@ -28,7 +30,7 @@ class QuickReadRequest(BaseModel):
     device_id: str = Field(max_length=64)
     instance: int = Field(default=1, ge=0, le=15)
     ecu: Literal["abs_hv", "abs_hv_old"] = "abs_hv"
-    command: Literal["qr", "serial", "hardware", "manufacturing", "mode"]
+    command: Literal["qr", "serial", "hardware", "manufacturing", "mode", "ota_target"]
 
 
 class SubmitRequest(BaseModel):
@@ -60,9 +62,55 @@ def catalog(request: Request):
 @router.post("/preview", dependencies=[Depends(csrf_header)])
 def preview(body: PreviewRequest, request: Request):
     user = admin(request)
+    request.state.activity_details = body.model_dump(include={"device_id", "instance", "entry_id"})
     if len(str(body.values)) > 18000:
         raise HTTPException(413, "Request values too large")
     return call(request.app.state.runtime.bms.prepare, body.model_dump(), user.username)
+
+
+@router.get("/ota")
+def ota_status(request: Request, device_id: str = "ESP32_001"):
+    authenticate(request)
+    runtime = request.app.state.runtime
+    if device_id not in runtime.settings.allowed_devices:
+        raise HTTPException(404, "Unknown device")
+    return runtime.bms.ota_status(device_id)
+
+
+@router.post(
+    "/ota/preview",
+    dependencies=[Depends(csrf_header)],
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/octet-stream": {
+                    "schema": {"type": "string", "format": "binary", "maxLength": MAX_HEX_UPLOAD}
+                }
+            },
+        }
+    },
+)
+async def ota_preview(
+    request: Request,
+    device_id: str = Query(max_length=64),
+    filename: str = Query(min_length=5, max_length=128),
+    component: Literal["application", "calibration"] = Query(),
+    instance: int = Query(default=1, ge=0, le=15),
+):
+    user = admin(request)
+    runtime = request.app.state.runtime
+    if device_id not in runtime.settings.allowed_devices:
+        raise HTTPException(404, "Unknown device")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > MAX_HEX_UPLOAD:
+            raise HTTPException(413, "Upload exceeds 8 MiB")
+        data.extend(chunk)
+    request.state.activity_details = {"upload_bytes": len(data)}
+    return await run_in_threadpool(
+        call, runtime.bms.prepare_ota, device_id, instance, component, filename, data, user.username
+    )
 
 
 @router.post("/jobs", status_code=202, dependencies=[Depends(csrf_header)])
@@ -74,6 +122,7 @@ def submit(body: SubmitRequest, request: Request):
 @router.post("/read", status_code=202, dependencies=[Depends(csrf_header)])
 def quick_read(body: QuickReadRequest, request: Request):
     user = admin(request)
+    request.state.activity_details = body.model_dump(include={"device_id", "instance", "command"})
     return call(request.app.state.runtime.bms.quick_read, body.model_dump(), user.username)
 
 
@@ -86,9 +135,22 @@ def recent(request: Request, device_id: str = "ESP32_001"):
 
 
 @router.get("/jobs/{job_id}")
-def detail(job_id: str, request: Request, offset: int = Query(0, ge=0)):
+def detail(
+    job_id: str, request: Request, offset: int = Query(0, ge=0), include_exchanges: bool = True
+):
     authenticate(request)
-    return request.app.state.runtime.bms.detail(job_id, offset)
+    return request.app.state.runtime.bms.detail(job_id, offset, include_exchanges)
+
+
+@router.get("/ota/jobs/{job_id}/events")
+def ota_job_events(
+    job_id: str,
+    request: Request,
+    before: int | None = Query(None, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+):
+    authenticate(request)
+    return request.app.state.runtime.bms.ota_events(job_id, before, limit)
 
 
 @router.post("/jobs/{job_id}/cancel", dependencies=[Depends(csrf_header)])

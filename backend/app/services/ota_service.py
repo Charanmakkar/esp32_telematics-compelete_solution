@@ -19,6 +19,21 @@ class DeviceRejected(ValueError):
     pass
 
 
+def audit_job(db, action, job):
+    image = {key: job["image"][key] for key in ("filename", "size", "version", "image_sha256")}
+    audit(
+        db,
+        job["actor"],
+        action,
+        {
+            "id": job["id"],
+            "device_id": job["device_id"],
+            "state": job["state"],
+            "image": image,
+        },
+    )
+
+
 class OtaService:
     def __init__(self, runtime):
         self.runtime = runtime
@@ -153,6 +168,10 @@ class OtaService:
         if device not in self.runtime.settings.allowed_devices:
             raise ValueError("Unknown device")
 
+    def is_running_for(self, device):
+        with self.lock:
+            return bool(self.worker and self.worker.is_alive() and self.job["device_id"] == device)
+
     def snapshot(self, device):
         self.check_device(device)
         with self.lock:
@@ -193,9 +212,12 @@ class OtaService:
             return info
 
     def begin(self, device, upload_id, actor):
-        with self.lock:
+        # Use the same lock order as diagnostic submission for atomic gateway ownership.
+        with self.runtime.bms.lock, self.lock:
             status = self.snapshot(device)
             chip = status["chip"] or {}
+            if device in self.runtime.bms.active:
+                raise ValueError("A BMS diagnostic job is running for this device")
             if status["busy"]:
                 raise ValueError("An update is already running")
             if not status["fresh"] or chip.get("confirmed") is not True:
@@ -224,7 +246,7 @@ class OtaService:
                 "chunk_bytes": chip.get("max_chunk_bytes", 768),
             }
             with self.runtime.db.session() as db:
-                audit(db, actor, "ota_start", self.job)
+                audit_job(db, "ota_start", self.job)
                 db.commit()
             self.worker = threading.Thread(
                 target=self.transfer, args=(prepared["data"],), daemon=True, name="ota-transfer"
@@ -302,7 +324,7 @@ class OtaService:
                 result = dict(self.job)
             try:
                 with self.runtime.db.session() as db:
-                    audit(db, result["actor"], "ota_result", result)
+                    audit_job(db, "ota_result", result)
                     db.commit()
             except Exception:
                 logger.exception("Could not record OTA result")

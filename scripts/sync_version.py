@@ -28,7 +28,7 @@ def source_files(root):
     for name in ("CMakeLists.txt", "firmware/CMakeLists.txt", "sdkconfig.defaults",
                  "firmware/sdkconfig.defaults", "firmware/partitions.csv",
                  "frontend/package.json", "frontend/package-lock.json",
-                 "frontend/vite.config.ts", "frontend/tsconfig.json", "backend/requirements.txt"):
+                 "frontend/vite.config.ts", "frontend/guide-plugin.ts", "frontend/tsconfig.json", "backend/requirements.txt"):
         if (root / name).is_file():
             files.append(root / name)
     return sorted({p for p in files if p.relative_to(root).as_posix() not in GENERATED

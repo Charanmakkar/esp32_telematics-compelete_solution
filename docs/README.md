@@ -1,7 +1,6 @@
 # Documentation index
 
-Updated 2 December 2026 for release v1.1.25 / 790080df836e.
-Start with the [release status](RELEASE_STATUS.md) for the GPIO4 wiring and the latest USB flash and live telemetry verification.
+Open **Project guide** in the dashboard for the searchable manual. Start with [dashboard operation and BMS updates](DASHBOARD_GUIDE.md) for instance selection, live transfer progress, activity history and troubleshooting. See [release status](RELEASE_STATUS.md) for dated hardware evidence.
 
 ## Current instructions
 

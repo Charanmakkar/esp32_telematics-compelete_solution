@@ -1,6 +1,6 @@
 # NavSphere API reference
 
-Updated 2 December 2026 for application v1.1.25 / 790080df836e. Existing interfaces are retained; OTA routes are additive.
+The live [OpenAPI schema](/openapi.json) describes the installed API. Device operations use the selected gateway. BMS update and activity-history endpoints are documented below and in the [backend contract](../../backend/API_CONTRACT.md).
 
 All URLs are relative to the configured backend. Production uses HTTPS. The final hardware requirement is **six** channels, GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO39 in that order. No external acquisition hardware is used.
 
@@ -187,3 +187,8 @@ echo id/op/offset/boot_id, protocol=1, source=hardware, ok and optional error.
 Status contains protocol/source, boot_id, version, build, running image SHA-256,
 partition, slot_size, confirmed and state. Success requires a matching image
 and new confirmed boot. See docs/firmware/OTA_GUIDE.md for full operation.
+## Operator activity and BMS updates
+
+Use `GET /api/v1/activity` to read the signed-in user's event history. Administrators can filter by actor across the installation. Optional category, limit and cursor parameters support filtered paging. The dashboard sends authenticated interactions to `POST /api/v1/activity/interactions` with its CSRF token. Device operations record their own server-side outcomes.
+
+See the [backend contract](../../backend/API_CONTRACT.md) for BMS target checks, image review, programming and the exchange log. The running server exposes [OpenAPI](/openapi.json) and [Swagger](/docs).

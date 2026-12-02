@@ -1,5 +1,8 @@
+import { Cable } from "lucide-react";
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useEffect, useState } from "react";
 import { useTelemetry } from "../hooks/useTelemetry";
+import { recordInteraction } from "../services/activity";
 import { useAuth } from "../hooks/useAuth";
 import { request } from "../services/api";
 import { CanStatistics } from "../components/CanStatistics";
@@ -19,6 +22,12 @@ type Snapshot = { frames: Frame[]; has_more: boolean; dbc: { filename?: string }
   dbc_library?: DbcLibrary;
   status: ({ received_at: string; boot_id: string } & Record<string, number | string>) | null;
   metrics: Record<string, number> };
+
+const modes: Record<string, string> = {
+  periodic_tx: "Periodic transmission active",
+  diagnostic: "Diagnostics active",
+  listen_only: "Listen only",
+};
 
 export function CanPage() {
   const { deviceId } = useTelemetry();
@@ -87,15 +96,17 @@ export function CanPage() {
     try {
       const result = await request<{ frames: Frame[] }>(`/api/v1/can/history?device_id=${encodeURIComponent(deviceId)}&can_id=${frame.can_id}&extended=${frame.extended}&limit=50`);
       setHistory(result.frames); setHistoryId(hexId(frame));
+      void recordInteraction("history_opened", { device_id: deviceId, can_id: frame.can_id });
     } catch (e) { setError((e as Error).message); }
   }
   const serverNow = snapshot?.server_time && lastRefresh != null ? Date.parse(snapshot.server_time) + tick - lastRefresh : tick;
   const age = (at: string) => Math.max(0, (serverNow - Date.parse(at)) / 1000);
   const connected = snapshot?.status && age(snapshot.status.received_at) < 5 && !error;
+  const mode = connected ? modes[String(snapshot?.status?.mode)] ?? "Mode unavailable" : "Awaiting a current mode report";
   const filtering = search.trim() !== resultQuery;
   return <section className="can-page">
-    <div className="page-heading"><div><h1>CAN data</h1>
-      <p>500 kbit/s · {snapshot?.status?.mode === "periodic_tx" ? "Periodic transmission active" : snapshot?.status?.mode === "diagnostic" ? "Diagnostics active" : "Listen only"} · GPIO25 TX / GPIO26 RX · Classic CAN</p></div></div>
+    <WorkspaceHero icon={Cable} art="network" title="CAN data"
+      description={`Classic CAN · 500 kbit/s · GPIO25 TX / GPIO26 RX · ${mode}`} />
     <CanTransmit deviceId={deviceId} canControl={user?.role === "admin" && !user.must_change_password} />
     <p role="status" className={connected ? "can-good" : "can-warning"}>
       {connected ? "CAN logger online" : "Waiting for CAN logger / stale connection"} — latest values refresh every second.
@@ -103,10 +114,11 @@ export function CanPage() {
     {error && <p role="alert" className="error-text">{error} Last displayed values may be stale.</p>}
     <div className="can-live-toolbar">
       <label>Show IDs <select aria-label="CAN frame view" value={view} onChange={e => {
+        void recordInteraction("can_view", { device_id: deviceId, view: e.target.value === "all" ? "all" : "current" });
         setView(e.target.value); setOffset(0); setSnapshot(null); setLastRefresh(null); setHistory(null);
       }}><option value="current">Current ESP32 run</option><option value="all">All saved IDs</option></select></label>
       <span>Last refresh: <strong>{lastRefresh == null ? "Waiting…" : new Date(lastRefresh).toLocaleTimeString()}</strong></span>
-      <button onClick={() => setRefresh(n => n + 1)}>Refresh now</button>
+      <button onClick={() => { void recordInteraction("refresh_view", { device_id: deviceId }); setRefresh(n => n + 1); }}>Refresh now</button>
     </div>
     <p className="can-view-note">{view === "current" ? "Showing IDs received since this ESP32 started. Previous runs remain in All saved IDs and history." : "Showing all saved IDs. Previous-run values keep their original timestamp."}</p>
     <div className="can-search">
@@ -114,6 +126,7 @@ export function CanPage() {
       <div className="can-search-controls">
         <input id="can-live-search" type="search" maxLength={128} value={search}
           placeholder="e.g. 0x06E, BMS_VCU or 38 DE" aria-describedby="can-search-help"
+          onBlur={() => { if (search.trim()) void recordInteraction("search_applied", { device_id: deviceId }); }}
           onChange={e => setSearch(e.target.value)} />
         <button disabled={!search && !query} onClick={() => {
           setSearch(""); setQuery(""); setOffset(0); setHistory(null);

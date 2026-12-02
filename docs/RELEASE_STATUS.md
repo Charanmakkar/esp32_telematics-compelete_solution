@@ -1,5 +1,19 @@
 # Current release and verification status
 
+## OTA-BMS and dashboard release v1.1.32
+
+The gateway and dashboard share build `8b34cb30a70c`. The dashboard adds per-user activity, a searchable project guide and live BMS transfer history. The ABS HV profile offers its configured instance 1 and reads the BMS run mode before programming. Diagnostic protocol v4 can wake this target through the ESP32.
+
+During bench acceptance, v1.1.31 woke instance 1, programmed calibration, verified 65,536 bytes and CRC32 `F8EDD468`, and restored listen-only in 96.7 seconds. v1.1.32 corrects the disabled component selector after reopening an active transfer. See the [recorded bench results](../output/testing/ota-bms-instance1-20261202.json).
+
+The ESP32 confirmed the final v1.1.32 image and build after Wi-Fi OTA. Its follow-up instance-1 check completed the CAN wake, returned application mode and restored listen-only.
+
+The backend suite passed 130 tests, and the frontend suite passed 61. The ESP-IDF root and standalone builds, host firmware tests, frontend type checks and production build passed. Browser checks covered ten authenticated routes at 320, 390 and 1440 pixels, with light and dark themes. The frontend compiled from the selective container build context. Container startup was not exercised on this Windows installation.
+
+See the [BMS bench record](development/BE_CLIENT_IMPLEMENTATION.md) for the application and calibration checksums, and the [operator guide](DASHBOARD_GUIDE.md) for the programming procedure.
+
+## GPIO4 release verification — v1.1.25
+
 Updated 2 December 2026. **v1.1.25 / 790080df836e** uses GPIO4 for the active-high
 Control B output and GPIO2 for Control A. Move an existing Control B signal
 wire to GPIO4 with the board powered off.

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from queue import Empty, Full, Queue
 
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import select
 
 from app.core.security import utcnow
 from app.database.models import BmsExchange, BmsJob
@@ -19,14 +19,28 @@ from app.services.bms_client_workflows import (
     prepare_mode,
     program_client_image,
     unlock,
+    verify_programmed_image,
 )
+from app.services.bms_events import ota_event
 from app.services.bms_protocol import (
     decode_preset,
+    inspect_hex,
     load_hex,
     preset_request,
     validate_image_region,
+    validate_ota_image,
     validate_response,
 )
+
+BMS_OTA_PRESETS = {
+    "application": ("abs_hv_program_app", "app"),
+    "calibration": ("abs_hv_program_cal", "cal"),
+}
+
+
+def supports_bms_wake(target):
+    # The fixed NM frame belongs to the ABS HV network on this physical pair.
+    return (target["tx_id"], target["rx_id"]) == (0x7E4, 0x7EC)
 
 
 class BmsService:
@@ -44,20 +58,16 @@ class BmsService:
 
     def initialize(self):
         with self.rt.db.session() as db:
-            db.execute(
-                update(BmsJob)
-                .where(BmsJob.status.in_(["queued", "running"]))
-                .values(
-                    status="interrupted",
-                    updated_at=utcnow(),
-                    result={
-                        "message": (
-                            "Server restarted; request was not replayed. ESP32 returns to "
-                            "listen-only after its lease expires."
-                        )
-                    },
-                )
-            )
+            for job in db.scalars(select(BmsJob).where(BmsJob.status.in_(["queued", "running"]))):
+                job.status = "interrupted"
+                job.updated_at = utcnow()
+                job.result = {
+                    **(job.result or {}),
+                    "message": (
+                        "Server restarted; request was not replayed. ESP32 returns to "
+                        "listen-only after its lease expires."
+                    ),
+                }
             db.commit()
 
     def enqueue(self, topic, payload, retained):
@@ -92,8 +102,10 @@ class BmsService:
 
     def quick_read(self, body, actor):
         command = body["command"]
-        if command not in ("qr", "serial", "hardware", "manufacturing", "mode"):
+        if command not in ("qr", "serial", "hardware", "manufacturing", "mode", "ota_target"):
             raise ValueError("Unknown quick read")
+        if command == "ota_target" and body.get("ecu", "abs_hv") != "abs_hv":
+            raise ValueError("OTA target checks require the ABS HV profile")
         prepared = self.prepare(
             dict(
                 device_id=body["device_id"],
@@ -107,7 +119,30 @@ class BmsService:
         )
         return self.submit(prepared["token"], "", actor)
 
-    def prepare(self, body, actor, quick_command=None):
+    def prepare_ota(self, device, instance, component, filename, raw, actor):
+        if not filename.lower().endswith(".hex") or any(
+            char in "/\\:" or not char.isprintable() for char in filename
+        ):
+            raise ValueError("Choose an Intel HEX (.hex) file")
+        preset_id, image_kind = BMS_OTA_PRESETS[component]
+        entry = self.catalog.presets.get(preset_id)
+        if (
+            self.catalog.error
+            or not entry
+            or entry["ecu"] != "abs_hv"
+            or entry["operation"] != "program"
+            or entry["image_kind"] != image_kind
+            or entry["app"]
+        ):
+            raise ValueError("The selected BMS release workflow is unavailable")
+        return self.prepare(
+            dict(device_id=device, instance=instance, kind="preset", entry_id=preset_id),
+            actor,
+            uploaded_image=(filename, raw),
+            ota_component=component,
+        )
+
+    def prepare(self, body, actor, quick_command=None, *, uploaded_image=None, ota_component=None):
         if self.catalog.error:
             raise ValueError(self.catalog.error)
         device = body["device_id"]
@@ -126,6 +161,7 @@ class BmsService:
                 "hardware": (0xF191, "Read hardware part number"),
                 "manufacturing": (0xFD20, "Read manufacturing serial"),
                 "mode": (0xF010, "Read BMS mode"),
+                "ota_target": (0xF010, "Check OTA-BMS connection"),
             }[quick_command]
             entry = {
                 **entry,
@@ -156,21 +192,26 @@ class BmsService:
         )
         image, segments = None, None
         if kind == "preset" and entry["operation"] == "program":
-            override = body.get("image_filename", "").strip()
-            if override:
-                if any(c in override for c in ("/", "\\", ":")) or not override.lower().endswith(
-                    ".hex"
-                ):
-                    raise ValueError("Choose a .hex filename inside bms_images")
-                path = (PROJECT / "bms_images" / override).resolve()
-                if path.parent != (PROJECT / "bms_images").resolve():
-                    raise ValueError("Invalid image path")
+            if uploaded_image:
+                image, segments = inspect_hex(*uploaded_image, client_format=True)
             else:
-                path = self.catalog.release / entry["image"]
-            image, segments = load_hex(
-                path, client_format=True, inject_crc=body.get("inject_crc", False)
-            )
+                override = body.get("image_filename", "").strip()
+                if override:
+                    if any(
+                        c in override for c in ("/", "\\", ":")
+                    ) or not override.lower().endswith(".hex"):
+                        raise ValueError("Choose a .hex filename inside bms_images")
+                    path = (PROJECT / "bms_images" / override).resolve()
+                    if path.parent != (PROJECT / "bms_images").resolve():
+                        raise ValueError("Invalid image path")
+                else:
+                    path = self.catalog.release / entry["image"]
+                image, segments = load_hex(
+                    path, client_format=True, inject_crc=body.get("inject_crc", False)
+                )
             validate_image_region(entry, segments)
+            if ota_component:
+                image.update(validate_ota_image(entry["image_kind"], segments))
         session = body.get("session", 0)
         security = body.get("security", 0)
         if kind == "preset":
@@ -218,7 +259,11 @@ class BmsService:
                         " These differ from the supplied ECU source. A rejection stops the job."
                     )
                 )
-            if entry["app"]:
+            if quick_command == "ota_target":
+                notes.append(
+                    "Checks the selected BMS run mode without resetting or programming it."
+                )
+            elif entry["app"]:
                 notes.append(
                     (
                         "Application-mode preparation sends a two-second TesterPresent"
@@ -264,6 +309,8 @@ class BmsService:
             client_sha256=profile["sha256"] if profile else None,
             image_id=body.get("image_id", 0),
         )
+        if ota_component:
+            summary["ota_component"] = ota_component
         token = str(uuid.uuid4())
         with self.lock:
             self.previews = {
@@ -287,6 +334,62 @@ class BmsService:
             **summary,
         )
 
+    def _diagnostic_readiness(self, device):
+        if self.stopping or device in self.active:
+            return None, "Another diagnostic job is active for this device"
+        if self.rt.ota.is_running_for(device):
+            return None, "An ESP32 firmware update is running for this device"
+        stats = self.rt.can.statistics.snapshot(device)
+        if (
+            not self.rt.mqtt.connected
+            or not stats.get("available")
+            or stats["age_seconds"] > 5
+            or not stats["device"].get("diag_supported")
+        ):
+            return stats, (
+                "Connect an ESP32 running diagnostic-enabled firmware and wait for fresh CAN status"
+            )
+        if (stats["device"].get("diag_version") or 0) < 3:
+            return stats, "Flash the updated ESP32 firmware for automatic AMP workflows"
+        return stats, None
+
+    @staticmethod
+    def _ota_mode_problem(stats):
+        if stats["device"].get("mode") == "periodic_tx":
+            return "Turn off periodic CAN transmission before starting a BMS update"
+        if stats["device"].get("mode") != "listen_only":
+            return "Wait for the ESP32 CAN interface to return to listen-only mode"
+        return None
+
+    def ota_status(self, device):
+        stats = None
+        with self.lock:
+            if self.catalog.error or any(
+                preset_id not in self.catalog.presets for preset_id, _ in BMS_OTA_PRESETS.values()
+            ):
+                reason = "BMS release workflows are unavailable"
+            else:
+                stats, reason = self._diagnostic_readiness(device)
+                if not reason:
+                    reason = self._ota_mode_problem(stats)
+        return dict(
+            ready=reason is None,
+            reason=reason,
+            jobs=self.recent(device, ota_only=True),
+            default_instance=1,
+            gateway_version=(stats or {}).get("device", {}).get("diag_version"),
+            targets=[
+                dict(
+                    instance=target["instance"],
+                    tx_id=target["tx_id"],
+                    rx_id=target["rx_id"],
+                    wake_supported=supports_bms_wake(target),
+                )
+                for target in self.catalog.metadata.get("targets", [])
+                if target["ecu"] == "abs_hv"
+            ],
+        )
+
     def submit(self, token, confirmation, actor):
         with self.lock:
             preview = self.previews.get(token)
@@ -296,23 +399,16 @@ class BmsService:
             device = summary["device_id"]
             if summary["risk"] != "read" and confirmation != "CONFIRM":
                 raise ValueError("Type CONFIRM after reviewing the request")
-            if self.stopping or device in self.active:
-                raise ValueError("Another diagnostic job is active for this device")
-            stats = self.rt.can.statistics.snapshot(device)
-            if (
-                not self.rt.mqtt.connected
-                or not stats.get("available")
-                or stats["age_seconds"] > 5
-                or not stats["device"].get("diag_supported")
-            ):
-                raise ValueError(
-                    (
-                        "Connect an ESP32 running diagnostic-enabled firmware and wait for"
-                        " fresh CAN status"
-                    )
-                )
-            if (stats["device"].get("diag_version") or 0) < 3:
-                raise ValueError("Flash the updated ESP32 firmware for automatic AMP workflows")
+            stats, reason = self._diagnostic_readiness(device)
+            ota_target = summary["entry_id"] == "quick_ota_target"
+            if not reason and (summary.get("ota_component") or ota_target):
+                reason = self._ota_mode_problem(stats)
+            if reason:
+                raise ValueError(reason)
+            if summary.get("ota_component") or ota_target:
+                summary["network_wake"] = stats["device"][
+                    "diag_version"
+                ] >= 4 and supports_bms_wake(summary)
             job_id = str(uuid.uuid4())
             stop = threading.Event()
             with self.rt.db.session() as db:
@@ -332,7 +428,7 @@ class BmsService:
             del self.previews[token]
             self.active[device] = (job_id, stop)
             self.executor.submit(self._run, job_id, preview, stats["boot_id"], stop)
-            return self.detail(job_id)
+            return self.detail(job_id, include_exchanges=not summary.get("ota_component"))
 
     def _update(self, job_id, status, result):
         with self.rt.db.session() as db:
@@ -352,6 +448,7 @@ class BmsService:
         close=False,
         expect_response=True,
         repeat=1,
+        wake=False,
     ):
         command = str(uuid.uuid4())
         with self.lock:
@@ -368,7 +465,7 @@ class BmsService:
             id=command,
             lease=job_id,
             boot_id=boot,
-            op="close" if close else "request",
+            op="wake_bms" if wake else "close" if close else "request",
             issued_ms=issued,
             expires_ms=issued + 5000,
             tx_id=summary["tx_id"],
@@ -380,15 +477,18 @@ class BmsService:
         )
         started = time.monotonic()
         sensitive = bool(data and (data[0] == 0x27 or data[:3] == b"\x2e\xf1\x6a"))
+        transfer = bool(data and data[0] == 0x36 and summary.get("ota_component"))
         trace = dict(
             command_id=command,
             tx_id=summary["tx_id"],
             rx_id=summary["rx_id"],
-            request_hex="[redacted]" if sensitive else body["data"],
+            request_hex="[redacted]" if sensitive or transfer else body["data"],
             operation=body["op"],
             expect_response=expect_response,
             repeat=repeat,
         )
+        if transfer:
+            trace.update(transfer_block=data[1], transfer_bytes=len(data) - 2)
         try:
             if not self.rt.mqtt.publish_diagnostic(summary["device_id"], body):
                 raise ValueError("MQTT publication failed; request not retried")
@@ -413,7 +513,7 @@ class BmsService:
                 }
                 raise ValueError(messages.get(reason, reason))
             raw = bytes.fromhex(reply.get("response_hex", ""))
-            if not close and expect_response:
+            if not close and not wake and expect_response:
                 validate_response(data, raw)
             trace["status"] = "completed"
             return raw
@@ -432,9 +532,21 @@ class BmsService:
         summary, entry = preview["summary"], preview["entry"]
         result = {"message": "Starting diagnostic job"}
         status = "failed"
+        transfer = (
+            dict(transferred_bytes=0, total_bytes=summary["image"]["bytes"])
+            if summary.get("ota_component")
+            else None
+        )
 
         def progress(message):
-            self._update(job_id, "running", dict(message=message))
+            update = dict(message=message)
+            if transfer is not None:
+                update["progress"] = transfer
+            self._update(job_id, "running", update)
+
+        def transfer_progress(transferred, total):
+            transfer.update(transferred_bytes=transferred, total_bytes=total)
+            progress(f"Transferring {transferred:,} / {total:,} bytes")
 
         def exchange(data, timeout=5000, expect_response=True, repeat=1):
             if stop.is_set():
@@ -449,7 +561,26 @@ class BmsService:
 
         try:
             progress("Preparing diagnostic session")
-            if summary["kind"] == "preset":
+            target_check = summary["entry_id"] == "quick_ota_target"
+            target_mode = None
+            if target_check or summary.get("ota_component"):
+                try:
+                    if summary.get("network_wake"):
+                        if stop.is_set():
+                            raise ValueError("Cancelled before wake")
+                        progress("Waking the BMS over CAN")
+                        self._send(job_id, summary, boot, wake=True, expect_response=False)
+                    progress(f"Checking CAN connection to BMS instance {summary['instance']}")
+                    mode = exchange(b"\x22\xf0\x10", timeout=3000)
+                    target_mode = {
+                        b"\x62\xf0\x10\x01": "bootloader",
+                        b"\x62\xf0\x10\x02": "application",
+                    }.get(mode)
+                    if target_mode is None:
+                        raise ValueError("Invalid BMS run-mode response")
+                except ValueError as exc:
+                    raise ValueError(f"Target check stopped before reset or erase. {exc}") from exc
+            if summary["kind"] == "preset" and not target_check:
                 prepare_mode(entry, exchange, pause)
             if summary["session"]:
                 exchange(bytes([0x10, summary["session"]]))
@@ -475,6 +606,7 @@ class BmsService:
                     ),
                     reset_after=reset_after,
                     pause=pause,
+                    transfer_progress=transfer_progress if transfer is not None else None,
                 )
                 result = (
                     {
@@ -484,6 +616,24 @@ class BmsService:
                     }
                     if preview["segments"]
                     else {"message": "Erase completed"}
+                )
+                if summary.get("ota_component"):
+                    progress("Verifying the programmed checksum after BMS restart")
+                    verification = verify_programmed_image(
+                        exchange, entry["image_kind"], summary["image"]["crc32"], pause
+                    )
+                    result = dict(
+                        message=(
+                            "The programmed checksum matched, but the BMS stayed in bootloader mode"
+                            if verification["mode"] == "bootloader"
+                            else "BMS application restarted and the programmed checksum matched"
+                        ),
+                        verification=verification,
+                    )
+            elif target_check:
+                result = dict(
+                    message=f"BMS instance {summary['instance']} replied in {target_mode} mode.",
+                    target_mode=target_mode,
                 )
             else:
                 progress("Waiting for BMS response")
@@ -525,11 +675,17 @@ class BmsService:
                             )
                         )
                     result["message"] = "Instance write and readback verified"
-            status = "completed"
+            status = (
+                "failed"
+                if result.get("verification", {}).get("mode") == "bootloader"
+                else "completed"
+            )
         except Exception as exc:
             result = {"message": str(exc)[:300]}
             status = "cancelled" if stop.is_set() else "failed"
         finally:
+            if transfer is not None:
+                result["progress"] = transfer
             try:
                 self._send(job_id, summary, boot, close=True, timeout=1000)
                 result["listen_only_restored"] = True
@@ -555,18 +711,20 @@ class BmsService:
                     }
         raise ValueError("Job is no longer active")
 
-    def detail(self, job_id, offset=0):
+    def detail(self, job_id, offset=0, include_exchanges=True):
         with self.rt.db.session() as db:
             row = db.get(BmsJob, job_id)
             if row is None:
                 raise HTTPException(404, "Unknown BMS job")
-            exchanges = db.scalars(
-                select(BmsExchange)
-                .where(BmsExchange.job_id == job_id)
-                .order_by(BmsExchange.id)
-                .offset(offset)
-                .limit(200)
-            ).all()
+            exchanges = []
+            if include_exchanges:
+                exchanges = db.scalars(
+                    select(BmsExchange)
+                    .where(BmsExchange.job_id == job_id)
+                    .order_by(BmsExchange.id)
+                    .offset(offset)
+                    .limit(200)
+                ).all()
             return dict(
                 id=row.id,
                 device_id=row.device_id,
@@ -580,18 +738,43 @@ class BmsService:
                 offset=offset,
             )
 
-    def recent(self, device):
+    def ota_events(self, job_id, before, limit):
         with self.rt.db.session() as db:
-            rows = db.scalars(
-                select(BmsJob)
-                .where(BmsJob.device_id == device)
-                .order_by(BmsJob.created_at.desc())
-                .limit(50)
-            ).all()
-            return [
-                dict(id=r.id, name=r.summary["name"], status=r.status, created_at=iso(r.created_at))
-                for r in rows
-            ]
+            job = db.get(BmsJob, job_id)
+            if job is None or not job.summary.get("ota_component"):
+                raise HTTPException(404, "Unknown OTA-BMS job")
+            query = select(BmsExchange).where(BmsExchange.job_id == job_id)
+            if before is not None:
+                query = query.where(BmsExchange.id < before)
+            rows = db.scalars(query.order_by(BmsExchange.id.desc()).limit(limit + 1)).all()
+            return dict(
+                events=[ota_event(row, iso(row.created_at)) for row in rows[:limit]],
+                older_before=rows[limit - 1].id if len(rows) > limit else None,
+            )
+
+    def recent(self, device, *, ota_only=False):
+        query = select(BmsJob).where(BmsJob.device_id == device)
+        if ota_only:
+            query = query.where(
+                BmsJob.summary["ota_component"].as_string().in_(tuple(BMS_OTA_PRESETS))
+            )
+        with self.rt.db.session() as db:
+            rows = db.scalars(query.order_by(BmsJob.created_at.desc()).limit(50)).all()
+            items = []
+            for row in rows:
+                item = dict(
+                    id=row.id,
+                    name=row.summary["name"],
+                    status=row.status,
+                    created_at=iso(row.created_at),
+                )
+                if ota_only:
+                    item.update(
+                        component=row.summary["ota_component"],
+                        image_name=row.summary["image"]["name"],
+                    )
+                items.append(item)
+            return items
 
     def stop(self):
         self.stopping = True

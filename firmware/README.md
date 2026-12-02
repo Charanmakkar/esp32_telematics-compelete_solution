@@ -1,6 +1,6 @@
 # NavSphere ESP32-WROOM firmware
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+The gateway supports diagnostic protocol v4. An authenticated ABS HV target check can send a bounded network wake over CAN before reading the BMS mode. See the [BMS operator guide](../docs/DASHBOARD_GUIDE.md) and [release verification](../docs/RELEASE_STATUS.md). Control A uses GPIO2 and Control B uses GPIO4.
 
 The supplied project was an ESP-IDF CMake skeleton with an empty `app_main()`.
 It had no Wi-Fi code, target selection, pin map, SDK version or credentials.

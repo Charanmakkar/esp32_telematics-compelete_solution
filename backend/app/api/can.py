@@ -145,6 +145,7 @@ async def upload_file(request: Request):
 
     try:
         upload = FolderDbcUpload.model_validate_json(bytes(body))
+        request.state.activity_details = {"filename": upload.filename}
         return await asyncio.to_thread(
             request.app.state.runtime.can.dbc_folder.save,
             upload.filename,
@@ -173,6 +174,7 @@ async def upload(request: Request, device_id: str = "ESP32_001"):
 
     try:
         upload = DbcUpload.model_validate_json(bytes(body))
+        request.state.activity_details = {"filename": upload.filename, "device_id": device_id}
         if len(upload.content.encode()) > 524288:
             raise ValueError("DBC exceeds 512 KiB")
         return await asyncio.to_thread(can.save_dbc, device_id, upload.filename, upload.content)

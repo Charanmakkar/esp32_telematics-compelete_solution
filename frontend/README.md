@@ -1,6 +1,6 @@
 # NavSphere dashboard
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+The signed-in dashboard includes BMS programming at `/ota-bms`, per-user history at `/activity` and the searchable engineering manual at `/guide`. The guide renders the repository documentation at build time. Use the repository root as the frontend Docker build context (`docker compose build frontend`). See the [dashboard guide](../docs/DASHBOARD_GUIDE.md) for operation.
 
 React + TypeScript + Vite dashboard for the local ESP32 telemetry platform. The current hardware contract has **six ADC1 inputs**: GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, and GPIO39. Output A is GPIO2 and output B is GPIO4. GPIO25 TX and GPIO26 RX are reserved for CAN.
 

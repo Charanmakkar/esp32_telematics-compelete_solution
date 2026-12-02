@@ -6,6 +6,8 @@ import time
 import zlib
 from pathlib import Path
 
+MAX_HEX_UPLOAD = 8 * 1024 * 1024
+
 NRC = {
     0x10: "General reject",
     0x11: "Service not supported",
@@ -195,9 +197,14 @@ def load_hex(path: Path, client_format=False, inject_crc=False):
             f"Image is missing: {path.name}. "
             "Place a replacement in bms_images and select its filename."
         )
-    raw = path.read_bytes()
-    if len(raw) > 8 * 1024 * 1024:
-        raise ValueError("HEX image exceeds 8 MB")
+    with path.open("rb") as source:
+        raw = source.read(MAX_HEX_UPLOAD + 1)
+    return inspect_hex(path.name, raw, client_format, inject_crc)
+
+
+def inspect_hex(filename, raw, client_format=False, inject_crc=False):
+    if len(raw) > MAX_HEX_UPLOAD:
+        raise ValueError("HEX image exceeds 8 MiB")
     memory, base, eof = {}, 0, False
     for line_no, line in enumerate(raw.decode("ascii").splitlines(), 1):
         line = line.strip()
@@ -244,8 +251,8 @@ def load_hex(path: Path, client_format=False, inject_crc=False):
     if client_format:
         start, end = min(memory), max(memory) + 1
         length = (end - start + 7) // 8 * 8
-        if length > 8 * 1024 * 1024:
-            raise ValueError("Prepared image span exceeds 8 MB")
+        if length > MAX_HEX_UPLOAD:
+            raise ValueError("Prepared image span exceeds 8 MiB")
         image = bytearray([0xFF]) * length
         for address, byte in memory.items():
             image[address - start] = byte
@@ -258,7 +265,7 @@ def load_hex(path: Path, client_format=False, inject_crc=False):
         if address % 8 or len(data) % 8:
             raise ValueError("AMP download requires 8-byte aligned segments")
     return dict(
-        name=path.name,
+        name=filename,
         sha256=hashlib.sha256(raw).hexdigest(),
         bytes=sum(len(d) for _, d in segments),
         source_bytes=len(memory),
@@ -280,6 +287,30 @@ def validate_image_region(entry, segments):
         raise ValueError(
             "Image addresses do not belong to the selected BMS component; no erase permitted"
         )
+
+
+def validate_ota_image(image_kind, segments):
+    address, data = segments[0]
+    expected_address = 0xFD0000 if image_kind == "cal" else 0x1000000
+    if address != expected_address:
+        raise ValueError(
+            f"The image must start at the component base address 0x{expected_address:08X}"
+        )
+    # The bootloader reads four checksum bytes and an initial 128-byte CRC block.
+    if len(data) < 132:
+        raise ValueError("Image is too short for the BMS bootloader integrity check")
+    crc = zlib.crc32(memoryview(data)[4:])
+    if int.from_bytes(data[:4], "big") != crc:
+        raise ValueError("The embedded BMS CRC does not match the prepared image")
+    # TsBuildInfo: descriptor version 1, ABS HV component, version, software type, image slot.
+    if data[4:10] != bytes.fromhex("000000014EA2"):
+        raise ValueError("The image does not have an ABS HV BMS build descriptor")
+    major, minor, patch, software_id = data[10:14]
+    if major == 0xFF:
+        raise ValueError("Bootloader migration images cannot be used for an OTA-BMS update")
+    if software_id != (2 if image_kind == "cal" else 1) or data[34] != 0:
+        raise ValueError("The image build descriptor does not match the selected component or slot")
+    return dict(crc32=f"{crc:08X}", version=f"{major}.{minor}.{patch}")
 
 
 def program_image(exchange, segments, image_kind, progress, cancelled):

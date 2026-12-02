@@ -1,10 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import {
   ArrowRight,
   Eye,
   EyeOff,
   LockKeyhole,
-  Radio,
   ShieldCheck,
 } from "lucide-react";
 import { Navigate, useLocation } from "react-router-dom";
@@ -45,52 +44,19 @@ export function LoginPage() {
     }
   }
   return (
-    <div className="login-page">
-      <section className="login-story">
+    <div className={localStorage.getItem("navsphere-theme") === "light" ? "login-page light" : "login-page"}>
+      <section className="login-story" style={{ "--login-image": `url("${import.meta.env.BASE_URL}media/esp32-gateway.webp")` } as CSSProperties}>
         <Brand />
         <div className="login-story-main">
-          <span className="eyebrow">
-            <span className="cyan-line" /> CONNECTED INTELLIGENCE
-          </span>
-          <h1>
-            A complete view.
-            <br />
-            <span>Ahead of every signal.</span>
-          </h1>
-          <p>
-            From the edge to your screen, turn real-time telemetry into
-            confident decisions.
-          </p>
-          <div className="orbital-visual" aria-hidden="true">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="orbital-core">
-              <Radio size={45} strokeWidth={1.2} />
-            </div>
-            <span className="orbit-node node-one" />
-            <span className="orbit-node node-two" />
-            <span className="orbit-node node-three" />
-            <div className="signal-tag signal-tag-one">
-              <span className="status-dot online" />
-              SIX CHANNELS. ONE VIEW.
-            </div>
-            <div className="signal-tag signal-tag-two">
-              <ShieldCheck size={14} />
-              CONTROL WITH CONFIDENCE
-            </div>
-          </div>
+          <h1>Device workspace</h1>
+          <p>Monitor live telemetry, inspect CAN traffic, and manage firmware updates for the ESP32 and BMS.</p>
         </div>
-        <p className="login-story-footer">
-          360° Visibility and Comprehensive Tracking
-        </p>
       </section>
       <section className="login-form-section">
         <div className="login-form-card">
           <span className="login-lock">
             <LockKeyhole size={25} />
           </span>
-          <span className="eyebrow">YOUR TELEMETRY WORKSPACE</span>
           <h2>Welcome to NavSphere</h2>
           <p>Sign in to monitor your devices and explore every signal.</p>
           <form onSubmit={(event) => void submit(event)}>
@@ -149,7 +115,6 @@ export function LoginPage() {
             development accounts require a password change after sign-in.
           </p>
         </div>
-        <span className="login-copyright">NAVSPHERE · CONNECTED BY DESIGN</span>
       </section>
     </div>
   );

@@ -1,3 +1,4 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useEffect, useRef, useState } from "react";
 import { Cpu, Upload, Wifi } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
@@ -81,8 +82,8 @@ export function OtaPage() {
   const uptime = uptimeSeconds === null ? "Not reported" : `${Math.floor(uptimeSeconds / 3600)}h ${Math.floor(uptimeSeconds % 3600 / 60)}m ${uptimeSeconds % 60}s`;
   const encrypted = (value?: boolean) => value === undefined ? "Not reported" : value ? "TLS encrypted" : "Unencrypted";
   return <section className="ota-page">
-    <div className="page-heading"><div><div className="heading-row"><h1>OTA over Wi-Fi</h1><Wifi size={24} /></div>
-      <p>Upload firmware, update your ESP32, and confirm what is actually running on the chip.</p></div></div>
+    <WorkspaceHero icon={Wifi} art="gateway" title="OTA over Wi-Fi"
+      description="Upload an ESP32 firmware image, install it over Wi-Fi, and verify the version reported by the device." />
     {unreachable && <p className="notice warning" role="alert">Device status cannot be refreshed. Displayed values are from the last report.</p>}
     {!admin && <p className="notice info">An administrator with a changed password can upload and install firmware.</p>}
     <div className="ota-summary" aria-label="Chip status summary">

@@ -1,6 +1,6 @@
 # NavSphere deployment and user guide
 
-Updated 2 December 2026 for **v1.1.25 / 790080df836e**. Control B uses GPIO4. The ESP32 confirmed the firmware after USB flashing and resumed sending live telemetry. See `docs/RELEASE_STATUS.md` for verification details.
+Open **Project guide** to read this manual in the dashboard. The [dashboard guide](../DASHBOARD_GUIDE.md) covers activity history and updating the BMS through the ESP32. Use [Wi-Fi OTA](../firmware/OTA_GUIDE.md) when updating the ESP32 itself. Control A uses GPIO2 and Control B uses GPIO4.
 
 ## Prerequisites and local environment
 
@@ -198,6 +198,36 @@ host.docker.internal. Configure a separate restricted MySQL account allowed
 from Docker's subnet before running `docker compose up --build`. Do not run
 the native broker and container broker on1883 simultaneously. The supplied
 Compose ports bind to loopback. Native Windows is the verified deployment path.
+
+Build the dashboard from the repository root with `docker compose build frontend`.
+Its Dockerfile includes the guide chapters, circuit diagrams and dashboard
+assets from the allowlisted build context. The nginx proxy accepts up to
+8 MiB at the BMS Intel HEX preview endpoint and 6 MiB at the ESP32 image endpoint.
+
+For BMS diagnostics and OTA-BMS in containers, mount the local approved
+reference repository read-only into the backend. Set `BMS_REFERENCE_ROOT`
+to the path **inside** the container. For example, save the following
+override outside the repository and substitute the absolute host path to
+your copy of `be_repo`. Start it from the project root with
+`docker compose -f docker-compose.yml -f <path-to-override.yml> up --build`.
+
+```yaml
+services:
+  backend:
+    environment:
+      BMS_REFERENCE_ROOT: /references/be_repo
+    volumes:
+      - type: bind
+        source: "C:/path/to/HVBEOSK/be_repo"
+        target: /references/be_repo
+        read_only: true
+        bind:
+          create_host_path: false
+```
+
+After startup, open **BMS** and confirm that the catalogue is available.
+Then use **OTA-BMS → Check BMS connection** on the selected gateway. The
+reference stays on the host and is mounted at runtime.
 
 ## Troubleshooting
 

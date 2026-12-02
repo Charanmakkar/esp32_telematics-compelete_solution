@@ -1,5 +1,50 @@
 # BE reference implementation and verification
 
+## OTA-BMS dashboard
+
+1. Open **Manage → OTA-BMS** (`/ota-bms`) as an administrator. Power the ESP32 and BMS, connect the 500 kbit/s CAN bus and turn periodic CAN TX off. Stop other diagnostic transmitters. Keep power and connectivity stable through the final CRC readback.
+2. Select the target from the installed ABS HV release. The current release defines **instance 1**, request **0x7E4**, response **0x7EC**. **Gateway ready** means the dashboard has a recent status from an idle ESP32. Select **Check BMS connection** to read the BMS run mode. A reply identifies the responding instance and its application or bootloader mode.
+3. Gateways reporting diagnostic protocol v4 or later send a fixed network wake before this check and again before programming. With protocol v3, wake a sleeping BMS using the approved bench wake source. Confirm a successful connection check and proceed while the target is awake. The fixed periodic CAN TX profile includes a sleep request and must stay off.
+4. Choose **Application** or **Calibration** and upload its Intel HEX file. The service validates the image records, address region, release descriptor and embedded CRC. Review the filename, size, version, SHA-256 and CAN IDs, type `CONFIRM`, and start the update within five minutes. The ESP32 exchanges CAN frames with the selected BMS. The backend owns the job once it is accepted.
+5. **Flash status** shows the operator, target, programming stage and the exact number of image bytes acknowledged by the BMS over CAN. **CAN transfer log** shows timestamp, action, duration and result for each exchange, including transfer blocks, erase, verification, reset and return to listen-only mode. It refreshes every second during a job. Choose **Older** to inspect earlier exchanges or **Latest** to return to the live end. Refreshing the dashboard reconnects to an active job. Click a **Flash history** entry to inspect its results after completion.
+6. Keep watching after the transfer bar reaches 100%. Success requires the application to restart and the BMS readback CRC32 to match the image. A failed job that reached 100% can still have failed verification. Check the job message and CAN log before deciding how to recover.
+
+### 2 December 2026 bench verification
+
+Both release files were uploaded from the OTA-BMS page and programmed through
+ESP32 `ESP32_001` (v1.1.25) on the 500 kbit/s CAN bus. Instance 1 used request
+`0x7E4` and response `0x7EC`. The BMS acknowledged every block, restarted in
+application mode, and returned each expected CRC. The ESP32 restored listen-only
+mode after both jobs.
+
+| Component | Intel HEX file | Acknowledged bytes | Acknowledged blocks | BMS readback CRC32 | Duration |
+| --- | --- | ---: | ---: | --- | ---: |
+| Application | `abs_app.hex` | 917,504 | 896 | `08041902` | 17m 26s |
+| Calibration | `hva_cal.hex` | 65,536 | 64 | `F8EDD468` | 1m 34s |
+
+The application went to sleep before the first calibration attempt, which stopped
+before erase. A short bench CAN network-management signal from PCAN woke the BMS.
+The signal ended before the dashboard programmed calibration.
+
+The later calibration attempt at **23:07:51 IST** and application attempts at
+**23:08:23** and **23:09:10 IST** on 2 December used the same instance and CAN IDs.
+All three logs recorded a transmit failure on the first ECU reset request
+(`11 01`), followed by a successful return to listen-only mode. Each stopped
+before erase with **zero image bytes transferred**. These traces establish
+where transmission failed. Sleep, power, transceiver standby, wiring,
+termination and another node's ability to acknowledge CAN all affect this
+step. Use **Check BMS connection** after bringing the bus and BMS up. Inspect
+the first failed event if the mode check still fails. The updated workflow
+checks F010 before issuing a reset or starting erase.
+
+### Gateway wake and live dashboard verification
+
+On the same bench, the target check with gateway v1.1.25 (diagnostic protocol v3) reproduced a CAN transmit failure and returned to listen-only. After ESP32 Wi-Fi OTA to v1.1.31 (protocol v4), the gateway sent the fixed wake and received application mode from instance 1. The browser then programmed `hva_cal.hex` with no PCAN wake or flashing session. The BMS acknowledged all 64 blocks (65,536 bytes) and returned CRC32 `F8EDD468`. Programming, verification and cleanup took 96.7 seconds. The gateway returned to listen-only.
+
+The live browser showed acknowledged bytes and timestamped CAN exchanges, reattached to the same transfer after reload, and displayed the completed job under the correct operator. The protocol-v4 regression used calibration. The separate application programming record above used v1.1.25. See the [bench evidence](../../output/testing/ota-bms-instance1-20261202.json).
+
+## Existing diagnostics and historical verification
+
 20 November 2026 OTA regression check (v1.1.20): the existing read-only hardware-number quick read returned a positive response (`62 F1 91 ...`) and restored listen-only mode. Evidence: `output/testing/ota-live-bms-read.json`. This verifies that one read path only; earlier limitations for other diagnostic/programming workflows are not superseded. No destructive BMS operation was tested.
 
 This guide describes the existing BMS workflows and dated bench results. In

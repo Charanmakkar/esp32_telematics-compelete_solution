@@ -1,3 +1,4 @@
+import { WorkspaceHero } from "../components/WorkspaceHero";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, KeyRound, ShieldCheck } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
@@ -38,16 +39,13 @@ export function AccountPage() {
   }
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <h1>Account & security</h1>
-          <p>Manage access to your telemetry workspace.</p>
-        </div>
+      <WorkspaceHero icon={KeyRound} art="gateway" title="Account & security"
+        description="Manage your credentials and check your workspace permissions.">
         <StatusBadge state="good">
           <ShieldCheck size={13} />
           Authenticated session
         </StatusBadge>
-      </div>
+      </WorkspaceHero>
       {user?.must_change_password && (
         <div className="notice warning">
           <KeyRound size={18} />

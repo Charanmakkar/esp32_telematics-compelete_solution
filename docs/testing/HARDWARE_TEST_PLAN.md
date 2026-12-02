@@ -78,3 +78,11 @@ is a separate unresolved check; no BMS programming/erase/reset belongs here.
 incomplete-transfer recovery, active-CAN rejection and reset-before-confirmation
 rollback were exercised. Physical power cuts and long-duration/electrical tests
 remain separate acceptance items; do not mark the entire checklist complete.
+
+## OTA-BMS and dashboard activity
+
+1. On the identified ABS HV bench, record the gateway software version and diagnostic protocol version. Confirm periodic TX is off, no other flasher owns the bus and the target matches the release configuration.
+2. With the bus in its normal idle state, select **Check BMS connection**. Record the run mode and return to listen-only. A failed connection check must stop before reset or erase.
+3. For an approved release image, verify component, target, decoded size and file hash in the preview. Start the update from the dashboard. Observe acknowledged bytes advancing, a timestamped CAN exchange, and the same active job after a browser reload.
+4. At completion, compare all acknowledged bytes and the BMS CRC with the release file. Verify application run mode and return to listen-only. Inspect the historical job and its attributed activity entry.
+5. Verify that a viewer account can review its own activity, and that an administrator can filter by actor. Record the project version, component and outcome with each result. See the [BMS test record](../development/BE_CLIENT_IMPLEMENTATION.md).
