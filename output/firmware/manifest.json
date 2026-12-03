@@ -1,7 +1,7 @@
 {
-  "sw_version": "1.1.32",
-  "sw_build": "8b34cb30a70c",
-  "version_prepared_at_utc": "2026-12-02T18:07:08+00:00",
+  "sw_version": "1.1.33",
+  "sw_build": "e13dceed4e9b",
+  "version_prepared_at_utc": "2026-12-03T11:03:51+00:00",
   "target": "esp32",
   "module": "ESP32S-WROOM",
   "esp_idf": "6.0.2",
@@ -61,7 +61,7 @@
     "ota_0": "0x10000",
     "ota_1": "0x200000",
     "initial_usb_migration_required": true,
-    "hardware_ota_verified": true
+    "hardware_ota_verified": false
   },
   "nvs_offset": "0x9000",
   "nvs_included": false,
@@ -70,7 +70,7 @@
   "files": {
     "bootloader.bin": {
       "bytes": 26176,
-      "sha256": "83c12c602c896d1cbba07d9ff57183fd7fac10029322152bfb4472a0b902cfe2"
+      "sha256": "41a8971777da42f435807ce2320c4a14b49be69d22c7d1860503d5a2cd3509ad"
     },
     "partition-table.bin": {
       "bytes": 3072,
@@ -82,8 +82,8 @@
     },
     "navsphere.bin": {
       "bytes": 1039040,
-      "sha256": "4c877b55eb46aecf29cc148d9449c103ca2991a8ff2a68fe0a1a8e4026c05b12"
+      "sha256": "6c2c01613cb05f2a060f5ac5d5b4ecda8fb0dbb5aeef0e15183a392ba20455f3"
     }
   },
-  "packaged_at_utc": "2026-12-02T18:14:59.744491+00:00"
+  "packaged_at_utc": "2026-12-03T11:51:23.017861+00:00"
 }

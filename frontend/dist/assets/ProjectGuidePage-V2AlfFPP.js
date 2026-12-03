@@ -1,4 +1,4 @@
-import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-Bz_QishJ.js";import{k as w,f as y,u as T,r,L as A}from"./react-Dt3CX_qR.js";import"./charts-CU2B_dr6.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
+import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-DBXO7BZn.js";import{l as w,f as y,u as T,r,L as A}from"./react-Bn-bBa6L.js";import"./charts-Ct8a5ceU.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
 <p>Use the device selector to choose the gateway before starting work. The overview shows whether the source is hardware or simulator and when the last sample arrived. The gateway and BMS have separate firmware and separate update pages.</p>
 <table>
 <thead>

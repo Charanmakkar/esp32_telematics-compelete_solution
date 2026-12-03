@@ -7,7 +7,7 @@
 #include "sdkconfig.h"
 
 #define NAV_CHANNEL_COUNT (6U)
-#define MQTT_BROKER_IP "192.168.9.59"
+#define MQTT_BROKER_IP "192.168.10.102"
 #define MQTT_BROKER_PORT (1883U)
 #define MQTT_PUBLISH_MS (100U)
 #define MQTT_QOS (1U)

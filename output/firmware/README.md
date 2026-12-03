@@ -1,5 +1,13 @@
 # Compiled ESP32S-WROOM firmware
 
+## PC102 deployment
+
+The PC102 gateway and dashboard use v1.1.33, build `e13dceed4e9b`. The
+application image was flashed by USB and its flash contents verified. The
+gateway reads its MQTT endpoint from provisioned NVS. For this deployment set
+`NAV_MQTT_URI` to `mqtt://192.168.10.102:1883` when provisioning. The Wi-Fi
+and MQTT credentials belong to each installation and are supplied separately.
+
 The [manifest](manifest.json) identifies the packaged gateway image and whether the chip confirmed it on the bench. Diagnostic protocol v4 supports the ABS HV network wake and BMS run-mode check. See [dashboard operation](../../docs/DASHBOARD_GUIDE.md) and the [release record](../../docs/RELEASE_STATUS.md).
 
 Built with ESP-IDF 6.0.2 for classic `esp32`, six ADC1 inputs, ControlA on
