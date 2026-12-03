@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   Moon,
+  Network,
   Radio,
   Settings2,
   ShieldCheck,
@@ -36,6 +37,7 @@ const pageNames: Record<string, string> = {
   "/account": "Account security",
   "/activity": "Activity log",
   "/guide": "Project guide",
+  "/system-architecture": "System-Architecture",
 };
 
 export function Brand({ compact = false }: { compact?: boolean }) {
@@ -148,6 +150,7 @@ export function Layout() {
           <NavLink to="/ota-bms"><BatteryCharging size={18} /><span>OTA-BMS</span></NavLink>
           <NavLink to="/activity"><History size={18} /><span>Activity log</span></NavLink>
           <NavLink to="/guide"><BookOpen size={18} /><span>Project guide</span></NavLink>
+          <NavLink to="/system-architecture"><Network size={18} /><span>System-Architecture</span></NavLink>
           <a href={documentationUrl} target="_blank" rel="noreferrer" onClick={() => recordInteraction("api_docs_opened")}>
             <FileCode2 size={18} />
             <span>API documentation</span>
@@ -246,7 +249,7 @@ export function Layout() {
             </div>
             <SoftwareVersion deviceId={deviceId} />
           </div>
-          <Outlet />
+          <Outlet context={{ light }} />
         </main>
         <footer className="app-footer">
           <span>

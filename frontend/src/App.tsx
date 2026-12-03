@@ -14,6 +14,7 @@ import { BmsPage } from "./pages/BmsPage";
 import { OtaPage } from "./pages/OtaPage";
 import { OtaBmsPage } from "./pages/OtaBmsPage";
 import { ActivityPage } from "./pages/ActivityPage";
+import { SystemArchitecturePage } from "./pages/SystemArchitecturePage";
 
 const ProjectGuidePage = lazy(() => import("./pages/ProjectGuidePage").then(
   ({ ProjectGuidePage }) => ({ default: ProjectGuidePage }),
@@ -54,6 +55,7 @@ export function App() {
             <Route path="account" element={<AccountPage />} />
             <Route path="activity" element={<ActivityPage />} />
             <Route path="guide" element={<Suspense fallback={<p role="status">Loading project guide…</p>}><ProjectGuidePage /></Suspense>} />
+            <Route path="system-architecture" element={<SystemArchitecturePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

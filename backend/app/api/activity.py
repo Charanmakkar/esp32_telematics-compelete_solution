@@ -31,7 +31,7 @@ class Interaction(BaseModel):
         "guide_chapter",
     ]
     page: str = Field(
-        pattern=r"^(/|/(controls|can|bms|ota|ota-bms|account|activity|guide|documentation)|/analytics/analog-[1-6])$"
+        pattern=r"^(/|/(controls|can|bms|ota|ota-bms|account|activity|guide|system-architecture|documentation)|/analytics/analog-[1-6])$"
     )
     device_id: str | None = Field(None, max_length=64)
     theme: Literal["light", "dark"] | None = None

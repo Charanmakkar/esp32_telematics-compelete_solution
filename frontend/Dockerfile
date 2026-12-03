@@ -12,6 +12,7 @@ COPY firmware/test/HARDWARE_TEST_PLAN.md ../firmware/test/
 COPY can_dbc/README.md ../can_dbc/
 COPY bms_images/README.txt ../bms_images/
 COPY output/firmware/README.md ../output/firmware/
+COPY output/2026-12-03-System-Architecture/System-Architecture.html ../output/2026-12-03-System-Architecture/
 # The version module is stamped alongside the matching ESP32 binary on the host.
 RUN npm --ignore-scripts run build
 

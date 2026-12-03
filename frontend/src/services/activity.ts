@@ -21,7 +21,7 @@ interface InteractionContext {
 export async function recordInteraction(action: InteractionAction, context: InteractionContext = {}) {
   const page = (context.page ?? window.location.pathname).replace(/\/+$/, "") || "/";
   // Exclude free-form URLs, query strings and fragments from the activity database.
-  if (!/^\/(?:controls|can|bms|ota|ota-bms|account|activity|guide|analytics\/analog-[1-6])?$/.test(page)) return;
+  if (!/^\/(?:controls|can|bms|ota|ota-bms|account|activity|guide|system-architecture|analytics\/analog-[1-6])?$/.test(page)) return;
   try {
     await request("/api/v1/activity/interactions", {
       method: "POST", body: JSON.stringify({ ...context, action, page }),
