@@ -1,6 +1,6 @@
 # Wi-Fi firmware updates
 
-The OTA page is `/ota` (Manage → OTA over Wi-Fi). The browser uploads a file to
+The OTA page is `/ota` (Manage → OTA-TMU). The browser uploads a file to
 the existing backend; the backend transfers it through the existing MQTT broker
 over the ESP32's Wi-Fi connection. No additional listener or device IP is needed.
 ADC, CAN receive, GPIO and diagnostic implementations retain their existing
@@ -49,7 +49,7 @@ separately managed broker, using your configured topic prefix.
 
 ## Install from the GUI
 
-1. Select the intended device and open **OTA over Wi-Fi**. Wait for a live report.
+1. Select the intended device and open **OTA-TMU**. Wait for a live report.
 2. Sign in as an administrator with a changed initial password.
 3. Select or drag one NavSphere application `.bin`, or an Intel HEX file containing that
    application alone. Review the extracted target version, size and fingerprint.

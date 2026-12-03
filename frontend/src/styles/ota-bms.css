@@ -79,7 +79,7 @@
 .ob-card-heading p { margin-top: 4px; color: var(--ob-muted); font-size: .9rem; line-height: 1.45; }
 
 .ob-component-field { min-width: 0; margin: 0; padding: 0; border: 0; }
-.ob-component-field legend, .ob-target, .ob-confirm { color: var(--ob-ink); font-size: .84rem; font-weight: 700; }
+.ob-component-field legend, .ob-target { color: var(--ob-ink); font-size: .84rem; font-weight: 700; }
 .ob-component-field legend { margin-bottom: 10px; }
 .ob-component-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ob-component { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 68px; padding: 10px; background: var(--ob-inset); border: 1px solid var(--ob-border); border-radius: 12px; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
@@ -92,7 +92,7 @@
 .ob-component strong, .ob-component small { display: block; }
 .ob-component small { margin-top: 4px; color: var(--ob-muted); font-size: .78rem; line-height: 1.35; }
 .ob-target { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; }
-.ob-target select, .ob-confirm input { min-height: 36px; padding: 7px 12px; border: 1px solid var(--ob-border); border-radius: 9px; color: var(--ob-ink); background: var(--ob-inset); }
+.ob-target select { min-height: 36px; padding: 7px 12px; border: 1px solid var(--ob-border); border-radius: 9px; color: var(--ob-ink); background: var(--ob-inset); }
 .ob-target select { width: 78px; }
 .ob-drop { position: relative; display: grid; justify-items: center; text-align: center; gap: 7px; margin-top: 15px; padding: 17px 12px; border: 1px dashed color-mix(in srgb, var(--ob-accent) 56%, var(--ob-border)); border-radius: 13px; background: radial-gradient(ellipse at top, color-mix(in srgb, var(--ob-accent) 9%, var(--ob-inset)), var(--ob-inset) 68%); cursor: pointer; }
 .ob-drop:hover, .ob-drop-active { background: color-mix(in srgb, var(--ob-accent) 13%, var(--ob-inset)); }
@@ -112,11 +112,18 @@
 .ob-review dd { margin: 0; overflow-wrap: anywhere; }
 .ob-fingerprint { font-family: ui-monospace, Consolas, monospace; }
 .ob-review p { margin-bottom: 10px; font-size: .87rem; line-height: 1.55; }
-.ob-confirm { display: block; margin: 17px 0 10px; line-height: 1.55; }
-.ob-confirm input { display: block; width: 100%; margin-top: 7px; letter-spacing: .06em; background: var(--ob-card); }
-.ob-program { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 42px; padding: 8px 10px; border: 0; border-radius: 10px; color: var(--ob-card); background: var(--ob-accent); font-weight: 700; }
-.ob-program svg:last-child { margin-left: auto; }
-.ob-program:hover:enabled { filter: brightness(1.1); }
+.ob-slide { --thumb: 44px; margin-top: 15px; }
+.ob-slide-track { position: relative; display: grid; place-items: center; min-height: 54px; padding: 4px 12px 4px calc(var(--thumb) + 12px); border-radius: 12px; border: 1px solid color-mix(in srgb, var(--ob-accent) 45%, var(--ob-border)); background: color-mix(in srgb, var(--ob-accent) 8%, var(--ob-card)); user-select: none; }
+.ob-slide-label { font-size: .87rem; font-weight: 700; color: var(--ob-accent); }
+.ob-slide-travel { position: absolute; inset: 4px calc(4px + var(--thumb)) 4px 4px; pointer-events: none; }
+.ob-slide-thumb { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; width: var(--thumb); padding: 0; border: 0; border-radius: 8px; color: var(--ob-card); background: var(--ob-accent); pointer-events: auto; touch-action: none; cursor: grab; }
+.ob-slide-thumb:active { cursor: grabbing; }
+.ob-slide-thumb:focus-visible { outline: 2px solid var(--ob-ink); outline-offset: 2px; }
+.ob-slide[data-disabled="true"] .ob-slide-track { background: var(--ob-card); border-color: var(--ob-border); }
+.ob-slide[data-disabled="true"] .ob-slide-label { color: var(--ob-muted); }
+.ob-slide-thumb:disabled { color: var(--ob-muted); background: var(--ob-border); cursor: not-allowed; }
+.ob-slide-help { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.ob-slide:has(:focus-visible) .ob-slide-help { position: static; display: block; margin-top: 6px; clip-path: none; width: auto; height: auto; color: var(--ob-muted); }
 
 .ob-progress-card .ob-card-heading { margin-bottom: 16px; }
 .ob-progress-body { min-height: 132px; padding: 14px; background: var(--ob-inset); border: 1px solid var(--ob-border); border-radius: 12px; color: var(--ob-muted); font-size: .87rem; line-height: 1.55; }

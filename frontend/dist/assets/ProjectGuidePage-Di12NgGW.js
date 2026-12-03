@@ -1,4 +1,4 @@
-import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-BLwKv6nK.js";import{l as w,f as y,u as T,r,L as A}from"./react-Bn-bBa6L.js";import"./charts-Ct8a5ceU.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
+import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-ByIJautM.js";import{l as w,f as y,u as T,r,L as A}from"./react-Bn-bBa6L.js";import"./charts-Ct8a5ceU.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
 <p>Use the device selector to choose the gateway before starting work. The overview shows whether the source is hardware or simulator and when the last sample arrived. The gateway and BMS have separate firmware and separate update pages.</p>
 <table>
 <thead>
@@ -29,7 +29,7 @@ import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-BLwKv6nK.js";impor
 <td>Run configured diagnostic reads, review supported workflows and inspect their results. See <a href="/guide?chapter=bms">BMS workflows</a>.</td>
 </tr>
 <tr>
-<td>OTA</td>
+<td>OTA-TMU</td>
 <td>Update the ESP32 itself using the <a href="/guide?chapter=ota">ESP32 OTA guide</a>. Check the chip-reported version, image and boot confirmation.</td>
 </tr>
 <tr>
@@ -50,13 +50,14 @@ import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-BLwKv6nK.js";impor
 </tr>
 </tbody>
 </table>
+<p>OTA-TMU, OTA-BMS and CAN show the selected gateway's Wi-Fi signal in dBm, channel, IP address, installed firmware version and uptime. A signal closer to zero is stronger. <strong>Last known readings</strong> marks a stale report. A dash means the ESP32 has yet to report that value.</p>
 <h2 id="update-the-bms-on-instance-1">Update the BMS on instance 1</h2>
 <ol>
 <li>Power the ESP32 and BMS and keep the bench supply stable. Connect CAN H, CAN L and the common reference on the 500 kbit/s network. Check <a href="/guide?chapter=can">wiring and termination</a>. Stop periodic CAN transmission and close any other programmer or diagnostic session.</li>
 <li>Sign in as an administrator and open <strong>OTA-BMS</strong>. Select the gateway connected to this bus. <strong>Gateway ready</strong> describes its connection to the dashboard. Select the instance defined by the BMS release. For the installed ABS HV release, <strong>instance 1</strong> uses request ID <code>0x7E4</code> and response ID <code>0x7EC</code>.</li>
 <li>Select <strong>Check BMS connection</strong>. A successful check reads the target's operating mode. Gateways with diagnostic protocol v4 can send the supported network wake first. With a v3 gateway, wake the target using the normal bench procedure before the check. A connection check does not erase flash.</li>
 <li>Choose <strong>Application</strong> or <strong>Calibration</strong>, then <strong>Choose a HEX file from this device</strong>. Select the file on the computer or phone running the browser. The browser uploads its contents to PC102 for validation. Compare the displayed file SHA-256 with your original file. If the server needs the matching BMS release package, keep the page open and use <strong>Review selected file again</strong> after the package is configured.</li>
-<li>Review the filename, image version, decoded size, SHA-256 and CAN IDs. The backend has already checked the flash region. Type <code>CONFIRM</code> and select the program button once. The backend executes the operation through Wi-Fi/MQTT to the ESP32, which performs CAN diagnostics. Keep the BMS and gateway powered through reset and verification. Refreshing the dashboard reconnects to the job.</li>
+<li>Review the image version, HEX CRC, decoded size, file SHA-256 and CAN IDs. When the gateway is ready, drag the handle under the reviewed file to the far right and release it to start programming. Releasing early cancels the gesture. With a keyboard, focus the slider, press End, then Enter. Keep the BMS and gateway powered through reset and verification. Refreshing the dashboard reconnects to the job.</li>
 <li>Follow the transfer progress and <strong>CAN transfer log</strong>. The byte counter advances after a matching BMS block acknowledgement. Intel HEX contains text and address records, so the file size on disk can be larger than the displayed total. A full progress bar finishes the data-transfer phase. Wait for <strong>Completed</strong>, application-mode readback and the matching BMS CRC before considering the update successful.</li>
 <li>Select an entry in <strong>Flash history</strong> to revisit its progress, verification and exchanges. Use <strong>Activity</strong> to identify who initiated the job. The gateway normally returns to listen-only after releasing the diagnostic session.</li>
 </ol>
@@ -387,7 +388,7 @@ then run <code>backend/.venv/Scripts/python.exe scripts/package_release.py --bui
 Use --hardware-flashed only after verifying this exact image on hardware; it
 does not itself certify CAN timing or BMS behavior. Preserve historical evidence.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -570,6 +571,18 @@ and connected to MQTT. Backend failure alone need not disconnect device MQTT.
 Unknown/stale means the current state is unconfirmed, including OFF. OFF with
 known stale state is best effort and still needs device acknowledgement.
 If a response is lost, the command may have applied: refresh before retrying.</p>
+<p>The CAN page shows the last reported Wi-Fi signal strength. Gateway builds
+with link diagnostics also report Wi-Fi and MQTT disconnect counts since boot,
+the last Wi-Fi disconnect reason, and the last MQTT error reported by the
+client. The socket error and broker return code describe that error event.
+The MQTT client can disconnect without reporting a new error. A stale report
+cannot confirm whether the gateway is still transmitting.</p>
+<p>When investigating a drop, compare the device boot ID, the change in the
+two disconnect counts, and the broker log for the same interval. A Wi-Fi
+disconnect increments the Wi-Fi counter. MQTT can disconnect while the
+station remains associated. A broker entry saying “session taken over”
+means a new connection used the existing client ID. A reconnect from the
+same ESP32 can produce that entry.</p>
 <h2 id="firmware-and-command-behavior">Firmware and command behavior</h2>
 <p><code>can_tx_rules.c</code> defines the two profiles and strict control parser. <code>can_tx.c</code>
 has an eight-command queue and priority-5 task with 4096-byte stack. It starts
@@ -672,7 +685,7 @@ BMS erase/program/reset or diagnostic jobs as part of this test.</p>
 </tbody>
 </table>
 `},{slug:"ota",group:"Operate",title:"ESP32 firmware updates",html:`<h1 id="wi-fi-firmware-updates">Wi-Fi firmware updates</h1>
-<p>The OTA page is <code>/ota</code> (Manage → OTA over Wi-Fi). The browser uploads a file to
+<p>The OTA page is <code>/ota</code> (Manage → OTA-TMU). The browser uploads a file to
 the existing backend; the backend transfers it through the existing MQTT broker
 over the ESP32's Wi-Fi connection. No additional listener or device IP is needed.
 ADC, CAN receive, GPIO and diagnostic implementations retain their existing
@@ -740,7 +753,7 @@ configuration points to <code>mqtt/acl.example</code>; copy the additional rules
 separately managed broker, using your configured topic prefix.</p>
 <h2 id="install-from-the-gui">Install from the GUI</h2>
 <ol>
-<li>Select the intended device and open <strong>OTA over Wi-Fi</strong>. Wait for a live report.</li>
+<li>Select the intended device and open <strong>OTA-TMU</strong>. Wait for a live report.</li>
 <li>Sign in as an administrator with a changed initial password.</li>
 <li>Select or drag one NavSphere application <code>.bin</code>, or an Intel HEX file containing that
 application alone. Review the extracted target version, size and fingerprint.</li>
@@ -1576,7 +1589,7 @@ See <a href="/guide?chapter=periodic">wiring, operation and acceptance</a>.
 The v1.1.7 wire test received both payloads but failed timing; v1.1.8's bounded
 arbitration retry correction is included in the installed release. See the current release status for the latest wire test.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -1859,7 +1872,7 @@ board requires the one-time OTA migration below. Future updates use /ota:</p>
 then release the port. Preserve NVS; do not erase or reprovision for routine updates.
 New-board provisioning is separate. The OTA workflow and one-time partition migration are documented in <a href="/guide?chapter=ota">OTA_GUIDE.md</a>.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -2148,7 +2161,7 @@ board requires the one-time OTA migration below. Future updates use /ota:</p>
 then release the port. Preserve NVS; do not erase or reprovision for routine updates.
 New-board provisioning is separate. The OTA workflow and one-time partition migration are documented in the <a href="/guide?chapter=ota">OTA guide</a>.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -2187,7 +2200,7 @@ device state. Apply the updated MQTT ACL. Toggle submissions are audited as
 <code>can_tx_toggle</code>; no new table/migration or durable per-frame TX log is added.
 Do not run the simulator under the physical device ID during hardware tests.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -2248,7 +2261,7 @@ independent; updating the GUI does not flash firmware.</p>
 guarded changes and saved responses from HVBEOSK/be_repo. Successful diagnostic
 responses through ESP32 remain unverified. Turn periodic TX OFF before BMS work.</p>
 <h2 id="wi-fi-ota-update">Wi-Fi OTA update</h2>
-<p>Open <strong>Manage → OTA over Wi-Fi</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
+<p>Open <strong>Manage → OTA-TMU</strong> (<code>/ota</code>) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the <a href="/guide?chapter=ota">OTA guide</a>
@@ -2742,8 +2755,8 @@ diagnostic/response separately. Existing ADC/GPIO MQTT interfaces remain unchang
 prepared image and job state. Authenticated viewers may read it. It also returns
 <code>limits.max_application_bytes</code> (2031616), <code>limits.max_upload_bytes</code> (6291456),
 and <code>transport.server_mqtt_tls</code>. Optional chip fields <code>ip_address</code>,
-<code>wifi_rssi_dbm</code>, <code>uptime_ms</code> and <code>mqtt_tls</code> come from the running ESP32;
-older OTA firmware can omit them.
+<code>wifi_rssi_dbm</code>, <code>wifi_channel</code> (primary 2.4 GHz channel 1–14), <code>uptime_ms</code> and
+<code>mqtt_tls</code> come from the running ESP32. Older firmware can omit these measurements.
 <code>POST /api/v1/ota/image?device_id=ESP32_001&amp;filename=app.bin</code> accepts a raw
 <code>application/octet-stream</code> body (6 MiB maximum); BIN or app-only Intel HEX is
 validated and staged for ten minutes. It returns <code>upload_id</code>, version, size,

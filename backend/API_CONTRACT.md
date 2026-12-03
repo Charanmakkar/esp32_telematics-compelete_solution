@@ -209,8 +209,8 @@ diagnostic/response separately. Existing ADC/GPIO MQTT interfaces remain unchang
 prepared image and job state. Authenticated viewers may read it. It also returns
 `limits.max_application_bytes` (2031616), `limits.max_upload_bytes` (6291456),
 and `transport.server_mqtt_tls`. Optional chip fields `ip_address`,
-`wifi_rssi_dbm`, `uptime_ms` and `mqtt_tls` come from the running ESP32;
-older OTA firmware can omit them.
+`wifi_rssi_dbm`, `wifi_channel` (primary 2.4 GHz channel 1–14), `uptime_ms` and
+`mqtt_tls` come from the running ESP32. Older firmware can omit these measurements.
 `POST /api/v1/ota/image?device_id=ESP32_001&filename=app.bin` accepts a raw
 `application/octet-stream` body (6 MiB maximum); BIN or app-only Intel HEX is
 validated and staged for ten minutes. It returns `upload_id`, version, size,

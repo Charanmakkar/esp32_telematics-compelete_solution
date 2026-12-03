@@ -100,16 +100,17 @@ wifi_link_status_t wifi_manager_link_status(void)
     return link;
 }
 
-bool wifi_manager_info(char ip[16], int *rssi)
+bool wifi_manager_info(wifi_station_info_t *info)
 {
-    if (!ip || !rssi || !wifi_manager_connected()) return false;
+    if (!info || !wifi_manager_connected()) return false;
     esp_netif_t *station=esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
     esp_netif_ip_info_t address;
     wifi_ap_record_t access_point;
     if (!station || esp_netif_get_ip_info(station,&address)!=ESP_OK ||
         esp_wifi_sta_get_ap_info(&access_point)!=ESP_OK) return false;
-    snprintf(ip,16,IPSTR,IP2STR(&address.ip));
-    *rssi=access_point.rssi;
+    snprintf(info->ip, sizeof(info->ip), IPSTR, IP2STR(&address.ip));
+    info->rssi_dbm = access_point.rssi;
+    info->channel = access_point.primary;
     return true;
 }
 

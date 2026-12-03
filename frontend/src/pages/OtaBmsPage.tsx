@@ -16,10 +16,11 @@ import {
   Radio,
   ShieldCheck,
   SlidersHorizontal,
-  Zap,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { BmsTransferLog } from "../components/BmsTransferLog";
+import { LiveGatewayStatusStrip } from "../components/GatewayStatusStrip";
+import { SlideToProgram } from "../components/SlideToProgram";
 import { recordInteraction } from "../services/activity";
 import { useTelemetry } from "../hooks/useTelemetry";
 import { request } from "../services/api";
@@ -34,7 +35,11 @@ type Preview = {
   tx_id: number;
   rx_id: number;
   ota_component: Component;
-  image: { name: string; bytes: number; sha256: string; version: string };
+  image: {
+    name: string; bytes: number; sha256: string; version: string;
+    crc32?: string; header_hex?: string;
+    calibration_revisions?: { hardware: number; customer: number; internal: number };
+  };
 };
 type UploadReview = Preview | { image: Preview["image"]; workflow_error: string };
 type HistoryItem = {
@@ -94,7 +99,6 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [review, setReview] = useState<UploadReview | null>(null);
   const preview = review && "token" in review ? review : null;
-  const [confirmation, setConfirmation] = useState("");
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const [jobError, setJobError] = useState(false);
@@ -117,7 +121,8 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
   const address = targets.find((entry) => entry.instance === target);
   const checking = Boolean(probe && isActive(probe.status));
   const canPrepare = admin && !pending && !jobBusy && !checking;
-  const canProgram = canPrepare && Boolean(status?.ready && !statusError && preview && confirmation === preview.confirmation);
+  const canProgram = canPrepare && !statusError && Boolean(status?.ready && preview?.confirmation &&
+    preview.ota_component === component && preview.instance === target);
 
   useEffect(() => {
     session.current = true;
@@ -222,14 +227,12 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
     if (!preview) return;
     const timer = setTimeout(() => {
       setReview(null);
-      setConfirmation("");
       setFormError("Image review expired. Review the selected file again to continue.");
     }, preview.expires_seconds * 1000);
     return () => clearTimeout(timer);
   }, [preview]);
 
   function resetReview() {
-    setConfirmation("");
     setReview(null);
     setSelectedFile(null);
     setFormError("");
@@ -277,7 +280,7 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
     try {
       const result = await request<Job>("/api/v1/bms/jobs", {
         method: "POST",
-        body: JSON.stringify({ token: preview.token, confirmation }),
+        body: JSON.stringify({ token: preview.token, confirmation: preview.confirmation }),
       });
       if (!session.current) return;
       setJob(result);
@@ -324,6 +327,7 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
         <span className={`ob-status ob-path-status ${transportReady ? "ob-status-good" : ""}`} role="status"><span />{transportLabel}</span>
       </section>
 
+      <LiveGatewayStatusStrip deviceId={deviceId} />
       <div className="ob-workspace">
         <section id="ob-prepare" className="ob-card ob-prepare" aria-labelledby="ob-prepare-heading">
           <div className="ob-card-heading">
@@ -393,22 +397,22 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
             <h3 id="ob-review-heading"><CircleCheck size={18} /> {preview ? "Image validated" : "Uploaded file checked"}</h3>
             <dl>
               <div><dt>Uploaded file</dt><dd>{review.image.name}</dd></div>
-              <div><dt>Image version</dt><dd>{review.image.version}</dd></div>
+              <div><dt>Image version</dt><dd><strong>{review.image.version}</strong></dd></div>
+              {review.image.crc32 && <div><dt>HEX CRC32</dt><dd><code>{review.image.crc32}</code></dd></div>}
+              {review.image.header_hex && <div><dt>First 8 data bytes</dt><dd className="ob-fingerprint">{review.image.header_hex}</dd></div>}
+              {review.image.calibration_revisions && <div><dt>Calibration revisions</dt><dd>
+                HW {review.image.calibration_revisions.hardware} · Customer {review.image.calibration_revisions.customer} · Internal {review.image.calibration_revisions.internal}
+              </dd></div>}
               <div><dt>Data size</dt><dd>{sizeLabel(review.image.bytes)}</dd></div>
               {preview && <div><dt>CAN request / response</dt><dd>{hexId(preview.tx_id)} / {hexId(preview.rx_id)}</dd></div>}
               <div><dt>File SHA-256</dt><dd className="ob-fingerprint">{review.image.sha256}</dd></div>
             </dl>
             {"workflow_error" in review && <p className="ob-message" role="status">{review.workflow_error}</p>}
-            {preview && <>
-              <p>Keep the BMS awake and both devices powered until verification finishes.</p>
-              <label className="ob-confirm" htmlFor="ob-confirm">Type <strong>{preview.confirmation}</strong> to program {components[preview.ota_component].label.toLowerCase()} on instance {preview.instance}.
-                <input id="ob-confirm" autoComplete="off" spellCheck={false} value={confirmation} disabled={!canPrepare} onChange={(event) => setConfirmation(event.target.value)} />
-              </label>
-              {!transportReady && <p>Wait for a ready gateway before starting.</p>}
-              <button type="button" className="ob-program" disabled={!canProgram} onClick={() => void program()}>
-                <Zap size={17} />{pending === "start" ? "Starting update…" : `Program ${components[preview.ota_component].label.toLowerCase()}`}<ArrowRight size={17} />
-              </button>
-            </>}
+            <p>Keep the BMS awake and both devices powered until verification finishes.</p>
+            {!transportReady && <p>Wait for a ready gateway before starting.</p>}
+            <SlideToProgram key={`${preview?.token}:${canProgram}`}
+              component={component} instance={target} disabled={!canProgram} starting={pending === "start"}
+              onConfirm={() => void program()} />
           </div>}
           {selectedFile && !preview && !pending && <button type="button" className="primary-button" disabled={!canPrepare}
             onClick={() => void upload(selectedFile)}>Review selected file again</button>}

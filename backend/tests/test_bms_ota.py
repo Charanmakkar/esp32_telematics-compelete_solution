@@ -13,6 +13,9 @@ def make_hex(start, software_id, *, major=6, bad_crc=False):
     data = bytearray(144)
     data[4:10] = bytes.fromhex("000000014EA2")
     data[10:14] = bytes([major, 4, 2, software_id])
+    if software_id == 2:
+        data[36:40] = len(data).to_bytes(4, "big")
+        data[40:43] = bytes([6, 50, 19])
     crc = zlib.crc32(data[4:]) ^ int(bad_crc)
     data[:4] = crc.to_bytes(4, "big")
 
@@ -173,6 +176,16 @@ def test_file_review_without_release_profile(ota_bms, monkeypatch, component, st
     assert "BMS_REFERENCE_ROOT" in receipt["workflow_error"]
     assert receipt["image"]["name"] == "release.hex"
     assert receipt["image"]["version"] == "6.4.2"
+    assert receipt["image"]["crc32"] == data[:4].hex().upper()
+    assert receipt["image"]["header_hex"] == data[:8].hex(" ").upper()
+    if component == "calibration":
+        assert receipt["image"]["calibration_revisions"] == {
+            "hardware": 6,
+            "customer": 50,
+            "internal": 19,
+        }
+    else:
+        assert "calibration_revisions" not in receipt["image"]
     assert receipt["image"]["sha256"] == hashlib.sha256(raw).hexdigest()
     assert receipt["image"]["download_sha256"] == hashlib.sha256(data).hexdigest()
     assert not runtime.bms.previews and not runtime.bms.active

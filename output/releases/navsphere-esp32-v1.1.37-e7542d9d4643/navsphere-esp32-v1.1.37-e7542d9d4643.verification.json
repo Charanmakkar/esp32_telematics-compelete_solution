@@ -1,0 +1,74 @@
+{
+  "verified_at_utc": "2026-12-03T20:06:32+00:00",
+  "source": {
+    "sw_version": "1.1.37",
+    "source_sha256": "e7542d9d46436f86abf6d6415be9daf7bf3ab97c667e939d04fabc91c15e5e27",
+    "built_at_utc": "2026-12-03T20:04:17+00:00"
+  },
+  "target": "esp32",
+  "esp_idf": "v6.0.2",
+  "hardware_flashed": false,
+  "nvs_included": false,
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "4MB",
+    "flash_freq": "40m"
+  },
+  "flash_files": {
+    "bootloader.bin": {
+      "offset": "0x1000",
+      "bytes": 26176,
+      "sha256": "20a6f8f595604dd40893c65d22522e668d1c070b86d99f0e2d0b5388988aa8dd"
+    },
+    "partition-table.bin": {
+      "offset": "0x8000",
+      "bytes": 3072,
+      "sha256": "3dd2c0974d26b07016f40be65b616b541d85ca498849bd8e8c60b4f5d96da395"
+    },
+    "navsphere-esp32-v1.1.37-e7542d9d4643.bin": {
+      "offset": "0x10000",
+      "bytes": 1040032,
+      "sha256": "5bae7de3a6148bc244fa74f8b4e372f1e6a8d5b1ee138e9f207c9416e856f179"
+    },
+    "ota_data_initial.bin": {
+      "offset": "0x3f0000",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    }
+  },
+  "flash_args": "flash_args",
+  "ota_application": {
+    "bin": "navsphere-esp32-v1.1.37-e7542d9d4643.bin",
+    "intel_hex": "navsphere-esp32-v1.1.37-e7542d9d4643.hex",
+    "image_sha256": "417792b8f4d7ad6a182891c730302e6fdcbd48ad95e18e55958dcfcddb979ded",
+    "slot_size": 2031616
+  },
+  "checks": {
+    "source_fingerprint_and_app_descriptor": true,
+    "firmware_and_gui_identity_match": true,
+    "app_and_bootloader_esptool_integrity": true,
+    "ota_bin_and_hex_parser_round_trip": true,
+    "usb_offsets_and_merged_bytes": true,
+    "partition_table_matches_existing_layout": true,
+    "flash_offsets_preserve_nvs": true
+  },
+  "esptool_app": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0x80 (valid)",
+    "Validation hash": "417792b8f4d7ad6a182891c730302e6fdcbd48ad95e18e55958dcfcddb979ded (valid)",
+    "App version": "1.1.37",
+    "ESP-IDF": "v6.0.2"
+  },
+  "esptool_bootloader": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0x9a (valid)",
+    "Validation hash": "de54127155acb91534e310f2f3083d7703450013c9ea74970744497a6d2733d6 (valid)",
+    "ESP-IDF": "v6.0.2"
+  }
+}

@@ -105,7 +105,7 @@
 .workspace-hero-actions .button.secondary:hover { background: #c1ffe8; }
 .workspace-hero-actions .select-field { display: flex; flex-direction: row; align-items: center; gap: 7px; color: #d2e2ed; font-size: .83rem; }
 .workspace-hero-actions .select-field select { background: #192d3d; border: 1px solid #547082; color: #f2f7fb; border-radius: 9px; }
-.app-shell :is(.panel, .channel-card, .metric-card, .ota-summary article, .ota-page .ota-card, .can-transmit, .can-library-details, .can-statistics, .bms-summary > span) {
+.app-shell :is(.panel, .channel-card, .metric-card, .ota-page .ota-card, .can-transmit, .can-library-details, .can-statistics, .bms-summary > span) {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;

@@ -44,7 +44,9 @@ def as_hex(data, origin=0x10000):
 def test_bin_and_hex_match():
     data = image()
     assert inspect_image("app.bin", data)[0] == data
-    assert inspect_image("app.hex", as_hex(data))[0] == data
+    decoded, info = inspect_image("app.hex", as_hex(data))
+    assert decoded == data
+    assert info["version"] == "9.0.1"
     assert inspect_image("app.bin", data)[1]["image_sha256"] == data[-32:].hex()
 
 
@@ -238,11 +240,18 @@ def test_device_rejection_at_finish_is_failure_not_unconfirmed(admin):
 
 def test_network_status_and_upload_limits(admin):
     app, client = admin
-    status = chip(ip_address="192.168.10.60", wifi_rssi_dbm=-63, uptime_ms=5408000, mqtt_tls=False)
+    status = chip(
+        ip_address="192.168.10.60",
+        wifi_rssi_dbm=-63,
+        wifi_channel=6,
+        uptime_ms=5408000,
+        mqtt_tls=False,
+    )
     app.state.runtime.ota.receive("navsphere/ESP32_001/ota/status", json.dumps(status))
     response = client.get("/api/v1/ota").json()
     assert response["chip"]["ip_address"] == "192.168.10.60"
     assert response["chip"]["wifi_rssi_dbm"] == -63
+    assert response["chip"]["wifi_channel"] == 6
     runtime = app.state.runtime
     runtime.can.status["ESP32_001"] = {"boot_id": status["boot_id"]}
     link = client.get("/api/v1/can/tx").json()["link"]
@@ -260,6 +269,15 @@ def test_network_status_and_upload_limits(admin):
     assert response["chip"]["uptime_ms"] == 5408000
     assert response["limits"]["max_application_bytes"] == 1984 * 1024
     assert response["transport"]["server_mqtt_tls"] is False
+
+
+@pytest.mark.parametrize("channel", [True, 0, 15, "6"])
+def test_unusable_wifi_channel_keeps_other_chip_measurements(admin, channel):
+    app, client = admin
+    status = chip(wifi_channel=channel, wifi_rssi_dbm=-63)
+    app.state.runtime.ota.receive("navsphere/ESP32_001/ota/status", json.dumps(status))
+    measured = client.get("/api/v1/ota").json()["chip"]
+    assert "wifi_channel" not in measured and measured["wifi_rssi_dbm"] == -63
 
 
 @pytest.mark.parametrize(

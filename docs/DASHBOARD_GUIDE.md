@@ -9,11 +9,13 @@ Use the device selector to choose the gateway before starting work. The overview
 | Controls | Request GPIO A or B, then check the device acknowledgement and reported state. Control A uses GPIO2 and Control B uses GPIO4. |
 | CAN | Inspect captured classic CAN traffic, DBC decoding and error counters. Review [periodic transmission limitations](firmware/CAN_TX_GUIDE.md) before using periodic TX. |
 | BMS | Run configured diagnostic reads, review supported workflows and inspect their results. See [BMS workflows](development/BE_CLIENT_IMPLEMENTATION.md). |
-| OTA | Update the ESP32 itself using the [ESP32 OTA guide](firmware/OTA_GUIDE.md). Check the chip-reported version, image and boot confirmation. |
+| OTA-TMU | Update the ESP32 itself using the [ESP32 OTA guide](firmware/OTA_GUIDE.md). Check the chip-reported version, image and boot confirmation. |
 | OTA-BMS | Update the BMS application or calibration through the selected gateway. The section below covers instance selection, live transfer and recovery. |
 | Activity | Look up sign-ins, dashboard navigation, operator actions and device jobs by user and time. Administrators can inspect other users. Other signed-in users see their own activity. |
 | Account | Check your identity, change your password and manage the current sign-in. |
 | Project guide | Search the chapter contents, follow references and revisit dated hardware test results. API schemas for this running server are available in [Swagger](/docs). |
+
+OTA-TMU, OTA-BMS and CAN show the selected gateway's Wi-Fi signal in dBm, channel, IP address, installed firmware version and uptime. A signal closer to zero is stronger. **Last known readings** marks a stale report. A dash means the ESP32 has yet to report that value.
 
 ## Update the BMS on instance 1
 
@@ -21,7 +23,7 @@ Use the device selector to choose the gateway before starting work. The overview
 2. Sign in as an administrator and open **OTA-BMS**. Select the gateway connected to this bus. **Gateway ready** describes its connection to the dashboard. Select the instance defined by the BMS release. For the installed ABS HV release, **instance 1** uses request ID `0x7E4` and response ID `0x7EC`.
 3. Select **Check BMS connection**. A successful check reads the target's operating mode. Gateways with diagnostic protocol v4 can send the supported network wake first. With a v3 gateway, wake the target using the normal bench procedure before the check. A connection check does not erase flash.
 4. Choose **Application** or **Calibration**, then **Choose a HEX file from this device**. Select the file on the computer or phone running the browser. The browser uploads its contents to PC102 for validation. Compare the displayed file SHA-256 with your original file. If the server needs the matching BMS release package, keep the page open and use **Review selected file again** after the package is configured.
-5. Review the filename, image version, decoded size, SHA-256 and CAN IDs. The backend has already checked the flash region. Type `CONFIRM` and select the program button once. The backend executes the operation through Wi-Fi/MQTT to the ESP32, which performs CAN diagnostics. Keep the BMS and gateway powered through reset and verification. Refreshing the dashboard reconnects to the job.
+5. Review the image version, HEX CRC, decoded size, file SHA-256 and CAN IDs. When the gateway is ready, drag the handle under the reviewed file to the far right and release it to start programming. Releasing early cancels the gesture. With a keyboard, focus the slider, press End, then Enter. Keep the BMS and gateway powered through reset and verification. Refreshing the dashboard reconnects to the job.
 6. Follow the transfer progress and **CAN transfer log**. The byte counter advances after a matching BMS block acknowledgement. Intel HEX contains text and address records, so the file size on disk can be larger than the displayed total. A full progress bar finishes the data-transfer phase. Wait for **Completed**, application-mode readback and the matching BMS CRC before considering the update successful.
 7. Select an entry in **Flash history** to revisit its progress, verification and exchanges. Use **Activity** to identify who initiated the job. The gateway normally returns to listen-only after releasing the diagnostic session.
 

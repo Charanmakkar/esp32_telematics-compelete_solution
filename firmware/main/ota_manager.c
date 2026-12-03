@@ -125,10 +125,13 @@ static void status(void)
     cJSON_AddStringToObject(root,"partition",esp_ota_get_running_partition()->label);
     cJSON_AddNumberToObject(root,"uptime_ms",(double)app_uptime_ms());
     cJSON_AddBoolToObject(root,"mqtt_tls",mqtt_manager_transport_tls());
-    char ip[16]; int rssi=0;
-    if (wifi_manager_info(ip,&rssi)) {
-        cJSON_AddStringToObject(root,"ip_address",ip);
-        cJSON_AddNumberToObject(root,"wifi_rssi_dbm",rssi);
+    wifi_station_info_t station;
+    if (wifi_manager_info(&station)) {
+        cJSON_AddStringToObject(root, "ip_address", station.ip);
+        cJSON_AddNumberToObject(root, "wifi_rssi_dbm", station.rssi_dbm);
+        if (station.channel >= 1 && station.channel <= 14) {
+            cJSON_AddNumberToObject(root, "wifi_channel", station.channel);
+        }
     }
     cJSON_AddNumberToObject(root,"slot_size",slot ? slot->size : 0);
     cJSON_AddNumberToObject(root,"max_chunk_bytes",OTA_CHUNK_BYTES);

@@ -90,7 +90,9 @@ it("shows a rejected file beside the picker and prevents installing an older sta
   expect(screen.getByRole("button", { name: "Install firmware over Wi-Fi" })).toBeDisabled();
 });
 it("keeps accepted-file feedback visible when reopening the picker for retry", async () => {
-  mocks.request.mockResolvedValue({ device_id: "ESP32_001", fresh: false, busy: false, chip: null });
+  const image = { upload_id: "new", filename: "firmware.bin", version: "1.4.0", image_sha256: "target-hash", size: 1024 };
+  mocks.request.mockImplementation((path: string) => Promise.resolve(path.includes("/ota/image?") ? image :
+    { device_id: "ESP32_001", fresh: false, busy: false, chip: null }));
   render(<OtaPage />);
   const input = screen.getByLabelText("Firmware file");
   fireEvent.change(input, { target: { files: [new File(["app"], "firmware.bin")] } });
@@ -98,4 +100,21 @@ it("keeps accepted-file feedback visible when reopening the picker for retry", a
   fireEvent.click(input);
   expect(input).toHaveValue("");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
+it("uses the selected HEX receipt immediately and cannot install a previously staged file", async () => {
+  const previous = { upload_id: "old", filename: "old.bin", version: "1.0.0", image_sha256: "old-hash", size: 1024 };
+  const selected = { ...previous, upload_id: "new", filename: "release.hex", version: "2.3.4", image_sha256: "new-hash" };
+  const status = { device_id: "ESP32_001", fresh: true, busy: false, prepared: previous,
+    chip: { version: "2.3.4", image_sha256: "running-hash", confirmed: true, state: "idle" } };
+  mocks.request.mockImplementation((path: string) => Promise.resolve(path.includes("/ota/image?") ? selected : status));
+  render(<OtaPage />);
+  await screen.findByText(previous.filename);
+  fireEvent.change(screen.getByLabelText("Firmware file"), { target: { files: [new File(["HEX"], selected.filename)] } });
+  expect(await screen.findByText(selected.filename)).toBeInTheDocument();
+  expect(screen.getByText("Target version").nextElementSibling).toHaveTextContent("v2.3.4");
+  expect(screen.getByText("Same version, different image")).toBeInTheDocument();
+  expect(screen.queryByText(previous.filename)).not.toBeInTheDocument();
+  expect(screen.getByRole("checkbox")).toBeDisabled();
+  expect(mocks.request.mock.calls.some(([path]) => path === "/api/v1/ota/start")).toBe(false);
 });

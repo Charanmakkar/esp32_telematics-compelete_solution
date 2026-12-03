@@ -47,7 +47,7 @@ Do not run the simulator under the physical device ID during hardware tests.
 
 ## Wi-Fi OTA update
 
-Open **Manage → OTA over Wi-Fi** (`/ota`) to upload an application BIN/Intel HEX,
+Open **Manage → OTA-TMU** (`/ota`) to upload an application BIN/Intel HEX,
 review its target version and update the ESP32 through the existing MQTT connection.
 The page reports the actual running chip version and image SHA-256; success requires
 a new confirmed boot with the uploaded fingerprint. See the [OTA guide](../docs/firmware/OTA_GUIDE.md)

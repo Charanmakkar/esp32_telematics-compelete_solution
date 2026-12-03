@@ -119,6 +119,10 @@ class OtaService:
                 type(data["wifi_rssi_dbm"]) is not int or not -127 <= data["wifi_rssi_dbm"] <= 0
             ):
                 raise ValueError("Invalid Wi-Fi signal")
+            if "wifi_channel" in data and (
+                type(data["wifi_channel"]) is not int or not 1 <= data["wifi_channel"] <= 14
+            ):
+                data.pop("wifi_channel")
             if "uptime_ms" in data and (
                 type(data["uptime_ms"]) is not int or not 0 <= data["uptime_ms"] < 2**53
             ):

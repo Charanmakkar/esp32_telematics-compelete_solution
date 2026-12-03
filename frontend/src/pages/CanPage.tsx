@@ -7,6 +7,7 @@ import { useAuth } from "../hooks/useAuth";
 import { request } from "../services/api";
 import { CanStatistics } from "../components/CanStatistics";
 import { CanTransmit } from "../components/CanTransmit";
+import { LiveGatewayStatusStrip } from "../components/GatewayStatusStrip";
 
 type Signal = { name: string; value: number | null; unit?: string; label?: string };
 type Frame = { can_id: number; extended: boolean; rtr: boolean; dlc: number; data: string;
@@ -107,6 +108,7 @@ export function CanPage() {
   return <section className="can-page">
     <WorkspaceHero icon={Cable} art="network" title="CAN data"
       description={`Classic CAN · 500 kbit/s · GPIO25 TX / GPIO26 RX · ${mode}`} />
+    <LiveGatewayStatusStrip deviceId={deviceId} />
     <CanTransmit deviceId={deviceId} canControl={user?.role === "admin" && !user.must_change_password} />
     <p role="status" className={connected ? "can-good" : "can-warning"}>
       {connected ? "CAN logger online" : "Waiting for CAN logger / stale connection"} — latest values refresh every second.

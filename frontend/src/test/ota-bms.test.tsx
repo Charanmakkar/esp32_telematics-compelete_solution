@@ -7,7 +7,8 @@ vi.mock("../services/api", () => ({ request: mocks.request }));
 vi.mock("../hooks/useTelemetry", () => ({ useTelemetry: () => ({ deviceId: "ESP32_001" }) }));
 vi.mock("../hooks/useAuth", () => ({ useAuth: () => ({ user: { role: mocks.role, must_change_password: false } }) }));
 
-const image = { name: "release #1.hex", bytes: 16384, sha256: "d".repeat(64), version: "6.4.2" };
+const image = { name: "release #1.hex", bytes: 16384, sha256: "d".repeat(64), version: "6.4.2",
+  crc32: "F8EDD468", header_hex: "F8 ED D4 68 00 00 00 01" };
 const ready = { ready: true, reason: null, jobs: [], default_instance: 1, gateway_version: 4,
   targets: [1, 2, 3].map((instance) => ({ instance, tx_id: 0x640 + instance, rx_id: 0x650 + instance })) };
 const job = {
@@ -48,13 +49,46 @@ it("binds raw upload to the selected component and instance and requires separat
   expect(Object.fromEntries(new URLSearchParams(path.split("?")[1]))).toEqual({ device_id: "ESP32_001", filename: file.name, component: "calibration", instance: "3", allow_file_review: "true" });
   expect(options).toMatchObject({ method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file });
   expect(screen.getByText(image.version)).toBeInTheDocument();
-  const program = screen.getByRole("button", { name: "Program calibration" });
-  expect(program).toBeDisabled();
+  const slider = screen.getByRole("slider", { name: "Slide to program calibration on instance 3" });
+  const bounds = new DOMRect(0, 0, 300, 44);
+  vi.spyOn(slider.parentElement!, "getBoundingClientRect").mockReturnValue(bounds);
+  slider.setPointerCapture = vi.fn();
+  const pointer = (type: string, x: number) => {
+    const event = new MouseEvent(type, { bubbles: true, clientX: x, button: 0 });
+    Object.defineProperty(event, "pointerId", { value: 1 });
+    fireEvent(slider, event);
+  };
+  fireEvent.click(slider);
+  pointer("pointerdown", 20);
+  pointer("pointermove", 170);
+  expect(slider).toHaveAttribute("aria-valuenow", "50");
+  pointer("pointerup", 170);
+  expect(slider).toHaveAttribute("aria-valuenow", "0");
+  pointer("pointerdown", 20);
+  pointer("pointermove", 320);
+  pointer("pointercancel", 320);
+  pointer("pointerup", 320);
   expect(mocks.request.mock.calls.some(([url]) => url === "/api/v1/bms/jobs")).toBe(false);
-  fireEvent.change(screen.getByLabelText(/Type CONFIRM to program calibration on instance 3/i), { target: { value: "CONFIRM" } });
-  fireEvent.click(program);
+  pointer("pointerdown", 20);
+  pointer("pointermove", 320);
+  pointer("pointerup", 320);
+  pointer("pointerup", 320);
   await waitFor(() => expect(screen.getByRole("progressbar", { name: "CAN transfer progress" })).toHaveAttribute("value", "50"));
   expect(mocks.request).toHaveBeenCalledWith("/api/v1/bms/jobs", { method: "POST", body: JSON.stringify({ token: "preview", confirmation: "CONFIRM" }) });
+  expect(mocks.request.mock.calls.filter(([url]) => url === "/api/v1/bms/jobs")).toHaveLength(1);
+});
+
+it("lets a keyboard user reach the end and confirm, and clears progress on blur", async () => {
+  render(<OtaBmsPage />);
+  await uploadRelease();
+  const slider = screen.getByRole("slider", { name: /Slide to program application/ });
+  fireEvent.keyDown(slider, { key: "End" });
+  fireEvent.blur(slider);
+  fireEvent.keyDown(slider, { key: "Enter" });
+  expect(mocks.request.mock.calls.some(([url]) => url === "/api/v1/bms/jobs")).toBe(false);
+  fireEvent.keyDown(slider, { key: "End" });
+  fireEvent.keyDown(slider, { key: "Enter" });
+  await screen.findByRole("progressbar", { name: "CAN transfer progress" });
 });
 
 it("keeps the client file for retry when only file validation is available", async () => {
@@ -70,21 +104,23 @@ it("keeps the client file for retry when only file validation is available", asy
   expect(await screen.findByText("Uploaded file checked")).toBeInTheDocument();
   expect(screen.getByText(image.name)).toBeInTheDocument();
   expect(screen.getByText(image.sha256)).toBeInTheDocument();
-  expect(screen.queryByRole("button", { name: "Program application" })).not.toBeInTheDocument();
+  expect(screen.getByText(image.crc32)).toBeInTheDocument();
+  expect(screen.getByText(image.header_hex)).toBeInTheDocument();
+  expect(screen.getByRole("slider", { name: /Slide to program application/ })).toBeDisabled();
   workflowAvailable = true;
   fireEvent.click(screen.getByRole("button", { name: "Review selected file again" }));
   expect(await screen.findByText("Image validated")).toBeInTheDocument();
   const uploads = mocks.request.mock.calls.filter(([url]) => url.startsWith("/api/v1/bms/ota/preview?"));
   expect(uploads).toHaveLength(2);
   for (const [, options] of uploads) expect(options.body).toBe(file);
-  expect(screen.getByRole("button", { name: "Program application" })).toBeDisabled();
+  expect(screen.getByRole("slider", { name: /Slide to program application/ })).toBeEnabled();
 });
 
 it("invalidates a preview when its target changes", async () => {
   render(<OtaBmsPage />);
   await uploadRelease();
   fireEvent.change(screen.getByLabelText("BMS instance"), { target: { value: "2" } });
-  expect(screen.queryByRole("button", { name: "Program application" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("slider", { name: /Slide to program application/ })).not.toBeInTheDocument();
 });
 
 it("lets administrators prepare offline but blocks programming until the gateway is ready", async () => {
@@ -94,8 +130,11 @@ it("lets administrators prepare offline but blocks programming until the gateway
   render(<OtaBmsPage />);
   expect(await screen.findByText("Waiting for CAN status")).toBeInTheDocument();
   await uploadRelease();
-  fireEvent.change(screen.getByLabelText(/Type CONFIRM to program application/i), { target: { value: "CONFIRM" } });
-  expect(screen.getByRole("button", { name: "Program application" })).toBeDisabled();
+  const slider = screen.getByRole("slider", { name: /Slide to program application/ });
+  expect(slider).toBeDisabled();
+  fireEvent.keyDown(slider, { key: "End" });
+  fireEvent.keyDown(slider, { key: "Enter" });
+  expect(mocks.request.mock.calls.some(([url]) => url === "/api/v1/bms/jobs")).toBe(false);
 });
 
 it("resumes tracking a running update after reopening the page", async () => {

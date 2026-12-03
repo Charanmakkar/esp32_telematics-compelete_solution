@@ -1,0 +1,5 @@
+--flash-mode dio --flash-size 4MB --flash-freq 40m
+0x1000 bootloader.bin
+0x8000 partition-table.bin
+0x10000 navsphere-esp32-v1.1.37-e7542d9d4643.bin
+0x3f0000 ota_data_initial.bin

@@ -32,7 +32,7 @@ const pageNames: Record<string, string> = {
   "/controls": "Device controls",
   "/can": "CAN data",
   "/bms": "BMS diagnostics",
-  "/ota": "OTA over Wi-Fi",
+  "/ota": "OTA-TMU",
   "/ota-bms": "OTA-BMS",
   "/account": "Account security",
   "/activity": "Activity log",
@@ -146,7 +146,7 @@ export function Layout() {
             <ShieldCheck size={18} />
             <span>Account & security</span>
           </NavLink>
-          <NavLink to="/ota"><Radio size={18} /><span>OTA over Wi-Fi</span></NavLink>
+          <NavLink to="/ota"><Radio size={18} /><span>OTA-TMU</span></NavLink>
           <NavLink to="/ota-bms"><BatteryCharging size={18} /><span>OTA-BMS</span></NavLink>
           <NavLink to="/activity"><History size={18} /><span>Activity log</span></NavLink>
           <NavLink to="/guide"><BookOpen size={18} /><span>Project guide</span></NavLink>

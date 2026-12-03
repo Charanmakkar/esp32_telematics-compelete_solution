@@ -310,7 +310,22 @@ def validate_ota_image(image_kind, segments):
         raise ValueError("Bootloader migration images cannot be used for an OTA-BMS update")
     if software_id != (2 if image_kind == "cal" else 1) or data[34] != 0:
         raise ValueError("The image build descriptor does not match the selected component or slot")
-    return dict(crc32=f"{crc:08X}", version=f"{major}.{minor}.{patch}")
+    metadata = dict(
+        crc32=data[:4].hex().upper(),
+        header_hex=data[:8].hex(" ").upper(),
+        version=f"{major}.{minor}.{patch}",
+    )
+    if image_kind == "cal":
+        # ABS HV TsAmpCalAll places cal_size after the 36-byte build descriptor,
+        # followed by the three one-byte TsAmpCalInfoExt revision fields.
+        cal_size = int.from_bytes(data[36:40], "big")
+        if 43 <= cal_size <= len(data):
+            metadata["calibration_revisions"] = {
+                "hardware": data[40],
+                "customer": data[41],
+                "internal": data[42],
+            }
+    return metadata
 
 
 def program_image(exchange, segments, image_kind, progress, cancelled):
