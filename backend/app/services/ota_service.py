@@ -9,7 +9,10 @@ from queue import Empty, Full, Queue
 from time import monotonic, time
 from uuid import uuid4
 
+from pydantic import ValidationError
+
 from app.database.repository import audit
+from app.schemas.can import GatewayLink
 from app.services.ota_image import MAX_IMAGE, MAX_UPLOAD, inspect_image
 
 logger = logging.getLogger(__name__)
@@ -120,6 +123,12 @@ class OtaService:
                 type(data["uptime_ms"]) is not int or not 0 <= data["uptime_ms"] < 2**53
             ):
                 raise ValueError("Invalid uptime")
+            if "link" in data:
+                try:
+                    data["link"] = GatewayLink.model_validate(data["link"]).model_dump()
+                except ValidationError:
+                    # An invalid optional measurement must not hide a valid chip heartbeat.
+                    data.pop("link")
             if "mqtt_tls" in data and type(data["mqtt_tls"]) is not bool:
                 raise ValueError("Invalid transport status")
             if "max_chunk_bytes" in data and (
@@ -195,6 +204,18 @@ class OtaService:
                 "limits": {"max_application_bytes": MAX_IMAGE, "max_upload_bytes": MAX_UPLOAD},
                 "transport": {"server_mqtt_tls": self.runtime.settings.mqtt_tls},
             }
+
+    def link_status(self, device, boot):
+        with self.lock:
+            seen, chip = self.devices.get(device, (0, None))
+            if not chip or chip["boot_id"] != boot:
+                return None
+            link = dict(chip.get("link", {}))
+            if "wifi_rssi_dbm" in chip:
+                link["wifi_rssi_dbm"] = chip["wifi_rssi_dbm"]
+            if link:
+                link["age_seconds"] = round(monotonic() - seen, 1)
+            return link or None
 
     def prepare(self, device, filename, raw):
         self.check_device(device)

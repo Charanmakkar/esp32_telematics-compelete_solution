@@ -11,19 +11,32 @@
 #include "freertos/event_groups.h"
 #include "freertos/task.h"
 
-typedef struct { EventGroupHandle_t events; StaticEventGroup_t storage; } wifi_context_t;
-static wifi_context_t context;
+typedef struct {
+    EventGroupHandle_t events;
+    StaticEventGroup_t storage;
+    portMUX_TYPE link_lock;
+    wifi_link_status_t link;
+} wifi_context_t;
+static wifi_context_t context = {
+    .link_lock = portMUX_INITIALIZER_UNLOCKED,
+    .link = { .last_reason = -1 },
+};
 
 static void wifi_event(void *argument, esp_event_base_t base, int32_t id, void *data)
 {
-    (void)data;
     wifi_context_t *state = (wifi_context_t *)argument;
     if ((base == IP_EVENT) && (id == IP_EVENT_STA_GOT_IP)) {
         (void)xEventGroupSetBits(state->events, NAV_WIFI_CONNECTED_BIT);
         ESP_LOGI("wifi", "IP acquired");
     } else if ((base == WIFI_EVENT) && (id == WIFI_EVENT_STA_DISCONNECTED)) {
+        const wifi_event_sta_disconnected_t *event = data;
+        const int reason = event ? (int)event->reason : -1;
+        portENTER_CRITICAL(&state->link_lock);
+        if (state->link.disconnects < UINT32_MAX) { ++state->link.disconnects; }
+        state->link.last_reason = reason;
+        portEXIT_CRITICAL(&state->link_lock);
         (void)xEventGroupClearBits(state->events, NAV_WIFI_CONNECTED_BIT);
-        ESP_LOGW("wifi", "Disconnected; bounded reconnect worker will retry");
+        ESP_LOGW("wifi", "Disconnected (reason=%d)", reason);
     }
 }
 
@@ -77,6 +90,14 @@ esp_err_t wifi_manager_start(const app_config_t *config)
 bool wifi_manager_connected(void)
 {
     return (context.events != NULL) && ((xEventGroupGetBits(context.events) & NAV_WIFI_CONNECTED_BIT) != 0U);
+}
+
+wifi_link_status_t wifi_manager_link_status(void)
+{
+    portENTER_CRITICAL(&context.link_lock);
+    const wifi_link_status_t link = context.link;
+    portEXIT_CRITICAL(&context.link_lock);
+    return link;
 }
 
 bool wifi_manager_info(char ip[16], int *rssi)

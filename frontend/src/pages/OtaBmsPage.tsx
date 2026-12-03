@@ -36,6 +36,7 @@ type Preview = {
   ota_component: Component;
   image: { name: string; bytes: number; sha256: string; version: string };
 };
+type UploadReview = Preview | { image: Preview["image"]; workflow_error: string };
 type HistoryItem = {
   id: string;
   name: string;
@@ -90,7 +91,9 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
   const [instance, setInstance] = useState<number | null>(null);
   const [status, setStatus] = useState<UpdateStatus | null>(null);
   const [statusError, setStatusError] = useState(false);
-  const [preview, setPreview] = useState<Preview | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [review, setReview] = useState<UploadReview | null>(null);
+  const preview = review && "token" in review ? review : null;
   const [confirmation, setConfirmation] = useState("");
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [job, setJob] = useState<Job | null>(null);
@@ -218,16 +221,17 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
   useEffect(() => {
     if (!preview) return;
     const timer = setTimeout(() => {
-      setPreview(null);
+      setReview(null);
       setConfirmation("");
-      setFormError("Image review expired. Select the file again to continue.");
+      setFormError("Image review expired. Review the selected file again to continue.");
     }, preview.expires_seconds * 1000);
     return () => clearTimeout(timer);
   }, [preview]);
 
   function resetReview() {
     setConfirmation("");
-    setPreview(null);
+    setReview(null);
+    setSelectedFile(null);
     setFormError("");
   }
 
@@ -238,18 +242,23 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
       setFormError("Choose a nonempty Intel HEX (.hex) file.");
       return;
     }
+    if (file.size > 8 * 1024 * 1024) {
+      setFormError("Choose a HEX file of 8 MiB or less.");
+      return;
+    }
+    setSelectedFile(file);
     const controller = new AbortController();
     mutation.current = controller;
     setPending("upload");
-    const query = new URLSearchParams({ device_id: deviceId, filename: file.name, component, instance: String(target) });
+    const query = new URLSearchParams({ device_id: deviceId, filename: file.name, component, instance: String(target), allow_file_review: "true" });
     try {
-      const next = await request<Preview>(`/api/v1/bms/ota/preview?${query}`, {
+      const next = await request<UploadReview>(`/api/v1/bms/ota/preview?${query}`, {
         method: "POST",
         headers: { "Content-Type": "application/octet-stream" },
         body: file,
         signal: controller.signal,
       });
-      if (!controller.signal.aborted) setPreview(next);
+      if (!controller.signal.aborted) setReview(next);
     } catch (error) {
       if (!controller.signal.aborted) setFormError(error instanceof Error ? error.message : "The image could not be validated.");
     } finally {
@@ -368,36 +377,41 @@ function BmsUpdate({ deviceId, admin }: { deviceId: string; admin: boolean }) {
               else { resetReview(); setFormError("Drop one firmware file at a time."); }
             }}>
             <span className="ob-icon ob-mint"><FileCode2 size={23} /></span>
-            <strong>{pending === "upload" ? "Validating image…" : "Choose a file or drop it here"}</strong>
-            <small>Intel HEX · .hex</small>
-            <input type="file" accept=".hex" aria-label="BMS firmware file" disabled={!canPrepare} onChange={(event) => {
+            <strong>{pending === "upload" ? "Uploading and checking file…" : "Choose a HEX file from this device"}</strong>
+            <small>Or drop one .hex file here · Up to 8 MiB</small>
+            <input type="file" aria-label="BMS firmware file" disabled={!canPrepare} onChange={(event) => {
               const file = event.currentTarget.files?.[0];
               event.currentTarget.value = "";
               if (file) void upload(file);
             }} />
           </label>
 
-          {pending === "upload" && <p className="ob-message" role="status">Checking image records, addresses, and compatibility with the selected workflow.</p>}
+          {selectedFile && !review && <p className="ob-message ob-selected-file" role="status">Selected {selectedFile.name} ({sizeLabel(selectedFile.size)}) on this device.</p>}
           {formError && <p className="ob-message ob-message-error" role="alert"><CircleAlert size={17} />{formError}</p>}
 
-          {preview && <div className="ob-review" aria-labelledby="ob-review-heading">
-            <h3 id="ob-review-heading"><CircleCheck size={18} /> Image validated</h3>
+          {review && <div className="ob-review" aria-labelledby="ob-review-heading">
+            <h3 id="ob-review-heading"><CircleCheck size={18} /> {preview ? "Image validated" : "Uploaded file checked"}</h3>
             <dl>
-              <div><dt>File</dt><dd>{preview.image.name}</dd></div>
-              <div><dt>Image version</dt><dd>{preview.image.version}</dd></div>
-              <div><dt>Data size</dt><dd>{sizeLabel(preview.image.bytes)}</dd></div>
-              <div><dt>CAN request / response</dt><dd>{hexId(preview.tx_id)} / {hexId(preview.rx_id)}</dd></div>
-              <div><dt>SHA-256</dt><dd className="ob-fingerprint">{preview.image.sha256}</dd></div>
+              <div><dt>Uploaded file</dt><dd>{review.image.name}</dd></div>
+              <div><dt>Image version</dt><dd>{review.image.version}</dd></div>
+              <div><dt>Data size</dt><dd>{sizeLabel(review.image.bytes)}</dd></div>
+              {preview && <div><dt>CAN request / response</dt><dd>{hexId(preview.tx_id)} / {hexId(preview.rx_id)}</dd></div>}
+              <div><dt>File SHA-256</dt><dd className="ob-fingerprint">{review.image.sha256}</dd></div>
             </dl>
-            <p>Keep the BMS awake and both devices powered until verification finishes.</p>
-            <label className="ob-confirm" htmlFor="ob-confirm">Type <strong>{preview.confirmation}</strong> to program {components[preview.ota_component].label.toLowerCase()} on instance {preview.instance}.
-              <input id="ob-confirm" autoComplete="off" spellCheck={false} value={confirmation} disabled={!canPrepare} onChange={(event) => setConfirmation(event.target.value)} />
-            </label>
-            {!transportReady && <p>Wait for a ready gateway before starting.</p>}
-            <button type="button" className="ob-program" disabled={!canProgram} onClick={() => void program()}>
-              <Zap size={17} />{pending === "start" ? "Starting update…" : `Program ${components[preview.ota_component].label.toLowerCase()}`}<ArrowRight size={17} />
-            </button>
+            {"workflow_error" in review && <p className="ob-message" role="status">{review.workflow_error}</p>}
+            {preview && <>
+              <p>Keep the BMS awake and both devices powered until verification finishes.</p>
+              <label className="ob-confirm" htmlFor="ob-confirm">Type <strong>{preview.confirmation}</strong> to program {components[preview.ota_component].label.toLowerCase()} on instance {preview.instance}.
+                <input id="ob-confirm" autoComplete="off" spellCheck={false} value={confirmation} disabled={!canPrepare} onChange={(event) => setConfirmation(event.target.value)} />
+              </label>
+              {!transportReady && <p>Wait for a ready gateway before starting.</p>}
+              <button type="button" className="ob-program" disabled={!canProgram} onClick={() => void program()}>
+                <Zap size={17} />{pending === "start" ? "Starting update…" : `Program ${components[preview.ota_component].label.toLowerCase()}`}<ArrowRight size={17} />
+              </button>
+            </>}
           </div>}
+          {selectedFile && !preview && !pending && <button type="button" className="primary-button" disabled={!canPrepare}
+            onClick={() => void upload(selectedFile)}>Review selected file again</button>}
         </section>
 
         <div className="ob-aside">

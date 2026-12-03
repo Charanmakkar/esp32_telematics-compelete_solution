@@ -1472,6 +1472,18 @@
               ],
               "title": "X-Csrf-Token"
             }
+          },
+          {
+            "name": "allow_file_review",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Review the image when the BMS release profile is unavailable.",
+              "default": false,
+              "title": "Allow File Review"
+            },
+            "description": "Review the image when the BMS release profile is unavailable."
           }
         ],
         "responses": {

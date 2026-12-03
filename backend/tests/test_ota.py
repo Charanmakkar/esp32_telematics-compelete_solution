@@ -243,6 +243,20 @@ def test_network_status_and_upload_limits(admin):
     response = client.get("/api/v1/ota").json()
     assert response["chip"]["ip_address"] == "192.168.10.60"
     assert response["chip"]["wifi_rssi_dbm"] == -63
+    runtime = app.state.runtime
+    runtime.can.status["ESP32_001"] = {"boot_id": status["boot_id"]}
+    link = client.get("/api/v1/can/tx").json()["link"]
+    assert link["wifi_rssi_dbm"] == -63 and "mqtt_disconnects" not in link
+    status["link"] = {"wifi_disconnects": 0, "mqtt_disconnects": 2, "last_socket_errno": 104}
+    runtime.ota.receive("navsphere/ESP32_001/ota/status", json.dumps(status))
+    link = client.get("/api/v1/can/tx").json()["link"]
+    assert link["wifi_disconnects"] == 0 and link["last_socket_errno"] == 104
+    assert link["last_broker_code"] is None
+    status["link"]["mqtt_disconnects"] = True
+    runtime.ota.receive("navsphere/ESP32_001/ota/status", json.dumps(status))
+    assert "mqtt_disconnects" not in client.get("/api/v1/can/tx").json()["link"]
+    runtime.can.status["ESP32_001"]["boot_id"] = str(uuid4())
+    assert client.get("/api/v1/can/tx").json()["link"] is None
     assert response["chip"]["uptime_ms"] == 5408000
     assert response["limits"]["max_application_bytes"] == 1984 * 1024
     assert response["transport"]["server_mqtt_tls"] is False

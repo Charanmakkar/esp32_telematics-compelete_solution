@@ -45,7 +45,7 @@ it("binds raw upload to the selected component and instance and requires separat
   fireEvent.change(screen.getByLabelText("BMS instance"), { target: { value: "3" } });
   const file = await uploadRelease();
   const [path, options] = mocks.request.mock.calls.find(([url]) => url.startsWith("/api/v1/bms/ota/preview?"))!;
-  expect(Object.fromEntries(new URLSearchParams(path.split("?")[1]))).toEqual({ device_id: "ESP32_001", filename: file.name, component: "calibration", instance: "3" });
+  expect(Object.fromEntries(new URLSearchParams(path.split("?")[1]))).toEqual({ device_id: "ESP32_001", filename: file.name, component: "calibration", instance: "3", allow_file_review: "true" });
   expect(options).toMatchObject({ method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file });
   expect(screen.getByText(image.version)).toBeInTheDocument();
   const program = screen.getByRole("button", { name: "Program calibration" });
@@ -55,6 +55,29 @@ it("binds raw upload to the selected component and instance and requires separat
   fireEvent.click(program);
   await waitFor(() => expect(screen.getByRole("progressbar", { name: "CAN transfer progress" })).toHaveAttribute("value", "50"));
   expect(mocks.request).toHaveBeenCalledWith("/api/v1/bms/jobs", { method: "POST", body: JSON.stringify({ token: "preview", confirmation: "CONFIRM" }) });
+});
+
+it("keeps the client file for retry when only file validation is available", async () => {
+  const request = mocks.request.getMockImplementation()!;
+  let workflowAvailable = false;
+  mocks.request.mockImplementation((path: string, ...args: unknown[]) =>
+    path.startsWith("/api/v1/bms/ota/preview?") && !workflowAvailable
+      ? Promise.resolve({ image, workflow_error: "Configure the matching BMS release on the server." })
+      : request(path, ...args));
+  render(<OtaBmsPage />);
+  const file = new File([":00000001FF"], image.name, { type: "application/octet-stream" });
+  fireEvent.change(screen.getByLabelText("BMS firmware file"), { target: { files: [file] } });
+  expect(await screen.findByText("Uploaded file checked")).toBeInTheDocument();
+  expect(screen.getByText(image.name)).toBeInTheDocument();
+  expect(screen.getByText(image.sha256)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Program application" })).not.toBeInTheDocument();
+  workflowAvailable = true;
+  fireEvent.click(screen.getByRole("button", { name: "Review selected file again" }));
+  expect(await screen.findByText("Image validated")).toBeInTheDocument();
+  const uploads = mocks.request.mock.calls.filter(([url]) => url.startsWith("/api/v1/bms/ota/preview?"));
+  expect(uploads).toHaveLength(2);
+  for (const [, options] of uploads) expect(options.body).toBe(file);
+  expect(screen.getByRole("button", { name: "Program application" })).toBeDisabled();
 });
 
 it("invalidates a preview when its target changes", async () => {
@@ -164,15 +187,18 @@ it("pages through recorded CAN events and reports acknowledged bytes", async () 
     if (path.startsWith("/api/v1/bms/ota?")) return Promise.resolve({ ...ready, jobs: [
       { id: job.id, status: "running", component: "calibration", created_at: event.created_at },
     ] });
-    if (path.endsWith("/events")) return Promise.resolve({ events: [{ ...event, action: "Transfer block 17 · 126 bytes" }], older_before: 20 });
+    if (path.endsWith("/events")) return Promise.resolve({ events: [{ ...event, gateway_elapsed_ms: 0, action: "Transfer block 17 · 126 bytes" }], older_before: 20 });
     if (path.endsWith("/events?before=20")) return Promise.resolve({ events: [{ ...event, id: 9, action: "Enter programming session" }], older_before: null });
     return original(path, ...args);
   });
   render(<OtaBmsPage />);
   expect(await screen.findByText("Transfer block 17 · 126 bytes")).toBeInTheDocument();
+  expect(screen.getByText("Total 40 ms")).toBeInTheDocument();
+  expect(screen.getByText("ESP32 0 ms")).toBeInTheDocument();
   expect(screen.getByText(/8,192 \/ 16,384 bytes acknowledged by BMS/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Older" }));
   expect(await screen.findByText("Enter programming session")).toBeInTheDocument();
+  expect(screen.queryByText("ESP32 0 ms")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Latest" }));
   expect(await screen.findByText("Transfer block 17 · 126 bytes")).toBeInTheDocument();
 });

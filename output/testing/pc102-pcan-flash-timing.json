@@ -1,0 +1,163 @@
+{
+  "scope": "Passive PCAN-Trace metadata, format 1.1 (numbered records, time offsets in milliseconds). Directions are from the recording interface. Counts refer to the trace-type labels; zero explicit Error records does not establish an error-free bus. DLC counts include only Rx/Tx records. No identifiers or frame contents are retained.",
+  "method": "Capture span is latest minus earliest data timestamp, not full job or file duration. Quantiles use linear interpolation after sorting by timestamp. One-second bins start at the first data frame, and rate summaries exclude the partial final bin. The 500-frames/s threshold describes observed activity and is not a protocol criterion.",
+  "traces": {
+    "CAN_log_flashing_CAL.trc": {
+      "format_version": "1.1",
+      "source_bytes": 848710,
+      "count_trace_records": 12901,
+      "first_record_number": 1,
+      "last_record_number": 12901,
+      "record_number_discontinuities": 0,
+      "data_frame_count": 12899,
+      "marker_counts": {
+        "rx_data": 12899,
+        "tx_data": 0,
+        "warning": 2,
+        "error_type_records": 0,
+        "other": {}
+      },
+      "warning_offsets_s_from_first_data": [
+        0.0041,
+        5.6919
+      ],
+      "dlc_histogram_data_frames": {
+        "3": 501,
+        "4": 506,
+        "5": 100,
+        "7": 551,
+        "8": 11241
+      },
+      "total_reported_data_field_lengths": 97812,
+      "first_data_offset_ms": 14248.8,
+      "last_data_offset_ms": 36953.1,
+      "data_capture_span_s": 22.7043,
+      "mean_data_frames_per_second": 568.13,
+      "chronological_interarrival_ms": {
+        "n": 12898,
+        "min": 0.0,
+        "median": 0.1,
+        "p95": 9.2,
+        "p99": 14.6,
+        "max": 797.6
+      },
+      "same_recorded_timestamp_intervals": 5137,
+      "backwards_intervals_in_file_order": 0,
+      "largest_backward_step_ms": 0.0,
+      "full_one_second_frame_count": {
+        "n": 22,
+        "min": 3,
+        "median": 628.5,
+        "p95": 968.75,
+        "p99": 971.79,
+        "max": 972
+      },
+      "longest_sustained_run": {
+        "minimum_frames_per_second": 500,
+        "contiguous_full_seconds": 10,
+        "start_s_from_first_data": 6,
+        "end_s_from_first_data_exclusive": 16
+      },
+      "first_five_complete_one_second_counts": [
+        13,
+        11,
+        27,
+        6,
+        3
+      ],
+      "last_seven_complete_one_second_counts": [
+        907,
+        309,
+        200,
+        629,
+        628,
+        628,
+        628
+      ],
+      "final_partial_bin_s": 0.7043,
+      "final_partial_bin_frames": 440,
+      "max_gap_following_previous_data_offset_s": 3.4337,
+      "unsupported_inferences": [
+        "Whether firmware programming succeeded, all expected frames were captured, or any particular ECU sent or accepted an operation."
+      ],
+      "pattern": "Sparse first five seconds, ten consecutive full seconds above 500 frames/s, a slowdown, then four full seconds around 628\u2013629 frames/s near the tail."
+    },
+    "CAN_log_flashing_APP.trc": {
+      "format_version": "1.1",
+      "source_bytes": 6684347,
+      "count_trace_records": 100000,
+      "first_record_number": 1,
+      "last_record_number": 100000,
+      "record_number_discontinuities": 0,
+      "data_frame_count": 100000,
+      "marker_counts": {
+        "rx_data": 100000,
+        "tx_data": 0,
+        "warning": 0,
+        "error_type_records": 0,
+        "other": {}
+      },
+      "warning_offsets_s_from_first_data": [],
+      "dlc_histogram_data_frames": {
+        "3": 501,
+        "4": 506,
+        "5": 100,
+        "7": 551,
+        "8": 98342
+      },
+      "total_reported_data_field_lengths": 794620,
+      "first_data_offset_ms": 57787.1,
+      "last_data_offset_ms": 168897.5,
+      "data_capture_span_s": 111.1104,
+      "mean_data_frames_per_second": 900.006,
+      "chronological_interarrival_ms": {
+        "n": 99999,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 4.7,
+        "p99": 14.5,
+        "max": 463.2
+      },
+      "same_recorded_timestamp_intervals": 54028,
+      "backwards_intervals_in_file_order": 4,
+      "largest_backward_step_ms": 1.2,
+      "full_one_second_frame_count": {
+        "n": 111,
+        "min": 11,
+        "median": 907.0,
+        "p95": 974.0,
+        "p99": 1012.2,
+        "max": 1029
+      },
+      "longest_sustained_run": {
+        "minimum_frames_per_second": 500,
+        "contiguous_full_seconds": 105,
+        "start_s_from_first_data": 0,
+        "end_s_from_first_data_exclusive": 105
+      },
+      "first_five_complete_one_second_counts": [
+        974,
+        935,
+        908,
+        907,
+        907
+      ],
+      "last_seven_complete_one_second_counts": [
+        606,
+        11,
+        566,
+        629,
+        628,
+        628,
+        628
+      ],
+      "final_partial_bin_s": 0.1104,
+      "final_partial_bin_frames": 69,
+      "max_gap_following_previous_data_offset_s": 105.6376,
+      "unsupported_inferences": [
+        "Whether firmware programming succeeded, all expected frames were captured, or any particular ECU sent or accepted an operation."
+      ],
+      "pattern": "High sustained activity for 105 full seconds; a late low-volume second (11 frames), then a return to roughly 628\u2013629 frames/s near the tail. The recording ends at exactly 100,000 records while traffic is still present; the metadata does not establish completion or recorder truncation."
+    }
+  }
+}

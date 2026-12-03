@@ -5,6 +5,18 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 UInt = Annotated[int, Field(strict=True, ge=0, le=4294967295)]
 
 
+class GatewayLink(BaseModel):
+    model_config = ConfigDict(strict=True)
+    wifi_disconnects: UInt
+    mqtt_disconnects: UInt
+    last_wifi_reason: UInt | None = None
+    last_mqtt_error_type: UInt | None = None
+    last_socket_errno: int | None = None
+    last_broker_code: UInt | None = None
+    mqtt_last_error_uptime_ms: int | None = Field(default=None, ge=0)
+    mqtt_last_disconnect_uptime_ms: int | None = Field(default=None, ge=0)
+
+
 class CanTxState(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     enabled: bool

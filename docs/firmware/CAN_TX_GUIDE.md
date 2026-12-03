@@ -52,6 +52,20 @@ Unknown/stale means the current state is unconfirmed, including OFF. OFF with
 known stale state is best effort and still needs device acknowledgement.
 If a response is lost, the command may have applied: refresh before retrying.
 
+The CAN page shows the last reported Wi-Fi signal strength. Gateway builds
+with link diagnostics also report Wi-Fi and MQTT disconnect counts since boot,
+the last Wi-Fi disconnect reason, and the last MQTT error reported by the
+client. The socket error and broker return code describe that error event.
+The MQTT client can disconnect without reporting a new error. A stale report
+cannot confirm whether the gateway is still transmitting.
+
+When investigating a drop, compare the device boot ID, the change in the
+two disconnect counts, and the broker log for the same interval. A Wi-Fi
+disconnect increments the Wi-Fi counter. MQTT can disconnect while the
+station remains associated. A broker entry saying “session taken over”
+means a new connection used the existing client ID. A reconnect from the
+same ESP32 can produce that entry.
+
 ## Firmware and command behavior
 
 `can_tx_rules.c` defines the two profiles and strict control parser. `can_tx.c`

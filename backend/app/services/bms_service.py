@@ -119,7 +119,11 @@ class BmsService:
         )
         return self.submit(prepared["token"], "", actor)
 
-    def prepare_ota(self, device, instance, component, filename, raw, actor):
+    def prepare_ota(
+        self, device, instance, component, filename, raw, actor, allow_file_review=False
+    ):
+        if device not in self.rt.settings.allowed_devices:
+            raise ValueError("Unknown device")
         if not filename.lower().endswith(".hex") or any(
             char in "/\\:" or not char.isprintable() for char in filename
         ):
@@ -134,7 +138,18 @@ class BmsService:
             or entry["image_kind"] != image_kind
             or entry["app"]
         ):
-            raise ValueError("The selected BMS release workflow is unavailable")
+            if not allow_file_review:
+                raise ValueError("The selected BMS release workflow is unavailable")
+            image, segments = inspect_hex(filename, raw, client_format=True)
+            validate_image_region({"id": preset_id, "image_kind": image_kind}, segments)
+            image.update(validate_ota_image(image_kind, segments))
+            return {
+                "image": image,
+                "workflow_error": (
+                    "Programming requires the matching BMS release package on the server. "
+                    "Set BMS_REFERENCE_ROOT to its root directory and restart the backend."
+                ),
+            }
         return self.prepare(
             dict(device_id=device, instance=instance, kind="preset", entry_id=preset_id),
             actor,
@@ -495,6 +510,9 @@ class BmsService:
             if not waiter["event"].wait(timeout / 1000 + 3):
                 raise ValueError("ESP32 response timed out; request not retried")
             reply = waiter["reply"]
+            gateway_elapsed = reply.get("elapsed_ms")
+            if type(gateway_elapsed) is int and gateway_elapsed >= 0:
+                trace["gateway_elapsed_ms"] = gateway_elapsed
             trace.update(
                 response_hex="[redacted]" if sensitive else reply.get("response_hex", ""),
                 pending_count=reply.get("pending_count", 0),

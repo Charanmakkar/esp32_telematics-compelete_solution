@@ -1,0 +1,60 @@
+{
+  "verified_utc": "2026-12-03T13:55:00.325349+00:00",
+  "source": {
+    "sw_version": "1.1.36",
+    "source_sha256": "a3fbf6710b20ca0385e663dd0d7800ac4ead91dc3da23d6ab202f8ac4ef78393",
+    "built_at_utc": "2026-12-03T13:44:12+00:00"
+  },
+  "idf_revision": "7101770dc6db2667b3c477cc31365dd1acd6db4e",
+  "binary": "navsphere-esp32-v1.1.36-a3fbf6710b20.bin",
+  "checks": {
+    "workspace_and_build_source_fingerprint": true,
+    "canonical_generated_release_and_headers": true,
+    "workspace_firmware_inputs": true,
+    "release_stamp_in_image": true,
+    "source_version_and_esptool_target": true,
+    "esptool_checksum_and_image_digest": true,
+    "complete_application_fits_ota_slot": true,
+    "chip_report_field_names_linked": true,
+    "ota_partition_binary_matches_deployed": true,
+    "ota_metadata_binary_matches_deployed": true,
+    "heartbeat_fits_server_limit_with_maximum_field_widths": true,
+    "native_event_and_json_test": true,
+    "all_passed": true
+  },
+  "offline_ota_validator": {
+    "filename": "firmware.bin",
+    "version": "1.1.36",
+    "project": "firmware",
+    "size": 1039984,
+    "sha256": "335667722186a6bb6d68a0a2320d34dc3e298e0f0c196ff462821d3a1d9a2738",
+    "image_sha256": "fb25a7f25ab307553520b6c413aaf4b4c87a169b2b0a42217a31f376cd9df858",
+    "elf_sha256": "0ad8b540d01f5cbb743e4c21b92d24bed258474b8dceda521d183770e92178a0"
+  },
+  "image_info": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0xa9 (valid)",
+    "Validation hash": "fb25a7f25ab307553520b6c413aaf4b4c87a169b2b0a42217a31f376cd9df858 (valid)",
+    "Project name": "firmware",
+    "App version": "1.1.36",
+    "Compile time": "Dec  3 2026 19:21:46",
+    "ELF file SHA256": "0ad8b540d01f5cbb743e4c21b92d24bed258474b8dceda521d183770e92178a0",
+    "ESP-IDF": "v6.0.2"
+  },
+  "new_status_fields": [
+    "wifi_disconnects",
+    "last_wifi_reason",
+    "mqtt_disconnects",
+    "last_mqtt_error_type",
+    "last_socket_errno",
+    "last_broker_code",
+    "mqtt_last_error_uptime_ms",
+    "mqtt_last_disconnect_uptime_ms"
+  ],
+  "native_test": "PASS startup nulls, Wi-Fi reason, errno/refusal exclusivity, missing metadata, separate event uptimes, counter saturation, JSON bounds, 18 partial-allocation paths and 46 full-allocation paths\\n",
+  "deployment": "offline candidate only",
+  "heartbeat_bytes_at_maximum_field_widths": 840
+}

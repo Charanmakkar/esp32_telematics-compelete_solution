@@ -286,6 +286,8 @@ def test_job_mqtt_response_history_and_close(admin, monkeypatch):
             status="completed",
             response_hex="62F18601" if body["op"] == "request" else "",
         )
+        if body["op"] == "request":
+            reply["elapsed_ms"] = 0
         assert rt.bms.enqueue(
             "navsphere/" + device + "/diagnostic/response", json.dumps(reply).encode(), False
         )
@@ -308,6 +310,8 @@ def test_job_mqtt_response_history_and_close(admin, monkeypatch):
     assert result["result"]["decoded"][0]["value"] == 1
     assert result["result"]["listen_only_restored"]
     assert len(result["exchanges"]) == 2 and [x["op"] for x in published] == ["request", "close"]
+    assert result["exchanges"][0]["gateway_elapsed_ms"] == 0
+    assert "gateway_elapsed_ms" not in result["exchanges"][1]
     assert published[1]["issued_ms"] > published[0]["issued_ms"]
     assert client.post("/api/v1/bms/jobs", json={"token": preview["token"]}).status_code == 400
     assert not rt.bms.enqueue("topic", b"{}", True)

@@ -46,6 +46,7 @@ class CanTxService:
             "boot_id": status.get("boot_id"),
             "mode": status.get("mode"),
             "state": state,
+            "link": self.runtime.ota.link_status(device_id, status.get("boot_id")),
         }
 
     def command(self, device_id, enabled, actor):

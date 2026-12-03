@@ -1,4 +1,4 @@
-import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-DBXO7BZn.js";import{l as w,f as y,u as T,r,L as A}from"./react-Bn-bBa6L.js";import"./charts-Ct8a5ceU.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
+import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-BLwKv6nK.js";import{l as w,f as y,u as T,r,L as A}from"./react-Bn-bBa6L.js";import"./charts-Ct8a5ceU.js";const k=[{slug:"operations",group:"Operate",title:"Dashboard and BMS updates",html:`<h1 id="dashboard-and-bms-updates">Dashboard and BMS updates</h1>
 <p>Use the device selector to choose the gateway before starting work. The overview shows whether the source is hardware or simulator and when the last sample arrived. The gateway and BMS have separate firmware and separate update pages.</p>
 <table>
 <thead>
@@ -55,7 +55,7 @@ import{r as m,j as n,W as g,B as f,S as b,C as v}from"./index-DBXO7BZn.js";impor
 <li>Power the ESP32 and BMS and keep the bench supply stable. Connect CAN H, CAN L and the common reference on the 500 kbit/s network. Check <a href="/guide?chapter=can">wiring and termination</a>. Stop periodic CAN transmission and close any other programmer or diagnostic session.</li>
 <li>Sign in as an administrator and open <strong>OTA-BMS</strong>. Select the gateway connected to this bus. <strong>Gateway ready</strong> describes its connection to the dashboard. Select the instance defined by the BMS release. For the installed ABS HV release, <strong>instance 1</strong> uses request ID <code>0x7E4</code> and response ID <code>0x7EC</code>.</li>
 <li>Select <strong>Check BMS connection</strong>. A successful check reads the target's operating mode. Gateways with diagnostic protocol v4 can send the supported network wake first. With a v3 gateway, wake the target using the normal bench procedure before the check. A connection check does not erase flash.</li>
-<li>Choose <strong>Application</strong> for the release application (for example <code>abs_app.hex</code>) or <strong>Calibration</strong> for its calibration (for example <code>hva_cal.hex</code>). Select the Intel HEX directly. The implemented BMS profile uses its address records to validate the programmed region. Raw BIN has no address records and is unsupported by this BMS workflow.</li>
+<li>Choose <strong>Application</strong> or <strong>Calibration</strong>, then <strong>Choose a HEX file from this device</strong>. Select the file on the computer or phone running the browser. The browser uploads its contents to PC102 for validation. Compare the displayed file SHA-256 with your original file. If the server needs the matching BMS release package, keep the page open and use <strong>Review selected file again</strong> after the package is configured.</li>
 <li>Review the filename, image version, decoded size, SHA-256 and CAN IDs. The backend has already checked the flash region. Type <code>CONFIRM</code> and select the program button once. The backend executes the operation through Wi-Fi/MQTT to the ESP32, which performs CAN diagnostics. Keep the BMS and gateway powered through reset and verification. Refreshing the dashboard reconnects to the job.</li>
 <li>Follow the transfer progress and <strong>CAN transfer log</strong>. The byte counter advances after a matching BMS block acknowledgement. Intel HEX contains text and address records, so the file size on disk can be larger than the displayed total. A full progress bar finishes the data-transfer phase. Wait for <strong>Completed</strong>, application-mode readback and the matching BMS CRC before considering the update successful.</li>
 <li>Select an entry in <strong>Flash history</strong> to revisit its progress, verification and exchanges. Use <strong>Activity</strong> to identify who initiated the job. The gateway normally returns to listen-only after releasing the diagnostic session.</li>
@@ -3192,6 +3192,12 @@ Earlier PDFs, reports, snapshots and screenshots remain historical evidence;
 use the current Markdown OTA guide and this record for deployment decisions.
 No Git commit or remote publication is implied by this package.</p>
 `},{slug:"package",group:"Reference",title:"Packaged firmware",html:`<h1 id="compiled-esp32s-wroom-firmware">Compiled ESP32S-WROOM firmware</h1>
+<h2 id="pc102-deployment">PC102 deployment</h2>
+<p>The PC102 gateway and dashboard use v1.1.33, build <code>e13dceed4e9b</code>. The
+application image was flashed by USB and its flash contents verified. The
+gateway reads its MQTT endpoint from provisioned NVS. For this deployment set
+<code>NAV_MQTT_URI</code> to <code>mqtt://192.168.10.102:1883</code> when provisioning. The Wi-Fi
+and MQTT credentials belong to each installation and are supplied separately.</p>
 <p>The <a href="https://github.com/Charanmakkar/esp32_telematics-compelete_solution/blob/feature/add_CAN/output/firmware/manifest.json">manifest</a> identifies the packaged gateway image and whether the chip confirmed it on the bench. Diagnostic protocol v4 supports the ABS HV network wake and BMS run-mode check. See <a href="/guide?chapter=operations">dashboard operation</a> and the <a href="/guide?chapter=release">release record</a>.</p>
 <p>Built with ESP-IDF 6.0.2 for classic <code>esp32</code>, six ADC1 inputs, ControlA on
 GPIO2 and ControlB on GPIO4. CAN uses GPIO25 TX / GPIO26 RX at 500 kbit/s.

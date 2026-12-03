@@ -83,6 +83,31 @@ static bool confirmed(void)
     return result==ESP_ERR_NOT_FOUND || (result==ESP_OK &&
         (state==ESP_OTA_IMG_VALID || state==ESP_OTA_IMG_UNDEFINED));
 }
+
+static cJSON *add_link_number(cJSON *link, const char *key, int64_t value)
+{
+    return value < 0 ? cJSON_AddNullToObject(link, key) : cJSON_AddNumberToObject(link, key, (double)value);
+}
+
+static void add_link_status(cJSON *root)
+{
+    cJSON *link = cJSON_CreateObject();
+    if (!link) return;
+    const wifi_link_status_t wifi = wifi_manager_link_status();
+    const mqtt_link_status_t mqtt = mqtt_manager_link_status();
+    if (!cJSON_AddNumberToObject(link, "wifi_disconnects", wifi.disconnects) ||
+        !add_link_number(link, "last_wifi_reason", wifi.last_reason) ||
+        !cJSON_AddNumberToObject(link, "mqtt_disconnects", mqtt.disconnects) ||
+        !add_link_number(link, "last_mqtt_error_type", mqtt.last_error_type) ||
+        !add_link_number(link, "last_socket_errno", mqtt.last_socket_errno) ||
+        !add_link_number(link, "last_broker_code", mqtt.last_broker_code) ||
+        !add_link_number(link, "mqtt_last_error_uptime_ms", mqtt.last_error_uptime_ms) ||
+        !add_link_number(link, "mqtt_last_disconnect_uptime_ms", mqtt.last_disconnect_uptime_ms) ||
+        !cJSON_AddItemToObject(root, "link", link)) {
+        cJSON_Delete(link);
+    }
+}
+
 static void status(void)
 {
     /* Embedded marker lets the upload validator reject images that remove OTA. */
@@ -109,6 +134,7 @@ static void status(void)
     cJSON_AddNumberToObject(root,"max_chunk_bytes",OTA_CHUNK_BYTES);
     cJSON_AddBoolToObject(root,"confirmed",healthy && confirmed());
     cJSON_AddStringToObject(root,"state",active ? "transferring" : "idle");
+    add_link_status(root);
     char *json=cJSON_PrintUnformatted(root);
     if (json) { mqtt_manager_ota_publish("status",json); cJSON_free(json); }
     cJSON_Delete(root);

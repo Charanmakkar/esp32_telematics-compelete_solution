@@ -8,6 +8,7 @@ type TraceEvent = {
   status: string;
   created_at: string;
   elapsed_ms: number | null;
+  gateway_elapsed_ms?: number | null;
   error: string | null;
 };
 
@@ -52,7 +53,13 @@ export function BmsTransferLog({ jobId, live }: { jobId: string; live: boolean }
       <li key={event.id}>
         <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleTimeString()}</time>
         <div><strong>{event.action}</strong>{event.error && <small>{event.error}</small>}</div>
-        <span>{event.elapsed_ms !== null && `${event.elapsed_ms} ms`}</span>
+        <span>
+          {event.elapsed_ms != null && <span title="Time from server request to completion or timeout">Total {event.elapsed_ms} ms</span>}
+          {event.gateway_elapsed_ms != null && <>
+            <br />
+            <span title="ESP32 processing time, including time waiting for the BMS">ESP32 {event.gateway_elapsed_ms} ms</span>
+          </>}
+        </span>
         <span className={`ob-status ob-job-${event.status}`}><span />{event.status === "completed" ? "Completed" : "Failed"}</span>
       </li>)}</ol> : <p>{page ? "Awaiting the first recorded exchange." : "Loading exchanges…"}</p>}
     {(older || cursor) && <nav className="ob-event-nav" aria-label="Exchange log pages">

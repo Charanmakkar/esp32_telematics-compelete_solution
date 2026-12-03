@@ -39,10 +39,20 @@ typedef struct {
     bool incoming_retained;
     portMUX_TYPE counter_lock;
     uint32_t dropped;
+    mqtt_link_status_t link;
     bool diagnostic_reply_pending;
     bool ota_reply_pending;
 } mqtt_context_t;
-static mqtt_context_t context = { .counter_lock = portMUX_INITIALIZER_UNLOCKED };
+static mqtt_context_t context = {
+    .counter_lock = portMUX_INITIALIZER_UNLOCKED,
+    .link = {
+        .last_error_type = -1,
+        .last_socket_errno = -1,
+        .last_broker_code = -1,
+        .last_error_uptime_ms = -1,
+        .last_disconnect_uptime_ms = -1,
+    },
+};
 
 bool mqtt_manager_publish_can(const char *frames, uint32_t queue_drops, uint32_t serial_drops,
     uint32_t publish_drops, const char *statistics)
@@ -78,6 +88,15 @@ bool mqtt_manager_transport_tls(void)
 {
     return context.config && strncmp(context.config->mqtt_uri,"mqtts://",8)==0;
 }
+
+mqtt_link_status_t mqtt_manager_link_status(void)
+{
+    portENTER_CRITICAL(&context.counter_lock);
+    const mqtt_link_status_t link = context.link;
+    portEXIT_CRITICAL(&context.counter_lock);
+    return link;
+}
+
 bool mqtt_manager_ota_publish(const char *suffix, const char *json)
 {
     if (!mqtt_manager_is_connected()) return false;
@@ -197,6 +216,24 @@ static void receive_fragment(mqtt_context_t *state, const esp_mqtt_event_t *even
     }
 }
 
+static void record_mqtt_error(mqtt_context_t *state, const esp_mqtt_error_codes_t *error)
+{
+    const int type = error ? (int)error->error_type : -1;
+    const int socket_errno = type == MQTT_ERROR_TYPE_TCP_TRANSPORT && error->esp_transport_sock_errno > 0
+        ? error->esp_transport_sock_errno : -1;
+    const int broker_code = type == MQTT_ERROR_TYPE_CONNECTION_REFUSED && error->connect_return_code > 0
+        ? (int)error->connect_return_code : -1;
+    const int64_t now = (int64_t)app_uptime_ms();
+    /* ESP-MQTT reuses its error handle. Only the fields for the current error type apply. */
+    portENTER_CRITICAL(&state->counter_lock);
+    state->link.last_error_type = type;
+    state->link.last_socket_errno = socket_errno;
+    state->link.last_broker_code = broker_code;
+    state->link.last_error_uptime_ms = now;
+    portEXIT_CRITICAL(&state->counter_lock);
+    ESP_LOGW("mqtt", "Error type=%d socket_errno=%d broker_code=%d", type, socket_errno, broker_code);
+}
+
 static void mqtt_event(void *argument, esp_event_base_t base, int32_t id, void *event_data)
 {
     (void)base;
@@ -213,12 +250,19 @@ static void mqtt_event(void *argument, esp_event_base_t base, int32_t id, void *
         }
         ESP_LOGI("mqtt", "Connected and command subscription requested");
         break;
-    case MQTT_EVENT_DISCONNECTED:
+    case MQTT_EVENT_DISCONNECTED: {
+        const int64_t now = (int64_t)app_uptime_ms();
+        /* A disconnect can arrive without a corresponding error event. */
+        portENTER_CRITICAL(&state->counter_lock);
+        if (state->link.disconnects < UINT32_MAX) { ++state->link.disconnects; }
+        state->link.last_disconnect_uptime_ms = now;
+        portEXIT_CRITICAL(&state->counter_lock);
         (void)xEventGroupClearBits(state->events, NAV_MQTT_CONNECTED_BIT);
         can_tx_disconnect();
         state->incoming_total = 0U;
         ESP_LOGW("mqtt", "Disconnected");
         break;
+    }
     case MQTT_EVENT_DATA:
         if (event != NULL) {
             bool ota_matches=event->topic && event->topic_len==(int)strlen(state->ota_topic) &&
@@ -239,7 +283,7 @@ static void mqtt_event(void *argument, esp_event_base_t base, int32_t id, void *
         }
         break;
     case MQTT_EVENT_ERROR:
-        ESP_LOGW("mqtt", "Transport or broker error (credentials never logged)");
+        record_mqtt_error(state, event ? event->error_handle : NULL);
         break;
     case MQTT_EVENT_DELETED:
         /* This includes lost status/ack messages as well as telemetry, so the

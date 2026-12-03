@@ -1,3 +1,4 @@
+import hashlib
 import json
 import zlib
 
@@ -70,10 +71,22 @@ def ota_bms(admin, monkeypatch, tmp_path):
     return client, runtime, key, device_status
 
 
-def upload(client, raw, component="application", filename="release.hex", **kwargs):
+def upload(
+    client,
+    raw,
+    component="application",
+    filename="release.hex",
+    *,
+    allow_file_review=False,
+    device_id="ESP32_001",
+    **kwargs,
+):
+    params = {"device_id": device_id, "component": component, "filename": filename}
+    if allow_file_review:
+        params["allow_file_review"] = True
     return client.post(
         "/api/v1/bms/ota/preview",
-        params={"device_id": "ESP32_001", "component": component, "filename": filename},
+        params=params,
         content=raw,
         **kwargs,
     )
@@ -139,6 +152,88 @@ def test_bms_ota_upload_rejects_unsafe_or_unconfirmed_images(ota_bms, monkeypatc
     assert client.post("/api/v1/bms/jobs", json=body).status_code == 400
     monkeypatch.setattr(bms_api, "MAX_HEX_UPLOAD", 64)
     assert upload(client, good).status_code == 413
+
+
+@pytest.mark.parametrize(
+    "component,start,software_id",
+    [("application", 0x1000000, 1), ("calibration", 0xFD0000, 2)],
+)
+def test_file_review_without_release_profile(ota_bms, monkeypatch, component, start, software_id):
+    client, runtime, _, _ = ota_bms
+    runtime.bms.catalog.error = "Missing release package"
+    monkeypatch.setattr(
+        runtime.mqtt, "publish_diagnostic", lambda *_: pytest.fail("Unexpected device request")
+    )
+    raw, data = make_hex(start, software_id)
+    assert upload(client, raw, component).status_code == 400
+    reply = upload(client, raw, component, allow_file_review=True)
+    assert reply.status_code == 200
+    receipt = reply.json()
+    assert set(receipt) == {"image", "workflow_error"}
+    assert "BMS_REFERENCE_ROOT" in receipt["workflow_error"]
+    assert receipt["image"]["name"] == "release.hex"
+    assert receipt["image"]["version"] == "6.4.2"
+    assert receipt["image"]["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert receipt["image"]["download_sha256"] == hashlib.sha256(data).hexdigest()
+    assert not runtime.bms.previews and not runtime.bms.active
+    assert client.get("/api/v1/bms/jobs").json()["jobs"] == []
+
+
+def test_file_review_rejects_invalid_uploads_without_a_release(ota_bms, monkeypatch):
+    client, runtime, _, _ = ota_bms
+    runtime.bms.catalog.presets.clear()
+    good, _ = make_hex(0x1000000, 1)
+    bad_crc, _ = make_hex(0x1000000, 1, bad_crc=True)
+    for raw, options, expected in [
+        (good, {"headers": {"X-CSRF-Token": "invalid"}}, 403),
+        (good, {"device_id": "another-device"}, 404),
+        (good, {"filename": "../release.hex"}, 400),
+        (b"", {}, 400),
+        (b"invalid HEX", {}, 400),
+        (bad_crc, {}, 400),
+        (good, {"component": "calibration"}, 400),
+    ]:
+        reply = upload(client, raw, allow_file_review=True, **options)
+        assert reply.status_code == expected
+        assert "image" not in reply.json()
+    monkeypatch.setattr(bms_api, "MAX_HEX_UPLOAD", 64)
+    assert upload(client, good, allow_file_review=True).status_code == 413
+    assert not runtime.bms.previews
+
+
+def test_same_filename_keeps_distinct_uploads(ota_bms, monkeypatch):
+    client, runtime, _, _ = ota_bms
+    (runtime.bms.catalog.release / "release.hex").write_bytes(b"server-side decoy")
+    monkeypatch.setattr(
+        "app.services.bms_service.load_hex", lambda *_a, **_kw: pytest.fail("Server file lookup")
+    )
+    expected_segments = {}
+    for major in (6, 7):
+        raw, data = make_hex(0x1000000, 1, major=major)
+        reply = upload(client, raw, allow_file_review=True)
+        assert reply.status_code == 200
+        preview = reply.json()
+        assert preview["image"]["name"] == "release.hex"
+        assert preview["image"]["version"] == f"{major}.4.2"
+        assert preview["image"]["sha256"] == hashlib.sha256(raw).hexdigest()
+        expected_segments[preview["token"]] = data
+    assert len(expected_segments) == 2
+    for token, data in expected_segments.items():
+        assert runtime.bms.previews[token]["segments"][0][1] == data
+
+
+def test_file_review_does_not_mask_configured_workflow_errors(ota_bms, monkeypatch):
+    client, runtime, _, _ = ota_bms
+
+    def invalid_profile(_release):
+        raise ValueError("Invalid reference fingerprint")
+
+    monkeypatch.setattr("app.services.bms_service.client_reference", invalid_profile)
+    raw, _ = make_hex(0x1000000, 1)
+    reply = upload(client, raw, allow_file_review=True)
+    assert reply.status_code == 400
+    assert reply.json()["detail"] == "Invalid reference fingerprint"
+    assert not runtime.bms.previews
 
 
 @pytest.mark.parametrize(

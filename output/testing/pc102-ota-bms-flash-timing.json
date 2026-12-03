@@ -1,0 +1,114 @@
+{
+  "method": "Server job creation to terminal update. Setup ends at first block start (record timestamp minus server monotonic elapsed); transfer includes all gaps through the last block acknowledgement; finalization ends at terminal update. Durations do not include selecting or uploading the HEX before starting the job. Outside-gateway time is computed per exchange and includes transport and scheduling. Historical timings only.",
+  "timezone": "IST (UTC+05:30)",
+  "jobs": [
+    {
+      "job_id": "2da5cfa4-e7b4-4b39-8847-c57cdc8f5137",
+      "file": "abs_app.hex",
+      "component": "application",
+      "status": "completed",
+      "start_ist": "2026-12-03T19:48:06.336+05:30",
+      "end_ist": "2026-12-03T20:03:54.866+05:30",
+      "first_block_start_estimated_ist": "2026-12-03T19:48:19.712+05:30",
+      "last_block_end_ist": "2026-12-03T20:03:45.764+05:30",
+      "before_first_block_s": 13.376,
+      "block_transfer_wall_s": 926.052,
+      "after_last_block_s": 9.102,
+      "total_job_s": 948.53,
+      "acknowledged_bytes": 917504,
+      "expected_bytes": 917504,
+      "bytes_in_successful_block_rows": 917504,
+      "blocks": 896,
+      "acked_blocks": 896,
+      "distinct_block_sizes": [
+        1024
+      ],
+      "transfer_KiB_per_s": 0.968,
+      "whole_job_KiB_per_s": 0.945,
+      "transfer_pct": 97.63,
+      "successful_block_total": {
+        "count": 896,
+        "sum_ms": 915726,
+        "median_ms": 1158.5,
+        "mean_ms": 1022.02,
+        "p95_nearest_rank_ms": 1476,
+        "max_ms": 1633
+      },
+      "successful_block_esp32": {
+        "count": 896,
+        "sum_ms": 399898,
+        "median_ms": 446.0,
+        "mean_ms": 446.31,
+        "p95_nearest_rank_ms": 455,
+        "max_ms": 470
+      },
+      "successful_block_outside_gateway": {
+        "count": 896,
+        "sum_ms": 515828,
+        "median_ms": 714.5,
+        "mean_ms": 575.7,
+        "p95_nearest_rank_ms": 1027,
+        "max_ms": 1182
+      },
+      "failed_block_count": 0,
+      "checksum_readback": "08041902",
+      "final_mode": "application",
+      "message": "BMS application restarted and the programmed checksum matched",
+      "listen_only_restored": true
+    },
+    {
+      "job_id": "5ea72a91-678c-434d-a7f3-9f2c1dde11b3",
+      "file": "hva_cal_.hex",
+      "component": "calibration",
+      "status": "completed",
+      "start_ist": "2026-12-03T19:43:50.938+05:30",
+      "end_ist": "2026-12-03T19:45:19.019+05:30",
+      "first_block_start_estimated_ist": "2026-12-03T19:44:01.196+05:30",
+      "last_block_end_ist": "2026-12-03T19:45:09.526+05:30",
+      "before_first_block_s": 10.258,
+      "block_transfer_wall_s": 68.33,
+      "after_last_block_s": 9.493,
+      "total_job_s": 88.081,
+      "acknowledged_bytes": 65536,
+      "expected_bytes": 65536,
+      "bytes_in_successful_block_rows": 65536,
+      "blocks": 64,
+      "acked_blocks": 64,
+      "distinct_block_sizes": [
+        1024
+      ],
+      "transfer_KiB_per_s": 0.937,
+      "whole_job_KiB_per_s": 0.727,
+      "transfer_pct": 77.58,
+      "successful_block_total": {
+        "count": 64,
+        "sum_ms": 67230,
+        "median_ms": 1169.0,
+        "mean_ms": 1050.47,
+        "p95_nearest_rank_ms": 1475,
+        "max_ms": 1511
+      },
+      "successful_block_esp32": {
+        "count": 64,
+        "sum_ms": 28571,
+        "median_ms": 445.0,
+        "mean_ms": 446.42,
+        "p95_nearest_rank_ms": 455,
+        "max_ms": 464
+      },
+      "successful_block_outside_gateway": {
+        "count": 64,
+        "sum_ms": 38659,
+        "median_ms": 725.0,
+        "mean_ms": 604.05,
+        "p95_nearest_rank_ms": 1029,
+        "max_ms": 1067
+      },
+      "failed_block_count": 0,
+      "checksum_readback": "5D640661",
+      "final_mode": "application",
+      "message": "BMS application restarted and the programmed checksum matched",
+      "listen_only_restored": true
+    }
+  ]
+}

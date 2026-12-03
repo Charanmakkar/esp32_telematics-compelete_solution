@@ -38,5 +38,6 @@ def ota_event(row, created_at):
         action=label,
         status=trace.get("status"),
         elapsed_ms=trace.get("elapsed_ms"),
+        gateway_elapsed_ms=trace.get("gateway_elapsed_ms"),
         error=trace.get("error"),
     )

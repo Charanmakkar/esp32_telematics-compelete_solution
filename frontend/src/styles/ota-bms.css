@@ -99,6 +99,7 @@
 .ob-drop-disabled { opacity: .7; cursor: not-allowed; }
 .ob-drop .ob-icon { margin-bottom: 2px; }
 .ob-drop small { color: var(--ob-muted); font-size: .83rem; }
+.ob-selected-file { overflow-wrap: anywhere; }
 
 .ob-message { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--ob-border); background: var(--ob-inset); color: var(--ob-muted); font-size: .87rem; line-height: 1.55; }
 .ob-message-error { color: var(--ob-danger); border-color: color-mix(in srgb, var(--ob-danger) 25%, var(--ob-border)); }

@@ -97,6 +97,9 @@ async def ota_preview(
     filename: str = Query(min_length=5, max_length=128),
     component: Literal["application", "calibration"] = Query(),
     instance: int = Query(default=1, ge=0, le=15),
+    allow_file_review: bool = Query(
+        default=False, description="Review the image when the BMS release profile is unavailable."
+    ),
 ):
     user = admin(request)
     runtime = request.app.state.runtime
@@ -109,7 +112,15 @@ async def ota_preview(
         data.extend(chunk)
     request.state.activity_details = {"upload_bytes": len(data)}
     return await run_in_threadpool(
-        call, runtime.bms.prepare_ota, device_id, instance, component, filename, data, user.username
+        call,
+        runtime.bms.prepare_ota,
+        device_id,
+        instance,
+        component,
+        filename,
+        data,
+        user.username,
+        allow_file_review,
     )
 
 
