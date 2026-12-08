@@ -53,3 +53,5 @@ INFO:     127.0.0.1:54426 - "WebSocket /ws/v1/telemetry" [accepted]
 INFO:     connection open
 INFO:     127.0.0.1:54724 - "WebSocket /ws/v1/telemetry" [accepted]
 INFO:     connection open
+INFO:     127.0.0.1:55436 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
