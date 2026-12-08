@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mqtt",
+    "created": "2026-12-04T04:59:52.8163680Z",
+    "script": "C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\scripts\\start_mqtt.ps1",
+    "pid": 14540
+  },
+  {
+    "name": "backend",
+    "created": "2026-12-04T04:59:52.9741610Z",
+    "script": "C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\scripts\\start_backend.ps1",
+    "pid": 12388
+  }
+]

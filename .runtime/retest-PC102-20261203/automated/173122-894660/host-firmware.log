@@ -1,0 +1,21 @@
+can_tx_rules.c
+cJSON.c
+test_can_tx_rules.c
+Generating Code...
+   Creating library test\can_tx_rules_test.lib and object test\can_tx_rules_test.exp
+CAN TX payload and freshness rules passed
+diagnostic_isotp.c
+test_diagnostic_isotp.c
+Generating Code...
+ISO-TP: single/multi-frame, 4095-byte receive, sequence rollover, STmin, block control, malformed frames, timeout and NRC-pending bounds passed.
+command_rules.c
+test_command_rules.c
+Generating Code...
+13 command rule assertions passed
+command_handler.c
+command_rules.c
+cJSON.c
+test_command_handler.c
+Generating Code...
+   Creating library test\command_handler_test.lib and object test\command_handler_test.exp
+Command parser, duplicate, expiry, safe-state, and bounded queue tests passed

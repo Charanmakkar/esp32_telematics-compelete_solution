@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-03T12:06:37.505130+00:00",
+  "scope": "Private browser only; injected synthetic GET 503s, no service failure or hardware operation",
+  "cases": {
+    "ESP32 OTA status loss and recovery": {
+      "pass": true,
+      "indication": "Last seen \u2014 device not confirmed online",
+      "recovery": "Live report from chip",
+      "install_disabled": true
+    },
+    "BMS OTA status loss and recovery": {
+      "pass": true,
+      "indication": "Status unavailable",
+      "probe_disabled": true,
+      "status_recovered": true
+    }
+  },
+  "cleanup": true,
+  "unexpected_mutations": []
+}

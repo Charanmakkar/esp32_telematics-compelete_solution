@@ -4,6 +4,7 @@ import {
   Activity,
   BatteryCharging,
   BookOpen,
+  ChartNoAxesCombined,
   ChevronDown,
   ChevronRight,
   Cpu,
@@ -32,6 +33,7 @@ const pageNames: Record<string, string> = {
   "/controls": "Device controls",
   "/can": "CAN data",
   "/bms": "BMS diagnostics",
+  "/analytics/battery": "Battery analytics",
   "/ota": "OTA-TMU",
   "/ota-bms": "OTA-BMS",
   "/account": "Account security",
@@ -79,7 +81,7 @@ export function Layout() {
   );
   const [logoutError, setLogoutError] = useState("");
   const location = useLocation();
-  const analytics = location.pathname.startsWith("/analytics");
+  const analytics = location.pathname.startsWith("/analytics/analog-");
   const section = analytics ? "Channel analytics" : pageNames[location.pathname] ?? "Overview";
   function theme() {
     const next = !light;
@@ -136,6 +138,10 @@ export function Layout() {
           </NavLink>
           <NavLink to="/can"><Cpu size={18} /><span>CAN data</span></NavLink>
           <NavLink to="/bms"><Activity size={18} /><span>BMS diagnostics</span></NavLink>
+        </nav>
+        <div className="nav-label">ANALYTICS</div>
+        <nav aria-label="Analytics navigation" onClick={() => setMobileOpen(false)}>
+          <NavLink to="/analytics/battery"><ChartNoAxesCombined size={18} /><span>Battery analytics</span></NavLink>
         </nav>
         <div className="nav-label">MANAGE</div>
         <nav

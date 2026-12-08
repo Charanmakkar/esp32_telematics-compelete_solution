@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-12-03T12:29:08.577066+00:00",
+  "payload_bytes": 2580752,
+  "sha256": "c451021db16249922df9d1aaf3e8ed77b802366cbad5ebd95b73918f7df40ce0",
+  "firmware_version_from_file": "6.4.2",
+  "base": "http://192.168.10.102:5173",
+  "profiles": {
+    "laptop": {
+      "remote_name": "local laptop 6a10b6bdc1dc620c306599410a37.hex",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "emulated_touch": false,
+      "chooser": true,
+      "pass": true,
+      "native_accept": null,
+      "posted_size": 2580752,
+      "posted_sha256": "c451021db16249922df9d1aaf3e8ed77b802366cbad5ebd95b73918f7df40ce0",
+      "status": 200,
+      "response_sha256": "c451021db16249922df9d1aaf3e8ed77b802366cbad5ebd95b73918f7df40ce0",
+      "response_version": "6.4.2",
+      "response_filename": "local laptop 6a10b6bdc1dc620c306599410a37.hex",
+      "data_bytes": 917504,
+      "review_has_token": true,
+      "workflow_error": null,
+      "review_heading": "Image validated",
+      "same_job_history": true,
+      "no_named_server_file": true,
+      "program_disabled": true
+    },
+    "mobile": {
+      "remote_name": "local mobile c57a421468bc442970c761230c5b.hex",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "emulated_touch": true,
+      "chooser": true,
+      "pass": true,
+      "native_accept": null,
+      "posted_size": 2580752,
+      "posted_sha256": "c451021db16249922df9d1aaf3e8ed77b802366cbad5ebd95b73918f7df40ce0",
+      "status": 200,
+      "response_sha256": "c451021db16249922df9d1aaf3e8ed77b802366cbad5ebd95b73918f7df40ce0",
+      "response_version": "6.4.2",
+      "response_filename": "local mobile c57a421468bc442970c761230c5b.hex",
+      "data_bytes": 917504,
+      "review_has_token": true,
+      "workflow_error": null,
+      "review_heading": "Image validated",
+      "same_job_history": true,
+      "no_named_server_file": true,
+      "program_disabled": true
+    }
+  },
+  "blocked_mutations": [],
+  "temporary_account_and_sessions_removed": true,
+  "finished_utc": "2026-12-03T12:29:16.114591+00:00"
+}

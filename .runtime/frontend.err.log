@@ -1,0 +1,783 @@
+4:58:18 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+5:00:54 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+5:05:24 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+5:58:19 pm [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+5:58:19 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:19 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:20 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:20 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:20 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:20 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:20 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:21 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:22 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:22 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:22 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:23 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:23 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:23 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:24 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:24 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:24 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:25 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:25 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:25 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:26 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:27 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:27 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:28 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:28 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:28 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:28 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:28 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:29 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:29 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:29 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:30 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:30 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:30 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:30 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:30 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:31 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:32 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:32 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:34 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:34 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:34 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:34 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:34 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:35 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:35 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:35 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:36 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:37 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:37 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:37 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:37 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:39 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:39 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:39 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:39 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:40 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:41 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:42 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:43 pm [vite] http proxy error: /api/v1/can/latest?device_id=ESP32_001&offset=0&current_boot_only=true&search=
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:43 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:58:43 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+5:59:14 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+6:02:14 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+6:51:34 pm [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+6:51:34 pm [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+6:51:36 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:36 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:36 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:37 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:38 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:39 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:39 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:40 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:41 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:44 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:44 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:44 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:44 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:45 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:45 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:48 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:49 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:50 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:50 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:50 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:50 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:50 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:51 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:52 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:53 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:53 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:53 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:56 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:56 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:57 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:51:57 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:00 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:00 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:00 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:00 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:00 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:01 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+6:52:02 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:26:02 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+7:36:00 pm [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+7:36:00 pm [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+7:36:01 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:01 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:01 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:03 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:03 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:03 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:04 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:05 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:05 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:06 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:06 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:06 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:06 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:07 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:07 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:07 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:08 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:08 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:10 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:10 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:10 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:10 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:10 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:11 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:12 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:13 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:14 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:15 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:15 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:15 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:15 pm [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:16 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:16 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:16 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:16 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:18 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:18 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:19 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:20 pm [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:20 pm [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:20 pm [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:20 pm [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:20 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:21 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:22 pm [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+7:36:23 pm [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+8:07:45 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+9:16:18 pm [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+1:35:48 am [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+1:35:48 am [vite] ws proxy error:
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)
+1:35:49 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:50 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:50 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:50 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:52 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:52 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:53 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:53 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:53 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:54 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:54 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:57 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:58 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:58 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:58 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:58 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:35:59 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:00 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:01 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:01 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:02 am [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:02 am [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:02 am [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:02 am [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:03 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:04 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/devices
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/telemetry/latest?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/health
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/commands?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:05 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:07 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:07 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:07 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:09 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:10 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:13 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:14 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:14 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:15 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:16 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:17 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:17 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:19 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:19 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:21 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:21 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:22 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:23 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:24 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:24 am [vite] ws proxy error:
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:25 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:25 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:25 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:27 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:28 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:29 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:29 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:31 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:31 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:33 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:33 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:34 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:35 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:37 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:37 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:37 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:39 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:40 am [vite] http proxy error: /api/v1/can/statistics?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:41 am [vite] http proxy error: /api/v1/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)
+1:36:41 am [vite] http proxy error: /api/v1/bms/ota?device_id=ESP32_001
+Error: connect ECONNREFUSED 127.0.0.1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)

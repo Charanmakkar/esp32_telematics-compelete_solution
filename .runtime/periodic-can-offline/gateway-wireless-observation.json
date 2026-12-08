@@ -1,0 +1,371 @@
+{
+  "started_utc": "2026-12-03T13:38:30.169868+00:00",
+  "duration_seconds": 38,
+  "mode": "passive local broker subscription, unique observer id; no publishes",
+  "status": [
+    {
+      "observed_utc": "2026-12-03T13:38:30.344+00:00",
+      "retained": true,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:31.089+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:31.511+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:33.120+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:34.301+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:34.590+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:35.660+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:40.326+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:40.945+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:41.026+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:41.343+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:41.806+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:49.917+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:50.070+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:50.250+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:50.665+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:52.307+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:52.820+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:54.445+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:55.247+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:56.228+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:57.677+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:58.964+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:59.769+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:01.521+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:01.898+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:02.801+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:03.895+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:05.918+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:06.208+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:07.826+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:08.115+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    }
+  ],
+  "ota": [
+    {
+      "observed_utc": "2026-12-03T13:38:31.288+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6618867,
+      "wifi_rssi_dbm": -78,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:33.960+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6620874,
+      "wifi_rssi_dbm": -78,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:34.916+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6622881,
+      "wifi_rssi_dbm": -77,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:40.470+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6624890,
+      "wifi_rssi_dbm": -72,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:41.365+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6628906,
+      "wifi_rssi_dbm": -88,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:50.126+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6636956,
+      "wifi_rssi_dbm": -80,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:51.281+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6638978,
+      "wifi_rssi_dbm": -89,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:52.878+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6641039,
+      "wifi_rssi_dbm": -70,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:55.003+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6643065,
+      "wifi_rssi_dbm": -77,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:57.562+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6645094,
+      "wifi_rssi_dbm": -83,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:38:59.572+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6647107,
+      "wifi_rssi_dbm": -82,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:01.708+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6649115,
+      "wifi_rssi_dbm": -79,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:03.463+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6651124,
+      "wifi_rssi_dbm": -81,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:07.539+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6653138,
+      "wifi_rssi_dbm": -81,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    },
+    {
+      "observed_utc": "2026-12-03T13:39:07.861+00:00",
+      "retained": false,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 6655192,
+      "wifi_rssi_dbm": -84,
+      "ip_address": "192.168.10.57",
+      "version": "1.1.33",
+      "source": "hardware"
+    }
+  ],
+  "finished_utc": "2026-12-03T13:39:08.202945+00:00",
+  "summary": {
+    "fresh_ota_samples": 15,
+    "device_ips": [
+      "192.168.10.57"
+    ],
+    "boot_ids": [
+      "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    ],
+    "rssi_range_median_dbm": [
+      -89,
+      -80,
+      -70
+    ],
+    "uptime_ms_first_last": [
+      6618867,
+      6655192
+    ],
+    "offline_statuses": 0
+  }
+}

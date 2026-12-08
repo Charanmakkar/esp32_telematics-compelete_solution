@@ -1,0 +1,15 @@
+test_duplicate_json_and_oversize (test_simulator.CommandParsingTests.test_duplicate_json_and_oversize) ... ok
+test_future_and_ttl (test_simulator.CommandParsingTests.test_future_and_ttl) ... ok
+test_retained_and_expiry (test_simulator.CommandParsingTests.test_retained_and_expiry) ... ok
+test_schema_rejects_bool_fraction_bad_key_uuid_extra_field (test_simulator.CommandParsingTests.test_schema_rejects_bool_fraction_bad_key_uuid_extra_field) ... ok
+test_valid (test_simulator.CommandParsingTests.test_valid) ... ok
+test_apply_dedupe_disconnect (test_simulator.DeviceTests.test_apply_dedupe_disconnect) ... ok
+test_bad_device_identifier (test_simulator.DeviceTests.test_bad_device_identifier) ... ok
+test_custom_prefix_and_invalid_prefix (test_simulator.DeviceTests.test_custom_prefix_and_invalid_prefix) ... ok
+test_full_cache_preserves_replay_guards (test_simulator.DeviceTests.test_full_cache_preserves_replay_guards) ... ok
+test_watchdog (test_simulator.DeviceTests.test_watchdog) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.054s
+
+OK

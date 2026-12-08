@@ -1,0 +1,142 @@
+{
+  "instance": 1,
+  "address_pair_source": "Two standard target-address fields in the stored instance-1 device job summary, used only as a membership filter. Anonymous side labels are consistent across both captures; neither addresses nor per-frame sequence or data are exported.",
+  "method": "Only trace record classification, timestamp, addressing field width/value and reported data length were consumed. Direction labels on recording interface are distinct from membership of the two anonymous sides. Each capture duration and occupancy grid starts at the earliest recorded data frame. Occupancy uses one-second bins, including the final partial bin, and counts presence/absence rather than full seconds of wire activity. Inter-arrival percentiles are linearly interpolated on sorted timestamps. Equal recorded times and small source timestamp reversals limit sub-millisecond interpretation.",
+  "warnings": "Warng is a trace warning/event marker. Its label alone does not establish the warning cause, severity, origin, diagnostic failure, or a physical bus fault; warning contents were not examined.",
+  "traces": {
+    "CAN_log_flashing_CAL.trc": {
+      "capture_span_s": 22.7043,
+      "data_frames": 12899,
+      "sum_dlc_all_frames_bytes": 97812,
+      "one_second_bins_including_partial": 23,
+      "warning_records": 2,
+      "explicit_error_records": 0,
+      "aggregates": {
+        "side_A": {
+          "data_frames": 9452,
+          "reported_dlc_sum_bytes": 75616,
+          "first_to_last_frame_span_s": 17.1429,
+          "full_capture_one_second_bins_with_data": 18,
+          "full_capture_one_second_bins_without_data": 5,
+          "interarrival_ms": {
+            "n": 9451,
+            "p50": 0.0,
+            "p95": 0.1,
+            "max": 1067.2
+          }
+        },
+        "side_B": {
+          "data_frames": 280,
+          "reported_dlc_sum_bytes": 2240,
+          "first_to_last_frame_span_s": 17.0395,
+          "full_capture_one_second_bins_with_data": 17,
+          "full_capture_one_second_bins_without_data": 6,
+          "interarrival_ms": {
+            "n": 279,
+            "p50": 26.4,
+            "p95": 101.61,
+            "max": 2081.4
+          }
+        },
+        "background": {
+          "data_frames": 3167,
+          "reported_dlc_sum_bytes": 19956,
+          "first_to_last_frame_span_s": 22.6006,
+          "full_capture_one_second_bins_with_data": 23,
+          "full_capture_one_second_bins_without_data": 0,
+          "interarrival_ms": {
+            "n": 3166,
+            "p50": 0.2,
+            "p95": 9.3,
+            "max": 1050.6
+          }
+        },
+        "target_pair_combined": {
+          "data_frames": 9732,
+          "reported_dlc_sum_bytes": 77856,
+          "first_to_last_frame_span_s": 17.1437,
+          "full_capture_one_second_bins_with_data": 18,
+          "full_capture_one_second_bins_without_data": 5,
+          "interarrival_ms": {
+            "n": 9731,
+            "p50": 0.0,
+            "p95": 4.7,
+            "max": 1066.4
+          }
+        }
+      }
+    },
+    "CAN_log_flashing_APP.trc": {
+      "capture_span_s": 111.1104,
+      "data_frames": 100000,
+      "sum_dlc_all_frames_bytes": 794620,
+      "one_second_bins_including_partial": 112,
+      "warning_records": 0,
+      "explicit_error_records": 0,
+      "aggregates": {
+        "side_A": {
+          "data_frames": 94178,
+          "reported_dlc_sum_bytes": 753424,
+          "first_to_last_frame_span_s": 105.56,
+          "full_capture_one_second_bins_with_data": 106,
+          "full_capture_one_second_bins_without_data": 6,
+          "interarrival_ms": {
+            "n": 94177,
+            "p50": 0.0,
+            "p95": 0.1,
+            "max": 457.8
+          }
+        },
+        "side_B": {
+          "data_frames": 2568,
+          "reported_dlc_sum_bytes": 20544,
+          "first_to_last_frame_span_s": 105.547,
+          "full_capture_one_second_bins_with_data": 106,
+          "full_capture_one_second_bins_without_data": 6,
+          "interarrival_ms": {
+            "n": 2567,
+            "p50": 26.6,
+            "p95": 97.9,
+            "max": 465.3
+          }
+        },
+        "background": {
+          "data_frames": 3254,
+          "reported_dlc_sum_bytes": 20652,
+          "first_to_last_frame_span_s": 110.1416,
+          "full_capture_one_second_bins_with_data": 111,
+          "full_capture_one_second_bins_without_data": 1,
+          "interarrival_ms": {
+            "n": 3253,
+            "p50": 0.2,
+            "p95": 9.6,
+            "max": 1145.9
+          }
+        },
+        "target_pair_combined": {
+          "data_frames": 96746,
+          "reported_dlc_sum_bytes": 773968,
+          "first_to_last_frame_span_s": 105.5608,
+          "full_capture_one_second_bins_with_data": 106,
+          "full_capture_one_second_bins_without_data": 6,
+          "interarrival_ms": {
+            "n": 96745,
+            "p50": 0.0,
+            "p95": 0.8,
+            "max": 368.3
+          }
+        }
+      }
+    }
+  },
+  "app_image_capacity": {
+    "reference_uncompressed_image_bytes": 917504,
+    "absolute_capacity_at_eight_bytes_per_record": 800000,
+    "minimum_shortfall_bytes_even_at_full_capacity": 117504,
+    "reported_sum_dlc_all_frames_bytes": 794620,
+    "minimum_shortfall_against_observed_dlc_bytes": 122884,
+    "target_pair_reported_dlc_bytes": 773968,
+    "minimum_data_frames_at_eight_image_bytes_per_frame": 114688,
+    "interpretation": "Even if every byte of every recorded frame carried image content, this trace cannot contain a complete uncompressed image of the stated size. Actual useful capacity is lower when background traffic, overhead or other exchanges are present. The metadata alone cannot identify the chosen file, deduce encoding, verify completion, or prove the cause of a short capture."
+  }
+}

@@ -56,6 +56,12 @@ Before production use, verify the overview and all six analytics pages at deskto
 
 ## CAN and BMS pages
 
+Open **Analytics → Battery analytics** (`/analytics/battery`) to explore charge and health estimates, temperature, power limits and cell voltage. **Demo recording** opens a stored seven-day synthetic duty cycle with 2,017 five-minute samples and a 96-cell snapshot. No gateway connection is needed for this recording.
+
+**Recorded CAN** opens the latest saved capture for the selected device and bus profile. Change the window, choose another available profile, or use **Refresh recording** after receiving new frames. Select a series in the legend to toggle it, use the arrow keys on a chart to inspect timestamps, or open **Cells** to inspect indexed voltages. The signal guide lists the DBC signals behind the displayed values.
+
+Capacity SOH and resistance SOH are separate estimates. The power view uses the charge and discharge capability reported by the BMS, with amperes and kilowatts on separate plots. A conditional 15-minute SOC projection is available for continuous, consistent recent history. Its horizon starts at the end of the selected capture.
+
 `/can` adds latest/history per ID, DBC signals, current-run/all-saved views,
 search by ID/name/signal/DBC/raw bytes, and expandable CAN statistics. Search
 applies before pagination while live updates continue; statistics cover the bus.

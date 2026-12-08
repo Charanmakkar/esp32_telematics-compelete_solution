@@ -1,0 +1,25 @@
+{
+  "window_utc": [
+    "2026-12-03T12:02:01.044448",
+    "2026-12-03T12:03:08.244448"
+  ],
+  "telemetry_rows": 671,
+  "missing_sequence_intervals": [
+    {
+      "missing": 4,
+      "after": 8795,
+      "before": 8800,
+      "device_drop_counter_before": 71,
+      "device_drop_counter_after": 75
+    }
+  ],
+  "device_reported_drops_change": 4,
+  "can_in_window": {
+    "frames": 4893,
+    "can_ids": 1
+  },
+  "can_current_boot": {
+    "frames": 117188,
+    "can_ids": 25
+  }
+}

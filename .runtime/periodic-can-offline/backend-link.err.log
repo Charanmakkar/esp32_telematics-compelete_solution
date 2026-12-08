@@ -1,0 +1,19 @@
+INFO:     Started server process [18552]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-12-03T14:06:23.953235+00:00", "level": "INFO", "logger": "app.mqtt.client", "message": "mqtt_connected=True"}
+INFO:     127.0.0.1:53754 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53755 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62687 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49582 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49600 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51273 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52017 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open

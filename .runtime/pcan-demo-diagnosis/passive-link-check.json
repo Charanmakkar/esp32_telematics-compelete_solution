@@ -1,0 +1,285 @@
+{
+  "start_utc": "2026-12-03T13:22:36.836314+00:00",
+  "end_utc": "2026-12-03T13:23:21.837167+00:00",
+  "duration_seconds": 45,
+  "status_announcements": [
+    {
+      "utc": "2026-12-03T13:22:36.836475+00:00",
+      "retained": true,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:36.952323+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:37.245688+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:37.436990+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:37.568808+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:37.636011+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:39.073580+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:40.436430+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:40.740253+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:42.059754+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:43.673775+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:44.085213+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:45.663934+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:45.971648+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:47.742227+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:48.108952+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:49.367160+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:50.881334+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:51.300543+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:52.987620+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:53.626433+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:54.716052+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:55.352128+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:56.287474+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:57.785820+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:58.648507+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:22:59.156175+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:00.702776+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:02.139618+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:02.395413+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:03.671448+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:04.017791+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:05.500561+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:06.032419+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:07.414605+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:08.892540+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:09.239388+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:10.584232+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:11.917785+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:14.434724+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:16.410749+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:16.843844+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:17.492902+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    },
+    {
+      "utc": "2026-12-03T13:23:20.482174+00:00",
+      "retained": false,
+      "online": true,
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+    }
+  ],
+  "telemetry_messages": 420,
+  "can_messages": 37,
+  "can_frames": 0,
+  "gateway_boots_in_can": 1,
+  "observer_disconnects": [],
+  "source": "Passive subscriptions to device status and ordinary telemetry only; no hardware command. Absence of a status announcement alone does not prove an uninterrupted transport.",
+  "telemetry_arrival_interval_ms": {
+    "median": 31.6,
+    "max": 2811.7
+  },
+  "can_batch_arrival_interval_ms": {
+    "median": 1269.6,
+    "max": 3418.7
+  }
+}

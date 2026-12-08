@@ -1,0 +1,49 @@
+1796360398: New connection from 192.168.10.57:57847 on port 1883.
+1796360398: New client connected from 192.168.10.57:57847 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796360407: New connection from 127.0.0.1:50093 on port 1883.
+1796360407: New client connected from 127.0.0.1:50093 as navsphere-backend (p4, c1, k60, u'navsphere_backend').
+1796360423: New connection from 192.168.10.57:52088 on port 1883.
+1796360423: Client ESP32_001 [192.168.10.57:57847] disconnected: session taken over.
+1796360423: New client connected from 192.168.10.57:52088 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796360434: New connection from 192.168.10.57:52089 on port 1883.
+1796360434: Client ESP32_001 [192.168.10.57:52088] disconnected: session taken over.
+1796360434: New client connected from 192.168.10.57:52089 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796360434: New connection from 127.0.0.1:50123 on port 1883.
+1796360434: New client connected from 127.0.0.1:50123 as nav-release-check-a656edd5 (p4, c1, k60, u'navsphere_backend').
+1796360440: Client nav-release-check-a656edd5 [127.0.0.1:50123] disconnected.
+1796360450: New connection from 192.168.10.57:52090 on port 1883.
+1796360450: Client ESP32_001 [192.168.10.57:52089] disconnected: session taken over.
+1796360450: New client connected from 192.168.10.57:52090 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796360537: New connection from 192.168.10.57:51248 on port 1883.
+1796360537: Client ESP32_001 [192.168.10.57:52090] disconnected: session taken over.
+1796360537: New client connected from 192.168.10.57:51248 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796360658: Client ESP32_001 [192.168.10.57:51248] disconnected: connection closed by client.
+1796360882: New connection from 192.168.10.57:49402 on port 1883.
+1796360882: New client connected from 192.168.10.57:49402 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796364399: New connection from 192.168.10.57:49404 on port 1883.
+1796364399: Client ESP32_001 [192.168.10.57:49402] disconnected: session taken over.
+1796364399: New client connected from 192.168.10.57:49404 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796367491: Client ESP32_001 [192.168.10.57:49404] disconnected: exceeded timeout.
+1796376029: New connection from 192.168.10.57:56240 on port 1883.
+1796376029: New client connected from 192.168.10.57:56240 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796377816: Client ESP32_001 [192.168.10.57:56240] disconnected: exceeded timeout.
+1796377860: New connection from 192.168.10.57:56241 on port 1883.
+1796377860: New client connected from 192.168.10.57:56241 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796383264: New connection from 192.168.10.57:56243 on port 1883.
+1796383264: Client ESP32_001 [192.168.10.57:56241] disconnected: session taken over.
+1796383264: New client connected from 192.168.10.57:56243 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796383646: New connection from 192.168.10.57:56245 on port 1883.
+1796383646: Client ESP32_001 [192.168.10.57:56243] disconnected: session taken over.
+1796383646: New client connected from 192.168.10.57:56245 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796385546: New connection from 192.168.10.57:56246 on port 1883.
+1796385546: Client ESP32_001 [192.168.10.57:56245] disconnected: session taken over.
+1796385546: New client connected from 192.168.10.57:56246 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796385548: Client ESP32_001 [192.168.10.57:56246] disconnected: connection closed by client.
+1796385549: New connection from 192.168.10.57:56247 on port 1883.
+1796385549: New client connected from 192.168.10.57:56247 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796385556: Client ESP32_001 [192.168.10.57:56247] disconnected: connection closed by client.
+1796385556: New connection from 192.168.10.57:56248 on port 1883.
+1796385556: New client connected from 192.168.10.57:56248 as ESP32_001 (p4, c1, k60, u'ESP32_001').
+1796385565: New connection from 192.168.10.57:56249 on port 1883.
+1796385565: Client ESP32_001 [192.168.10.57:56248] disconnected: session taken over.
+1796385565: New client connected from 192.168.10.57:56249 

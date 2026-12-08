@@ -1,0 +1,17 @@
+
+> navsphere-dashboard@1.0.0 test
+> vitest run --run
+
+
+ RUN  v5.1.0 C:/temp/pc102-retest-2942ak2y/frontend
+
+
+ Test Files  11 passed (11)
+      Tests  61 passed (61)
+   Start at  17:33:19
+   Duration  35.04s (transform 33%, environment 30%, tests 20%, setup 14%, import 3%)
+
+Environment  jsdom was created 11 times · 15.20s total, 30% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

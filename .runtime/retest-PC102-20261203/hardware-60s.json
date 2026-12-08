@@ -1,0 +1,29 @@
+{
+  "tested_utc": "2026-12-03T12:03:08.244448+00:00",
+  "device": "ESP32_001",
+  "seconds": 62.2,
+  "persisted_records": 612,
+  "physical_records": 612,
+  "all_six_valid": 612,
+  "boots": 1,
+  "sequence_gaps": 4,
+  "duplicate_sequences": 0,
+  "stored_hz": 9.84,
+  "health_frequency_observations": [
+    10.4,
+    10.45,
+    10.4,
+    10.35,
+    10.04,
+    9.86
+  ],
+  "server_counter_deltas": {
+    "received": 639,
+    "persisted": 640,
+    "invalid": 0,
+    "duplicates": 0,
+    "dropped": 0,
+    "database_errors": 0,
+    "websocket_dropped": 0
+  }
+}

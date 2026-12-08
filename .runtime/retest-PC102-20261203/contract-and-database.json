@@ -1,0 +1,14 @@
+{
+  "deployed_operations": 36,
+  "published_operations": 36,
+  "missing_from_server": [],
+  "missing_from_reference": [],
+  "database_migration": [
+    "0004"
+  ],
+  "expected_heads": [
+    "0004"
+  ],
+  "required_orm_tables": 11,
+  "missing_tables": []
+}

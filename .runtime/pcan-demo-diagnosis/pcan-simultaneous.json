@@ -1,0 +1,209 @@
+{
+  "device_id": "ESP32_001",
+  "capture_timezone": "Asia/Kolkata (UTC+05:30, recording workstation local timezone)",
+  "method": [
+    "PCAN header local start is decoded from OLE days since 1899-12-30, cross-checked against the printed local header, then shifted to UTC. Frame offsets are added to this start. Source point precision is 0.1 ms; the printed header limits meaningful wall-time precision.",
+    "Primary ESP32 groups are selected by UTC MQTT server received_at between first and final PCAN data records on that link. Stream identity uses the exact numeric CAN address plus standard/extended format; identifiers and payloads are not exported. The two target directions came from the recorded instance-1 job metadata. Length and RTR flag for the independent periodic control are verified on ESP32 records.",
+    "Capture-time sensitivity check selects by ESP32 frame timestamp inside the PCAN interval from rows received within +/-30 s of the interval. The ESP32 software frame timestamp and its ms uptime each are sampled after the driver read. Device wall-clock validity/timebase stability do not certify its offset to the recording workstation.",
+    "Persistent gap check counts every row in the observed sequence bounding range for this device and boot, even if the row was received outside these time windows. Sequence is assigned per firmware RX-task frame before logging/publishing queues. Missing sequences establish gaps after sequence assignment, but cannot isolate which queue, transport or storage stage lost them. The count comparison also includes boundary/clock and possible observation point differences.",
+    "Independent interval comparison uses one standard non-target, non-RTR stream with a single fixed DLC of 3 and at least 100 records in each PCAN file (unique in both). No per-frame cross-device matching was attempted. The subset of ESP32 intervals with uninterrupted global capture sequence excludes gaps visible in the logged sequence; it cannot detect any loss before sequence assignment. Percentiles use linear interpolation.",
+    "Simultaneous shared streams, format/length and consistent periodic timing are evidence of overlapping bus traffic, not proof of identical physical attachment, complete captures or individual frame equality."
+  ],
+  "captures": {
+    "APP": {
+      "header_start_utc": "2026-12-03T12:59:32.386998Z",
+      "ole_vs_printed_start_difference_ms": -0.002,
+      "first_data_utc": "2026-12-03T13:00:30.174098Z",
+      "last_data_utc": "2026-12-03T13:02:21.284498Z",
+      "span_s": 111.1104,
+      "pcan": {
+        "total": 100000,
+        "target_pair": 96746,
+        "background": 3254,
+        "unique_streams": 32,
+        "unique_background_streams": 30
+      },
+      "esp32_server_receipt_window": {
+        "total": 5646,
+        "target_pair": 5507,
+        "background": 139,
+        "unique_streams": 28,
+        "common_pcan_streams": 28
+      },
+      "esp32_device_clock_window_with_30s_receipt_margin": {
+        "total": 5607,
+        "target_pair": 5435,
+        "background": 172,
+        "unique_streams": 28,
+        "common_pcan_streams": 28
+      },
+      "overlap": {
+        "common_streams": 28,
+        "common_nontarget_streams": 26,
+        "pcan_only_streams": 4,
+        "esp32_only_streams": 0,
+        "persisted_to_pcan_raw_count_ratio_pct": 5.646,
+        "shared_target_address_count": 2
+      },
+      "esp32_hardware_time_evidence": {
+        "distinct_can_boots": 1,
+        "hardware_adc_rows": 912,
+        "valid_hardware_adc_clock_rows": 912,
+        "can_and_hardware_adc_same_single_boot": true,
+        "can_timestamp_valid_rows": 5646,
+        "can_epoch_minus_uptime_range_ms_per_boot": [
+          2
+        ],
+        "app_age_capture_to_server_ms": {
+          "n": 5646,
+          "min": 133.86,
+          "p50": 731.196,
+          "p95": 1435.539,
+          "max": 3541.45
+        },
+        "hardware_adc_capture_to_server_apparent_age_ms": {
+          "n": 912,
+          "min": 191.0,
+          "p50": 698.5,
+          "p95": 1782.4,
+          "max": 4023.0
+        },
+        "wall_clock_offset_independently_verified": false
+      },
+      "global_sequence_integrity": [
+        {
+          "span_count": 98904,
+          "rows_in_span_any_receipt_time": 5646,
+          "sequence_numbers_missing": 93258,
+          "percent_missing": 94.291
+        }
+      ],
+      "independently_identified_periodic_nontarget": {
+        "format": "standard",
+        "fixed_DLC": 3,
+        "pcan_frames": 501,
+        "esp32_server_window_frames": 19,
+        "pcan_interval_ms": {
+          "n": 500,
+          "min": 7.6,
+          "p50": 9.9,
+          "p95": 11.4,
+          "max": 12.4
+        },
+        "esp32_monotonic_interval_ms_all": {
+          "n": 18,
+          "min": 9,
+          "p50": 11.0,
+          "p95": 506.35,
+          "max": 1160
+        },
+        "esp32_monotonic_interval_ms_global_sequence_continuous": {
+          "n": 10,
+          "min": 9,
+          "p50": 9.0,
+          "p95": 11.0,
+          "max": 11
+        }
+      }
+    },
+    "CAL": {
+      "header_start_utc": "2026-12-03T13:05:13.206996Z",
+      "ole_vs_printed_start_difference_ms": -0.004,
+      "first_data_utc": "2026-12-03T13:05:27.455796Z",
+      "last_data_utc": "2026-12-03T13:05:50.160096Z",
+      "span_s": 22.7043,
+      "pcan": {
+        "total": 12899,
+        "target_pair": 9732,
+        "background": 3167,
+        "unique_streams": 32,
+        "unique_background_streams": 30
+      },
+      "esp32_server_receipt_window": {
+        "total": 504,
+        "target_pair": 249,
+        "background": 255,
+        "unique_streams": 31,
+        "common_pcan_streams": 31
+      },
+      "esp32_device_clock_window_with_30s_receipt_margin": {
+        "total": 528,
+        "target_pair": 225,
+        "background": 303,
+        "unique_streams": 31,
+        "common_pcan_streams": 31
+      },
+      "overlap": {
+        "common_streams": 31,
+        "common_nontarget_streams": 29,
+        "pcan_only_streams": 1,
+        "esp32_only_streams": 0,
+        "persisted_to_pcan_raw_count_ratio_pct": 3.907,
+        "shared_target_address_count": 2
+      },
+      "esp32_hardware_time_evidence": {
+        "distinct_can_boots": 1,
+        "hardware_adc_rows": 160,
+        "valid_hardware_adc_clock_rows": 160,
+        "can_and_hardware_adc_same_single_boot": true,
+        "can_timestamp_valid_rows": 504,
+        "can_epoch_minus_uptime_range_ms_per_boot": [
+          2
+        ],
+        "app_age_capture_to_server_ms": {
+          "n": 504,
+          "min": 144.782,
+          "p50": 933.948,
+          "p95": 3390.57,
+          "max": 3830.709
+        },
+        "hardware_adc_capture_to_server_apparent_age_ms": {
+          "n": 160,
+          "min": 186.0,
+          "p50": 781.5,
+          "p95": 2984.1,
+          "max": 3626.0
+        },
+        "wall_clock_offset_independently_verified": false
+      },
+      "global_sequence_integrity": [
+        {
+          "span_count": 12432,
+          "rows_in_span_any_receipt_time": 504,
+          "sequence_numbers_missing": 11928,
+          "percent_missing": 95.946
+        }
+      ],
+      "independently_identified_periodic_nontarget": {
+        "format": "standard",
+        "fixed_DLC": 3,
+        "pcan_frames": 501,
+        "esp32_server_window_frames": 37,
+        "pcan_interval_ms": {
+          "n": 500,
+          "min": 7.6,
+          "p50": 9.9,
+          "p95": 11.3,
+          "max": 12.4
+        },
+        "esp32_monotonic_interval_ms_all": {
+          "n": 36,
+          "min": 8,
+          "p50": 10.0,
+          "p95": 687.75,
+          "max": 838
+        },
+        "esp32_monotonic_interval_ms_global_sequence_continuous": {
+          "n": 26,
+          "min": 8,
+          "p50": 10.0,
+          "p95": 11.75,
+          "max": 13
+        }
+      }
+    }
+  },
+  "same_single_esp32_boot_across_both_captures": true,
+  "same_independent_periodic_stream_in_both_captures": true,
+  "conclusion": "Both independent recorders observed substantially overlapping stream sets, both target addresses and the same short-period non-target stream in each concurrent window. The PC102 server retained only a small sample of the bus traffic. Firmware sequence-number gaps persisted even when querying outside window boundaries, so equal wall windows or simple latency correction cannot reconstruct a full exchange from the database. The available data does not certify physical topology or assign the losses to a single component."
+}

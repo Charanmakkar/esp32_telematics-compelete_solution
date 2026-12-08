@@ -1,0 +1,36 @@
+{
+  "source": "simulator",
+  "boot_id": "338172a2-f212-407f-be3c-ce23d9c9eebb",
+  "samples": 300,
+  "dropped": 0,
+  "elapsed_seconds": 30.003,
+  "passed": true,
+  "checks": [
+    "unauthenticated API blocked",
+    "CSRF and first-login password-change gate enforced",
+    "authenticated simulator telemetry persisted in MySQL",
+    "authenticated WebSocket received and persisted stages delivered",
+    "A and B on/off commands acknowledged and verified through MQTT",
+    "invalid command rejected",
+    "malformed MQTT JSON counted without crashing",
+    "QoS1 duplicate sample stored exactly once",
+    "six channel histories, statistics and bounded downsampling queried",
+    "Swagger, ReDoc, OpenAPI and dependency readiness reachable",
+    "logout invalidates session"
+  ],
+  "database": "MariaDB / MySQL",
+  "stored_rows": 300,
+  "throughput_hz": 9.999,
+  "sample_to_insert_timestamp_ms": {
+    "median": 1.0,
+    "p95": 8.0,
+    "max": 38.0
+  },
+  "observed_latest_age_ms": {
+    "median": 61.07,
+    "p95": 122.48
+  },
+  "tested_at_utc": "2026-12-03T12:03:08.175614+00:00",
+  "hardware_tested": false,
+  "timing_note": "persisted_at is assigned before INSERT/commit; latest age is observed after committed REST retrieval"
+}

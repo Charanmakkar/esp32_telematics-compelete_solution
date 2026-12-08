@@ -1,0 +1,31 @@
+{
+  "viewer_role": "viewer",
+  "ready": {
+    "ready": true,
+    "database_connected": true,
+    "mqtt_connected": true
+  },
+  "time": "2026-12-03T19:36:35+05:30",
+  "bms_ready": true,
+  "bms_reason": null,
+  "esp_ota_busy": false,
+  "esp_ota_has_prepared": false,
+  "esp_ota_job_state": null,
+  "can_http_status": 200,
+  "can_mode": "listen_only",
+  "periodic_enabled": false,
+  "link_field_present": true,
+  "can_boot": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+  "chip_boot": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+  "same_boot": true,
+  "chip_rssi_dbm": -75,
+  "link": {
+    "wifi_rssi_dbm": -75,
+    "age_seconds": 2.1
+  },
+  "bms_queued_or_running": 0,
+  "operator_application_job_state": "completed",
+  "subsequent_operator_jobs": 0,
+  "pending_or_accepted_controls": 0,
+  "viewer_removed": true
+}

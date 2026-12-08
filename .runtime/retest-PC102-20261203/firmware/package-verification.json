@@ -1,0 +1,87 @@
+{
+  "commit": "462d2043f4491b1e0d61c690aee9eb823ab0dba3",
+  "time_utc": "2026-12-03T12:04:06.230127+00:00",
+  "checks": {
+    "bootloader.bin_hash_size_commit_blobs": true,
+    "partition-table.bin_hash_size_commit_blobs": true,
+    "ota_data_initial.bin_hash_size_commit_blobs": true,
+    "navsphere.bin_hash_size_commit_blobs": true,
+    "manifest_from_commit": true,
+    "release_identity": true,
+    "partition_binary_matches_compiled_source_and_table_md5": true,
+    "partition_offsets_and_slot_limits": true,
+    "otadata_is_initial_blank": true,
+    "navsphere.bin_esptool_integrity": true,
+    "bootloader.bin_esptool_integrity": true,
+    "application_compiled_identity": true,
+    "application_embedded_digest": true
+  },
+  "all_passed": true,
+  "components": {
+    "bootloader.bin": {
+      "offset": "0x1000",
+      "bytes": 26176,
+      "sha256": "41a8971777da42f435807ce2320c4a14b49be69d22c7d1860503d5a2cd3509ad"
+    },
+    "partition-table.bin": {
+      "offset": "0x8000",
+      "bytes": 3072,
+      "sha256": "3dd2c0974d26b07016f40be65b616b541d85ca498849bd8e8c60b4f5d96da395"
+    },
+    "ota_data_initial.bin": {
+      "offset": "0x3F0000",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    "navsphere.bin": {
+      "offset": "0x10000",
+      "bytes": 1039040,
+      "sha256": "6c2c01613cb05f2a060f5ac5d5b4ecda8fb0dbb5aeef0e15183a392ba20455f3"
+    }
+  },
+  "image_info": {
+    "navsphere.bin": {
+      "Flash size": "4MB",
+      "Chip ID": "0 (ESP32)",
+      "Checksum": "0xd3 (valid)",
+      "Validation hash": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049 (valid)",
+      "Project name": "firmware",
+      "App version": "1.1.33",
+      "ELF file SHA256": "44da73f11bd2c77f8ac669ccb500499e79b2d49b2927b72a31a3956d46ccbbd9",
+      "ESP-IDF": "v6.0.2"
+    },
+    "bootloader.bin": {
+      "Flash size": "4MB",
+      "Chip ID": "0 (ESP32)",
+      "Checksum": "0x93 (valid)",
+      "Validation hash": "34e173946f128472395d2a33066674f7652956bf74f872c4263c0a5769d8344b (valid)",
+      "Bootloader version": "1",
+      "ESP-IDF": "v6.0.2"
+    }
+  },
+  "partitions": {
+    "nvs": {
+      "offset": "0x9000",
+      "bytes": 24576
+    },
+    "phy_init": {
+      "offset": "0xf000",
+      "bytes": 4096
+    },
+    "ota_0": {
+      "offset": "0x10000",
+      "bytes": 2031616
+    },
+    "ota_1": {
+      "offset": "0x200000",
+      "bytes": 2031616
+    },
+    "otadata": {
+      "offset": "0x3f0000",
+      "bytes": 8192
+    }
+  },
+  "source_sha256": "e13dceed4e9b1cf12d052d66250f25bece2be65d9ea24f92becd182e7b679cc9",
+  "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+  "idf_git_commit": "7101770dc6db2667b3c477cc31365dd1acd6db4e"
+}

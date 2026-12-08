@@ -1,0 +1,55 @@
+INFO:     Started server process [16288]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-12-04T05:00:07.200974+00:00", "level": "INFO", "logger": "app.mqtt.client", "message": "mqtt_connected=True"}
+INFO:     127.0.0.1:50247 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51988 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52145 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53577 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53769 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54981 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56048 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56260 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60181 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64502 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65442 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50077 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51876 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54126 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54199 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55824 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55380 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62193 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63262 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63469 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64150 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50617 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52348 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54426 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54724 - "WebSocket /ws/v1/telemetry" [accepted]
+INFO:     connection open

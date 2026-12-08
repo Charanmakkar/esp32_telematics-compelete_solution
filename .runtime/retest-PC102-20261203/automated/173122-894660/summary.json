@@ -1,0 +1,47 @@
+{
+  "branch": "PC102",
+  "commit": "462d2043f4491b1e0d61c690aee9eb823ab0dba3",
+  "release": {
+    "sw_version": "1.1.33",
+    "source_sha256": "e13dceed4e9b1cf12d052d66250f25bece2be65d9ea24f92becd182e7b679cc9",
+    "built_at_utc": "2026-12-03T11:03:51+00:00"
+  },
+  "source_directory": "C:\\temp\\pc102-retest-2942ak2y",
+  "started_utc": "2026-12-03T12:01:23.848924+00:00",
+  "completed_utc": "2026-12-03T12:05:12.661573+00:00",
+  "checks": {
+    "backend": {
+      "passed": 123,
+      "skipped": 7,
+      "skip_reason": "Proprietary BMS/BE reference missing.",
+      "warnings": 1
+    },
+    "frontend": {
+      "passed": 61,
+      "files": 11
+    },
+    "version": {
+      "passed": 3,
+      "fingerprint_matches": true
+    },
+    "simulator": {
+      "passed": 10
+    },
+    "firmware_host": {
+      "test_programs_passed": 4,
+      "compiler": "MSVC C11"
+    },
+    "backend_ruff": "passed",
+    "windows_process_manager": "passed",
+    "production_ui_typecheck_and_build": "passed",
+    "isolated_integration": {
+      "passed": 11,
+      "samples_stored": 300,
+      "samples_sent": 300,
+      "drops": 0,
+      "throughput_hz": 9.999,
+      "duration_seconds": 30.003
+    }
+  },
+  "gui_artifact_finding": "The packaged dashboard omits one 465-byte HTML section on PC102 provisioning in the Project Guide. All other compared files match after normalizing line endings and asset hash references."
+}

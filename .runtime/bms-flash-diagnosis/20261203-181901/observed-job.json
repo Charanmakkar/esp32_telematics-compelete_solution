@@ -1,0 +1,628 @@
+{
+  "observation": "Existing operator-initiated job; passive capture only",
+  "job": {
+    "job_id": "7714c09b-c33d-413e-abd8-ad884da5959d",
+    "started_utc": "2026-12-03T12:48:14.257000+00:00",
+    "updated_utc": "2026-12-03T12:49:39.112000+00:00",
+    "device": "ESP32_001",
+    "instance": 1,
+    "component": "calibration",
+    "image": {
+      "name": "hva_cal_.hex",
+      "version": "6.4.2",
+      "bytes": 65536,
+      "sha256": "cbec84fe8a30eddb06ddf9179a38ca4e126951d468c0ee03973f86a55d74ed02"
+    },
+    "status": "failed",
+    "progress": {
+      "transferred_bytes": 61440,
+      "total_bytes": 65536
+    },
+    "message": "ESP32 response timed out; request not retried",
+    "verification": null,
+    "listen_only_restored": true,
+    "restore_note": null
+  },
+  "events": [
+    {
+      "id": 245,
+      "created_at": "2026-12-03T12:48:18.107000+00:00",
+      "action": "Send BMS network wake",
+      "status": "completed",
+      "elapsed_ms": 3833,
+      "error": null
+    },
+    {
+      "id": 246,
+      "created_at": "2026-12-03T12:48:18.339000+00:00",
+      "action": "Read BMS run mode",
+      "status": "completed",
+      "elapsed_ms": 225,
+      "error": null
+    },
+    {
+      "id": 247,
+      "created_at": "2026-12-03T12:48:18.551000+00:00",
+      "action": "Reset BMS",
+      "status": "completed",
+      "elapsed_ms": 207,
+      "error": null
+    },
+    {
+      "id": 248,
+      "created_at": "2026-12-03T12:48:21.451000+00:00",
+      "action": "Keep diagnostic session active",
+      "status": "completed",
+      "elapsed_ms": 2897,
+      "error": null
+    },
+    {
+      "id": 249,
+      "created_at": "2026-12-03T12:48:21.867000+00:00",
+      "action": "Read BMS run mode",
+      "status": "completed",
+      "elapsed_ms": 413,
+      "error": null
+    },
+    {
+      "id": 250,
+      "created_at": "2026-12-03T12:48:22.176000+00:00",
+      "action": "Enter programming session",
+      "status": "completed",
+      "elapsed_ms": 306,
+      "error": null
+    },
+    {
+      "id": 251,
+      "created_at": "2026-12-03T12:48:22.319000+00:00",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 140,
+      "error": null
+    },
+    {
+      "id": 252,
+      "created_at": "2026-12-03T12:48:22.497000+00:00",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 175,
+      "error": null
+    },
+    {
+      "id": 253,
+      "created_at": "2026-12-03T12:48:22.879000+00:00",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 375,
+      "error": null
+    },
+    {
+      "id": 254,
+      "created_at": "2026-12-03T12:48:23.046000+00:00",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 164,
+      "error": null
+    },
+    {
+      "id": 255,
+      "created_at": "2026-12-03T12:48:24.372000+00:00",
+      "action": "Start calibration erase",
+      "status": "completed",
+      "elapsed_ms": 1319,
+      "error": null
+    },
+    {
+      "id": 256,
+      "created_at": "2026-12-03T12:48:24.590000+00:00",
+      "action": "Check calibration erase",
+      "status": "completed",
+      "elapsed_ms": 214,
+      "error": null
+    },
+    {
+      "id": 257,
+      "created_at": "2026-12-03T12:48:24.690000+00:00",
+      "action": "Request image download",
+      "status": "completed",
+      "elapsed_ms": 97,
+      "error": null
+    },
+    {
+      "id": 258,
+      "created_at": "2026-12-03T12:48:26.089000+00:00",
+      "action": "Transfer block 1 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1396,
+      "error": null
+    },
+    {
+      "id": 259,
+      "created_at": "2026-12-03T12:48:26.607000+00:00",
+      "action": "Transfer block 2 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 512,
+      "error": null
+    },
+    {
+      "id": 260,
+      "created_at": "2026-12-03T12:48:27.431000+00:00",
+      "action": "Transfer block 3 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 814,
+      "error": null
+    },
+    {
+      "id": 261,
+      "created_at": "2026-12-03T12:48:28.081000+00:00",
+      "action": "Transfer block 4 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 643,
+      "error": null
+    },
+    {
+      "id": 262,
+      "created_at": "2026-12-03T12:48:29.768000+00:00",
+      "action": "Transfer block 5 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1680,
+      "error": null
+    },
+    {
+      "id": 263,
+      "created_at": "2026-12-03T12:48:30.687000+00:00",
+      "action": "Transfer block 6 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 909,
+      "error": null
+    },
+    {
+      "id": 264,
+      "created_at": "2026-12-03T12:48:31.771000+00:00",
+      "action": "Transfer block 7 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1073,
+      "error": null
+    },
+    {
+      "id": 265,
+      "created_at": "2026-12-03T12:48:32.336000+00:00",
+      "action": "Transfer block 8 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 558,
+      "error": null
+    },
+    {
+      "id": 266,
+      "created_at": "2026-12-03T12:48:32.901000+00:00",
+      "action": "Transfer block 9 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 559,
+      "error": null
+    },
+    {
+      "id": 267,
+      "created_at": "2026-12-03T12:48:34.419000+00:00",
+      "action": "Transfer block 10 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1511,
+      "error": null
+    },
+    {
+      "id": 268,
+      "created_at": "2026-12-03T12:48:35.130000+00:00",
+      "action": "Transfer block 11 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 705,
+      "error": null
+    },
+    {
+      "id": 269,
+      "created_at": "2026-12-03T12:48:36.487000+00:00",
+      "action": "Transfer block 12 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1349,
+      "error": null
+    },
+    {
+      "id": 270,
+      "created_at": "2026-12-03T12:48:37.950000+00:00",
+      "action": "Transfer block 13 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1457,
+      "error": null
+    },
+    {
+      "id": 271,
+      "created_at": "2026-12-03T12:48:38.619000+00:00",
+      "action": "Transfer block 14 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 663,
+      "error": null
+    },
+    {
+      "id": 272,
+      "created_at": "2026-12-03T12:48:39.320000+00:00",
+      "action": "Transfer block 15 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 695,
+      "error": null
+    },
+    {
+      "id": 273,
+      "created_at": "2026-12-03T12:48:39.839000+00:00",
+      "action": "Transfer block 16 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 514,
+      "error": null
+    },
+    {
+      "id": 274,
+      "created_at": "2026-12-03T12:48:41.091000+00:00",
+      "action": "Transfer block 17 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1245,
+      "error": null
+    },
+    {
+      "id": 275,
+      "created_at": "2026-12-03T12:48:41.794000+00:00",
+      "action": "Transfer block 18 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 695,
+      "error": null
+    },
+    {
+      "id": 276,
+      "created_at": "2026-12-03T12:48:42.429000+00:00",
+      "action": "Transfer block 19 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 629,
+      "error": null
+    },
+    {
+      "id": 277,
+      "created_at": "2026-12-03T12:48:43.289000+00:00",
+      "action": "Transfer block 20 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 853,
+      "error": null
+    },
+    {
+      "id": 278,
+      "created_at": "2026-12-03T12:48:44.434000+00:00",
+      "action": "Transfer block 21 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1138,
+      "error": null
+    },
+    {
+      "id": 279,
+      "created_at": "2026-12-03T12:48:45.108000+00:00",
+      "action": "Transfer block 22 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 668,
+      "error": null
+    },
+    {
+      "id": 280,
+      "created_at": "2026-12-03T12:48:46.953000+00:00",
+      "action": "Transfer block 23 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1839,
+      "error": null
+    },
+    {
+      "id": 281,
+      "created_at": "2026-12-03T12:48:47.846000+00:00",
+      "action": "Transfer block 24 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 887,
+      "error": null
+    },
+    {
+      "id": 282,
+      "created_at": "2026-12-03T12:48:50.813000+00:00",
+      "action": "Transfer block 25 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 2958,
+      "error": null
+    },
+    {
+      "id": 283,
+      "created_at": "2026-12-03T12:48:54.191000+00:00",
+      "action": "Transfer block 26 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 3365,
+      "error": null
+    },
+    {
+      "id": 284,
+      "created_at": "2026-12-03T12:48:55.990000+00:00",
+      "action": "Transfer block 27 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1648,
+      "error": null
+    },
+    {
+      "id": 285,
+      "created_at": "2026-12-03T12:48:57.080000+00:00",
+      "action": "Transfer block 28 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1084,
+      "error": null
+    },
+    {
+      "id": 286,
+      "created_at": "2026-12-03T12:48:57.720000+00:00",
+      "action": "Transfer block 29 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 634,
+      "error": null
+    },
+    {
+      "id": 287,
+      "created_at": "2026-12-03T12:48:58.459000+00:00",
+      "action": "Transfer block 30 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 732,
+      "error": null
+    },
+    {
+      "id": 288,
+      "created_at": "2026-12-03T12:48:59.106000+00:00",
+      "action": "Transfer block 31 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 641,
+      "error": null
+    },
+    {
+      "id": 289,
+      "created_at": "2026-12-03T12:49:00.592000+00:00",
+      "action": "Transfer block 32 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1479,
+      "error": null
+    },
+    {
+      "id": 290,
+      "created_at": "2026-12-03T12:49:01.517000+00:00",
+      "action": "Transfer block 33 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 914,
+      "error": null
+    },
+    {
+      "id": 291,
+      "created_at": "2026-12-03T12:49:02.118000+00:00",
+      "action": "Transfer block 34 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 595,
+      "error": null
+    },
+    {
+      "id": 292,
+      "created_at": "2026-12-03T12:49:03.718000+00:00",
+      "action": "Transfer block 35 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1594,
+      "error": null
+    },
+    {
+      "id": 293,
+      "created_at": "2026-12-03T12:49:04.735000+00:00",
+      "action": "Transfer block 36 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1011,
+      "error": null
+    },
+    {
+      "id": 294,
+      "created_at": "2026-12-03T12:49:05.473000+00:00",
+      "action": "Transfer block 37 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 732,
+      "error": null
+    },
+    {
+      "id": 295,
+      "created_at": "2026-12-03T12:49:07.067000+00:00",
+      "action": "Transfer block 38 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1588,
+      "error": null
+    },
+    {
+      "id": 296,
+      "created_at": "2026-12-03T12:49:08.633000+00:00",
+      "action": "Transfer block 39 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1559,
+      "error": null
+    },
+    {
+      "id": 297,
+      "created_at": "2026-12-03T12:49:09.183000+00:00",
+      "action": "Transfer block 40 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 543,
+      "error": null
+    },
+    {
+      "id": 298,
+      "created_at": "2026-12-03T12:49:10.523000+00:00",
+      "action": "Transfer block 41 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1331,
+      "error": null
+    },
+    {
+      "id": 299,
+      "created_at": "2026-12-03T12:49:11.294000+00:00",
+      "action": "Transfer block 42 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 764,
+      "error": null
+    },
+    {
+      "id": 300,
+      "created_at": "2026-12-03T12:49:12.086000+00:00",
+      "action": "Transfer block 43 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 786,
+      "error": null
+    },
+    {
+      "id": 301,
+      "created_at": "2026-12-03T12:49:12.727000+00:00",
+      "action": "Transfer block 44 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 631,
+      "error": null
+    },
+    {
+      "id": 302,
+      "created_at": "2026-12-03T12:49:13.347000+00:00",
+      "action": "Transfer block 45 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 615,
+      "error": null
+    },
+    {
+      "id": 303,
+      "created_at": "2026-12-03T12:49:14.237000+00:00",
+      "action": "Transfer block 46 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 880,
+      "error": null
+    },
+    {
+      "id": 304,
+      "created_at": "2026-12-03T12:49:14.776000+00:00",
+      "action": "Transfer block 47 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 533,
+      "error": null
+    },
+    {
+      "id": 305,
+      "created_at": "2026-12-03T12:49:16.286000+00:00",
+      "action": "Transfer block 48 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1503,
+      "error": null
+    },
+    {
+      "id": 306,
+      "created_at": "2026-12-03T12:49:17.223000+00:00",
+      "action": "Transfer block 49 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 931,
+      "error": null
+    },
+    {
+      "id": 307,
+      "created_at": "2026-12-03T12:49:18.164000+00:00",
+      "action": "Transfer block 50 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 935,
+      "error": null
+    },
+    {
+      "id": 308,
+      "created_at": "2026-12-03T12:49:18.963000+00:00",
+      "action": "Transfer block 51 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 752,
+      "error": null
+    },
+    {
+      "id": 309,
+      "created_at": "2026-12-03T12:49:19.582000+00:00",
+      "action": "Transfer block 52 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 614,
+      "error": null
+    },
+    {
+      "id": 310,
+      "created_at": "2026-12-03T12:49:20.443000+00:00",
+      "action": "Transfer block 53 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 854,
+      "error": null
+    },
+    {
+      "id": 311,
+      "created_at": "2026-12-03T12:49:21.217000+00:00",
+      "action": "Transfer block 54 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 757,
+      "error": null
+    },
+    {
+      "id": 312,
+      "created_at": "2026-12-03T12:49:21.882000+00:00",
+      "action": "Transfer block 55 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 659,
+      "error": null
+    },
+    {
+      "id": 313,
+      "created_at": "2026-12-03T12:49:22.527000+00:00",
+      "action": "Transfer block 56 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 639,
+      "error": null
+    },
+    {
+      "id": 314,
+      "created_at": "2026-12-03T12:49:23.265000+00:00",
+      "action": "Transfer block 57 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 731,
+      "error": null
+    },
+    {
+      "id": 315,
+      "created_at": "2026-12-03T12:49:24.135000+00:00",
+      "action": "Transfer block 58 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 863,
+      "error": null
+    },
+    {
+      "id": 316,
+      "created_at": "2026-12-03T12:49:24.923000+00:00",
+      "action": "Transfer block 59 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 781,
+      "error": null
+    },
+    {
+      "id": 317,
+      "created_at": "2026-12-03T12:49:25.682000+00:00",
+      "action": "Transfer block 60 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 701,
+      "error": null
+    },
+    {
+      "id": 318,
+      "created_at": "2026-12-03T12:49:38.689000+00:00",
+      "action": "Transfer block 61 \u00b7 1,024 bytes",
+      "status": "failed",
+      "elapsed_ms": 13001,
+      "error": "ESP32 response timed out; request not retried"
+    },
+    {
+      "id": 319,
+      "created_at": "2026-12-03T12:49:39.108000+00:00",
+      "action": "Restore CAN listen-only mode",
+      "status": "completed",
+      "elapsed_ms": 416,
+      "error": null
+    }
+  ]
+}

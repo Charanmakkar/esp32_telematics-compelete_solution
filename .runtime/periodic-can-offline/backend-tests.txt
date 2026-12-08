@@ -1,0 +1,9 @@
+..................s...............s.ss..sss............................. [ 53%]
+...............................................................          [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] ..\..\..\backend\tests\test_bms.py:139: Local proprietary reference is not bundled
+SKIPPED [1] ..\..\..\backend\tests\test_bms_client.py:160: Local BE reference not available
+SKIPPED [1] ..\..\..\backend\tests\test_bms_client.py:186: Local BE reference not available
+SKIPPED [1] ..\..\..\backend\tests\test_bms_client.py:214: Local BE reference not available
+SKIPPED [3] ..\..\..\backend\tests\test_bms_client.py:273: Local BE reference not available
+128 passed, 7 skipped, 1 warning in 200.24s (0:03:20)

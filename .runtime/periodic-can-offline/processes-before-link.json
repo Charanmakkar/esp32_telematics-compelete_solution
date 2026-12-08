@@ -1,0 +1,20 @@
+[
+  {
+    "name": "mqtt",
+    "pid": 17832,
+    "script": "C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\scripts\\start_mqtt.ps1",
+    "created": "2026-12-03T11:36:23.6826500Z"
+  },
+  {
+    "name": "backend",
+    "pid": 4112,
+    "script": "C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\scripts\\start_backend.ps1",
+    "created": "2026-12-03T13:21:58.9904060Z"
+  },
+  {
+    "name": "frontend",
+    "script": "C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\.runtime\\start_dashboard.ps1",
+    "pid": 2124,
+    "created": "2026-12-03T11:06:42.1800240Z"
+  }
+]

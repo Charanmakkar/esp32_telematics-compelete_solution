@@ -1,0 +1,1980 @@
+{
+  "started_utc": "2026-12-03T13:52:50.218+00:00",
+  "first_tcp_sample": {
+    "utc": "2026-12-03T13:52:50.428+00:00",
+    "elapsed_s": 0.21
+  },
+  "finished": {
+    "utc": "2026-12-03T13:54:40.432+00:00",
+    "elapsed_s": 110.214
+  },
+  "method": "Read only, unique local MQTT subscriber to device and hardware chip status, plus Windows IPv4 established TCP table sampled every 2 seconds for the verified gateway to the local broker. Retained samples excluded from summary and correlations. A source port change records a new broker TCP session within the sampling interval, without diagnosing its initiator or cause. RSSI is only available when chip reports arrive. Brief gaps between polls can be missed.",
+  "summary": {
+    "duration_s": 110.004,
+    "tcp_samples": 56,
+    "tcp_sampling_errors": 0,
+    "tcp_empty": 0,
+    "tcp_distinct_source_ports": [
+      51346
+    ],
+    "new_source_port_events": 0,
+    "fresh_chip_messages": 54,
+    "fresh_status_messages": 106,
+    "fresh_offline_statuses": 0,
+    "boot_ids": [
+      "0bb10a2d-4b4d-1614-8496-f038bc26b4ee"
+    ],
+    "versions": [
+      "1.1.33"
+    ],
+    "first_last_uptime_ms": [
+      291475,
+      397936
+    ],
+    "rssi_min_median_max_dbm": [
+      -81,
+      -75.0,
+      -71
+    ],
+    "largest_chip_status_interarrival_s": 2.84,
+    "fresh_chip_messages_with_link_diag": 0
+  },
+  "new_connection_events": [],
+  "observer_events": [
+    {
+      "utc": "2026-12-03T13:52:50.427+00:00",
+      "elapsed_s": 0.21,
+      "event": "connected",
+      "reason": "Success"
+    },
+    {
+      "utc": "2026-12-03T13:52:50.428+00:00",
+      "elapsed_s": 0.21,
+      "event": "subscribed",
+      "reasons": [
+        "Granted QoS 1",
+        "Granted QoS 1"
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:40.432+00:00",
+      "elapsed_s": 110.214,
+      "event": "disconnected",
+      "reason": "Normal disconnection"
+    }
+  ],
+  "chip_records": [
+    {
+      "utc": "2026-12-03T13:52:52.946+00:00",
+      "elapsed_s": 2.728,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 291475,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:52:54.826+00:00",
+      "elapsed_s": 4.608,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 293485,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:52:56.506+00:00",
+      "elapsed_s": 6.288,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 295491,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:52:58.654+00:00",
+      "elapsed_s": 8.436,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 297497,
+      "wifi_rssi_dbm": -79
+    },
+    {
+      "utc": "2026-12-03T13:53:00.638+00:00",
+      "elapsed_s": 10.42,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 299502,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:53:02.750+00:00",
+      "elapsed_s": 12.533,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 301513,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:53:04.645+00:00",
+      "elapsed_s": 14.427,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 303520,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:53:06.392+00:00",
+      "elapsed_s": 16.174,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 305527,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:53:08.355+00:00",
+      "elapsed_s": 18.137,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 307535,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:53:10.337+00:00",
+      "elapsed_s": 20.12,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 309545,
+      "wifi_rssi_dbm": -77
+    },
+    {
+      "utc": "2026-12-03T13:53:12.172+00:00",
+      "elapsed_s": 21.954,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 311553,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:53:14.996+00:00",
+      "elapsed_s": 24.778,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 313567,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:53:16.966+00:00",
+      "elapsed_s": 26.748,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 315574,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:18.836+00:00",
+      "elapsed_s": 28.618,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 317581,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:20.514+00:00",
+      "elapsed_s": 30.296,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 319587,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:22.412+00:00",
+      "elapsed_s": 32.194,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 321592,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:53:24.688+00:00",
+      "elapsed_s": 34.47,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 323600,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:53:26.513+00:00",
+      "elapsed_s": 36.295,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 325606,
+      "wifi_rssi_dbm": -72
+    },
+    {
+      "utc": "2026-12-03T13:53:28.483+00:00",
+      "elapsed_s": 38.265,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 327613,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:53:31.057+00:00",
+      "elapsed_s": 40.839,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 329628,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:33.096+00:00",
+      "elapsed_s": 42.878,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 331637,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:53:35.221+00:00",
+      "elapsed_s": 45.003,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 333645,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:53:36.313+00:00",
+      "elapsed_s": 46.095,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 335654,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:53:38.924+00:00",
+      "elapsed_s": 48.706,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 337665,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:40.839+00:00",
+      "elapsed_s": 50.621,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 339672,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:42.922+00:00",
+      "elapsed_s": 52.704,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 341680,
+      "wifi_rssi_dbm": -72
+    },
+    {
+      "utc": "2026-12-03T13:53:44.425+00:00",
+      "elapsed_s": 54.207,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 343687,
+      "wifi_rssi_dbm": -81
+    },
+    {
+      "utc": "2026-12-03T13:53:47.175+00:00",
+      "elapsed_s": 56.957,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 345698,
+      "wifi_rssi_dbm": -77
+    },
+    {
+      "utc": "2026-12-03T13:53:48.757+00:00",
+      "elapsed_s": 58.539,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 347706,
+      "wifi_rssi_dbm": -72
+    },
+    {
+      "utc": "2026-12-03T13:53:50.356+00:00",
+      "elapsed_s": 60.138,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 349715,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:53:53.181+00:00",
+      "elapsed_s": 62.962,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 351732,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:53:54.816+00:00",
+      "elapsed_s": 64.598,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 353738,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:53:56.420+00:00",
+      "elapsed_s": 66.202,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 355745,
+      "wifi_rssi_dbm": -77
+    },
+    {
+      "utc": "2026-12-03T13:53:58.465+00:00",
+      "elapsed_s": 68.247,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 357766,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:54:00.496+00:00",
+      "elapsed_s": 70.278,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 359773,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:54:03.251+00:00",
+      "elapsed_s": 73.033,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 361784,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:54:05.123+00:00",
+      "elapsed_s": 74.905,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 363790,
+      "wifi_rssi_dbm": -78
+    },
+    {
+      "utc": "2026-12-03T13:54:06.813+00:00",
+      "elapsed_s": 76.595,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 365795,
+      "wifi_rssi_dbm": -77
+    },
+    {
+      "utc": "2026-12-03T13:54:08.756+00:00",
+      "elapsed_s": 78.538,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 367804,
+      "wifi_rssi_dbm": -81
+    },
+    {
+      "utc": "2026-12-03T13:54:10.472+00:00",
+      "elapsed_s": 80.254,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 369814,
+      "wifi_rssi_dbm": -77
+    },
+    {
+      "utc": "2026-12-03T13:54:13.312+00:00",
+      "elapsed_s": 83.094,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 371823,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:54:15.053+00:00",
+      "elapsed_s": 84.835,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 373830,
+      "wifi_rssi_dbm": -76
+    },
+    {
+      "utc": "2026-12-03T13:54:16.824+00:00",
+      "elapsed_s": 86.606,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 375836,
+      "wifi_rssi_dbm": -71
+    },
+    {
+      "utc": "2026-12-03T13:54:18.903+00:00",
+      "elapsed_s": 88.685,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 377843,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:54:20.693+00:00",
+      "elapsed_s": 90.475,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 379852,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:54:22.648+00:00",
+      "elapsed_s": 92.43,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 381867,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:54:24.652+00:00",
+      "elapsed_s": 94.434,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 383881,
+      "wifi_rssi_dbm": -72
+    },
+    {
+      "utc": "2026-12-03T13:54:27.464+00:00",
+      "elapsed_s": 97.246,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 385887,
+      "wifi_rssi_dbm": -73
+    },
+    {
+      "utc": "2026-12-03T13:54:29.258+00:00",
+      "elapsed_s": 99.04,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 387893,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:54:31.361+00:00",
+      "elapsed_s": 101.143,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 389900,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:54:33.179+00:00",
+      "elapsed_s": 102.96,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 391907,
+      "wifi_rssi_dbm": -74
+    },
+    {
+      "utc": "2026-12-03T13:54:35.140+00:00",
+      "elapsed_s": 104.922,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 393920,
+      "wifi_rssi_dbm": -72
+    },
+    {
+      "utc": "2026-12-03T13:54:37.076+00:00",
+      "elapsed_s": 106.858,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 395928,
+      "wifi_rssi_dbm": -75
+    },
+    {
+      "utc": "2026-12-03T13:54:38.753+00:00",
+      "elapsed_s": 108.535,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "version": "1.1.33",
+      "uptime_ms": 397936,
+      "wifi_rssi_dbm": -78
+    }
+  ],
+  "online_status_records": [
+    {
+      "utc": "2026-12-03T13:52:50.428+00:00",
+      "elapsed_s": 0.21,
+      "retained": true,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:51.615+00:00",
+      "elapsed_s": 1.397,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:51.840+00:00",
+      "elapsed_s": 1.622,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:53.278+00:00",
+      "elapsed_s": 3.06,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:54.807+00:00",
+      "elapsed_s": 4.589,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:55.242+00:00",
+      "elapsed_s": 5.025,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:56.498+00:00",
+      "elapsed_s": 6.28,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:57.148+00:00",
+      "elapsed_s": 6.93,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:58.644+00:00",
+      "elapsed_s": 8.426,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:52:59.054+00:00",
+      "elapsed_s": 8.836,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:00.659+00:00",
+      "elapsed_s": 10.441,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:01.120+00:00",
+      "elapsed_s": 10.902,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:02.774+00:00",
+      "elapsed_s": 12.556,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:04.232+00:00",
+      "elapsed_s": 14.014,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:04.667+00:00",
+      "elapsed_s": 14.449,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:06.154+00:00",
+      "elapsed_s": 15.936,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:06.432+00:00",
+      "elapsed_s": 16.215,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:07.984+00:00",
+      "elapsed_s": 17.766,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:08.614+00:00",
+      "elapsed_s": 18.396,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:10.075+00:00",
+      "elapsed_s": 19.857,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:10.386+00:00",
+      "elapsed_s": 20.169,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:11.773+00:00",
+      "elapsed_s": 21.555,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:13.269+00:00",
+      "elapsed_s": 23.051,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:13.695+00:00",
+      "elapsed_s": 23.477,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:15.272+00:00",
+      "elapsed_s": 25.054,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:15.623+00:00",
+      "elapsed_s": 25.406,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:17.331+00:00",
+      "elapsed_s": 27.113,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:17.670+00:00",
+      "elapsed_s": 27.452,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:19.096+00:00",
+      "elapsed_s": 28.878,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:20.316+00:00",
+      "elapsed_s": 30.098,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:20.629+00:00",
+      "elapsed_s": 30.411,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:22.276+00:00",
+      "elapsed_s": 32.058,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:22.917+00:00",
+      "elapsed_s": 32.699,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:24.637+00:00",
+      "elapsed_s": 34.419,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:24.868+00:00",
+      "elapsed_s": 34.65,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:26.414+00:00",
+      "elapsed_s": 36.196,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:27.117+00:00",
+      "elapsed_s": 36.899,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:28.384+00:00",
+      "elapsed_s": 38.166,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:29.745+00:00",
+      "elapsed_s": 39.527,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:29.953+00:00",
+      "elapsed_s": 39.735,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:31.288+00:00",
+      "elapsed_s": 41.07,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:32.028+00:00",
+      "elapsed_s": 41.81,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:33.332+00:00",
+      "elapsed_s": 43.114,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:35.021+00:00",
+      "elapsed_s": 44.803,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:35.378+00:00",
+      "elapsed_s": 45.16,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:36.276+00:00",
+      "elapsed_s": 46.058,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:37.749+00:00",
+      "elapsed_s": 47.531,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:39.148+00:00",
+      "elapsed_s": 48.93,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:39.368+00:00",
+      "elapsed_s": 49.15,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:40.877+00:00",
+      "elapsed_s": 50.659,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:41.433+00:00",
+      "elapsed_s": 51.215,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:42.983+00:00",
+      "elapsed_s": 52.765,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:44.314+00:00",
+      "elapsed_s": 54.096,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:44.625+00:00",
+      "elapsed_s": 54.407,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:46.030+00:00",
+      "elapsed_s": 55.812,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:47.272+00:00",
+      "elapsed_s": 57.054,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:48.667+00:00",
+      "elapsed_s": 58.449,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:48.863+00:00",
+      "elapsed_s": 58.645,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:50.266+00:00",
+      "elapsed_s": 60.048,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:51.746+00:00",
+      "elapsed_s": 61.528,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:51.940+00:00",
+      "elapsed_s": 61.722,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:53.306+00:00",
+      "elapsed_s": 63.088,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:54.777+00:00",
+      "elapsed_s": 64.559,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:56.072+00:00",
+      "elapsed_s": 65.854,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:56.381+00:00",
+      "elapsed_s": 66.163,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:57.953+00:00",
+      "elapsed_s": 67.735,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:53:58.427+00:00",
+      "elapsed_s": 68.209,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:00.237+00:00",
+      "elapsed_s": 70.019,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:00.477+00:00",
+      "elapsed_s": 70.259,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:01.990+00:00",
+      "elapsed_s": 71.772,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:03.606+00:00",
+      "elapsed_s": 73.388,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:03.723+00:00",
+      "elapsed_s": 73.505,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:05.173+00:00",
+      "elapsed_s": 74.955,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:06.557+00:00",
+      "elapsed_s": 76.339,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:06.848+00:00",
+      "elapsed_s": 76.63,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:08.598+00:00",
+      "elapsed_s": 78.38,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:08.798+00:00",
+      "elapsed_s": 78.58,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:10.142+00:00",
+      "elapsed_s": 79.923,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:11.604+00:00",
+      "elapsed_s": 81.386,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:12.021+00:00",
+      "elapsed_s": 81.803,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:13.659+00:00",
+      "elapsed_s": 83.441,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:13.912+00:00",
+      "elapsed_s": 83.694,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:15.343+00:00",
+      "elapsed_s": 85.125,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:16.754+00:00",
+      "elapsed_s": 86.536,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:17.230+00:00",
+      "elapsed_s": 87.012,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:18.861+00:00",
+      "elapsed_s": 88.643,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:19.153+00:00",
+      "elapsed_s": 88.935,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:20.637+00:00",
+      "elapsed_s": 90.419,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:21.218+00:00",
+      "elapsed_s": 91.0,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:22.589+00:00",
+      "elapsed_s": 92.371,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:24.103+00:00",
+      "elapsed_s": 93.885,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:24.576+00:00",
+      "elapsed_s": 94.358,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:25.871+00:00",
+      "elapsed_s": 95.653,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:26.272+00:00",
+      "elapsed_s": 96.054,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:27.616+00:00",
+      "elapsed_s": 97.398,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:29.179+00:00",
+      "elapsed_s": 98.961,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:29.674+00:00",
+      "elapsed_s": 99.456,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:31.064+00:00",
+      "elapsed_s": 100.846,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:31.629+00:00",
+      "elapsed_s": 101.411,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:33.123+00:00",
+      "elapsed_s": 102.905,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:33.398+00:00",
+      "elapsed_s": 103.18,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:35.096+00:00",
+      "elapsed_s": 104.878,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:35.534+00:00",
+      "elapsed_s": 105.316,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:37.047+00:00",
+      "elapsed_s": 106.828,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:38.550+00:00",
+      "elapsed_s": 108.332,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:38.744+00:00",
+      "elapsed_s": 108.526,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    },
+    {
+      "utc": "2026-12-03T13:54:40.163+00:00",
+      "elapsed_s": 109.945,
+      "retained": false,
+      "boot_id": "0bb10a2d-4b4d-1614-8496-f038bc26b4ee",
+      "online": true
+    }
+  ],
+  "tcp_records": [
+    {
+      "utc": "2026-12-03T13:52:50.428+00:00",
+      "elapsed_s": 0.21,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:52:52.429+00:00",
+      "elapsed_s": 2.212,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:52:54.443+00:00",
+      "elapsed_s": 4.225,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:52:56.437+00:00",
+      "elapsed_s": 6.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:52:58.434+00:00",
+      "elapsed_s": 8.217,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:00.443+00:00",
+      "elapsed_s": 10.225,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:02.431+00:00",
+      "elapsed_s": 12.213,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:04.441+00:00",
+      "elapsed_s": 14.223,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:06.432+00:00",
+      "elapsed_s": 16.214,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:08.435+00:00",
+      "elapsed_s": 18.217,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:10.434+00:00",
+      "elapsed_s": 20.216,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:12.437+00:00",
+      "elapsed_s": 22.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:14.430+00:00",
+      "elapsed_s": 24.212,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:16.442+00:00",
+      "elapsed_s": 26.224,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:18.434+00:00",
+      "elapsed_s": 28.216,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:20.437+00:00",
+      "elapsed_s": 30.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:22.468+00:00",
+      "elapsed_s": 32.25,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:24.437+00:00",
+      "elapsed_s": 34.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:26.439+00:00",
+      "elapsed_s": 36.221,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:28.437+00:00",
+      "elapsed_s": 38.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:30.436+00:00",
+      "elapsed_s": 40.218,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:32.433+00:00",
+      "elapsed_s": 42.215,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:34.453+00:00",
+      "elapsed_s": 44.235,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:36.439+00:00",
+      "elapsed_s": 46.221,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:38.432+00:00",
+      "elapsed_s": 48.213,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:40.434+00:00",
+      "elapsed_s": 50.216,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:42.440+00:00",
+      "elapsed_s": 52.222,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:44.444+00:00",
+      "elapsed_s": 54.226,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:46.439+00:00",
+      "elapsed_s": 56.221,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:48.446+00:00",
+      "elapsed_s": 58.228,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:50.433+00:00",
+      "elapsed_s": 60.215,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:52.440+00:00",
+      "elapsed_s": 62.222,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:54.435+00:00",
+      "elapsed_s": 64.217,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:56.445+00:00",
+      "elapsed_s": 66.227,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:53:58.437+00:00",
+      "elapsed_s": 68.219,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:00.443+00:00",
+      "elapsed_s": 70.225,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:02.442+00:00",
+      "elapsed_s": 72.224,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:04.444+00:00",
+      "elapsed_s": 74.226,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:06.434+00:00",
+      "elapsed_s": 76.216,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:08.433+00:00",
+      "elapsed_s": 78.215,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:10.438+00:00",
+      "elapsed_s": 80.22,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:12.442+00:00",
+      "elapsed_s": 82.224,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:14.429+00:00",
+      "elapsed_s": 84.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:16.441+00:00",
+      "elapsed_s": 86.223,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:18.445+00:00",
+      "elapsed_s": 88.226,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:20.432+00:00",
+      "elapsed_s": 90.214,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:22.430+00:00",
+      "elapsed_s": 92.212,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:24.429+00:00",
+      "elapsed_s": 94.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:26.429+00:00",
+      "elapsed_s": 96.21,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:28.429+00:00",
+      "elapsed_s": 98.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:30.428+00:00",
+      "elapsed_s": 100.21,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:32.429+00:00",
+      "elapsed_s": 102.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:34.428+00:00",
+      "elapsed_s": 104.21,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:36.429+00:00",
+      "elapsed_s": 106.21,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:38.429+00:00",
+      "elapsed_s": 108.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03T13:54:40.429+00:00",
+      "elapsed_s": 110.211,
+      "connections": [
+        {
+          "local_ip": "192.168.10.102",
+          "local_port": 1883,
+          "remote_ip": "192.168.10.57",
+          "remote_port": 51346
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

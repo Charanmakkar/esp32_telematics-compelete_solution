@@ -1,0 +1,17 @@
+{
+  "scope": "Isolated FastAPI + temporary SQLite + simulated gateway; external MQTT disabled",
+  "tested_utc": "2026-12-03T12:03:04.380192+00:00",
+  "file_bytes": 1039040,
+  "version": "1.1.33",
+  "corrupt_image_status": 400,
+  "bin_and_hex_verified": true,
+  "same_image_response": "The chip is already running this exact image",
+  "transfer_operations": {
+    "start": 1,
+    "chunk": 508,
+    "finish": 1
+  },
+  "acknowledged_bytes": 1039040,
+  "final_status": "confirmed",
+  "identical_bytes": true
+}

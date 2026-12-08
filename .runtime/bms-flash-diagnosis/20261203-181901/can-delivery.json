@@ -1,0 +1,260 @@
+{
+  "device_id": "ESP32_001",
+  "job_id": "7714c09b-c33d-413e-abd8-ad884da5959d",
+  "job_status": "failed",
+  "component": "calibration",
+  "job_duration_s": 84.855,
+  "queried_utc": "2026-12-03T12:52:52.352+00:00",
+  "boundaries": "All windows use UTC backend receipt time, inclusive start and exclusive end. The job window is its recorded creation through terminal updated_at, not only its transfer phase. Rows captured earlier may arrive during a later window.",
+  "measurements": {
+    "can_apparent_age_ms": "Per stored frame, host MQTT enqueue received_at minus ESP32 CAN RX-task timestamp_ms. Reported CAN age includes buffering and host-minus-device wall clock offset. Uses host original batch time preserved to microseconds in payload.received_at; DATETIME(3) receipt selects the window. Device wall-clock resolution is 1 ms.",
+    "telemetry_apparent_age_ms": "Hardware ADC sample clock to host MQTT enqueue, receipt at DATETIME(3). This independently sampled traffic is a comparator, not a clock synchronization measurement.",
+    "telemetry_receive_to_preinsert_ms": "Host-only difference between ADC persisted_at assigned when constructing a database row before INSERT/commit, and host enqueue received_at. CAN has no per-frame commit/persist timestamp.",
+    "can_minus_nearest_telemetry_age_ms": "Per CAN frame, CAN apparent age minus the nearest hardware ADC sample apparent age in device uptime (same boot, <=100ms away). Subtracting cancels a common locally stable offset but leaves both transport paths, capture/UTC timestamp quantization and any clock change; it can be negative.",
+    "batch_capture_span_ms": "Max minus min ESP32 uptime for frames sharing the original microsecond host receipt timestamp and boot. A batching characteristic, independent of wall offset; coincident enqueue timestamps can group distinct batches.",
+    "relative_or_absolute": "No independent device-to-host clock-offset calibration, per-frame origin-on-wire or server commit timestamp exists in these tables. Absolute one-way CAN delivery latency, bus response time and a defensible absolute upper bound cannot be inferred from them. Within-window age spread and matched relative ages are observable; inferences about a physical failure need independent evidence.",
+    "quantiles": "Linear interpolation over complete observed rows; no payload bytes, identifiers for individual CAN frames, or diagnostic exchanges included."
+  },
+  "windows": {
+    "before": {
+      "start_utc": "2026-12-03T12:46:49.402+00:00",
+      "end_utc": "2026-12-03T12:48:14.257+00:00",
+      "duration_s": 84.855,
+      "overlapping_bms_jobs": 0,
+      "row_count_can": 1536,
+      "row_count_hardware_adc": 413,
+      "observed_boots": 1,
+      "can_frames_per_s": 18.101,
+      "can_apparent_age_ms": {
+        "n": 1536,
+        "min": 232.104,
+        "p05": 368.935,
+        "median": 1211.941,
+        "p95": 5219.418,
+        "max": 7447.044,
+        "p95_minus_median": 4007.477
+      },
+      "telemetry_apparent_age_ms": {
+        "n": 413,
+        "min": 58.0,
+        "p05": 196.4,
+        "median": 1013.0,
+        "p95": 3501.0,
+        "max": 6126.0,
+        "p95_minus_median": 2488.0
+      },
+      "telemetry_receive_to_preinsert_ms": {
+        "n": 413,
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 1.0,
+        "p95": 17.0,
+        "max": 128.0,
+        "p95_minus_median": 16.0
+      },
+      "can_minus_nearest_telemetry_age_ms": {
+        "n": 1536,
+        "min": -114.627,
+        "p05": -12.694,
+        "median": 350.441,
+        "p95": 3496.914,
+        "max": 4640.419,
+        "p95_minus_median": 3146.473
+      },
+      "matched_adc_uptime_separation_ms": {
+        "n": 1536,
+        "min": 0,
+        "p05": 2.0,
+        "median": 29.0,
+        "p95": 49.0,
+        "max": 89,
+        "p95_minus_median": 20.0
+      },
+      "batches_by_host_receipt": 64,
+      "observed_batch_frame_count": {
+        "n": 64,
+        "min": 24,
+        "p05": 24.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24,
+        "p95_minus_median": 0.0
+      },
+      "batch_capture_span_ms": {
+        "n": 64,
+        "min": 7,
+        "p05": 7.0,
+        "median": 8.0,
+        "p95": 13.0,
+        "max": 957,
+        "p95_minus_median": 5.0
+      },
+      "can_internal_epoch_minus_uptime_range_ms_by_boot": [
+        2
+      ],
+      "adc_internal_epoch_minus_uptime_range_ms_by_boot": [
+        2
+      ]
+    },
+    "job": {
+      "start_utc": "2026-12-03T12:48:14.257+00:00",
+      "end_utc": "2026-12-03T12:49:39.112+00:00",
+      "duration_s": 84.855,
+      "overlapping_bms_jobs": 1,
+      "row_count_can": 493,
+      "row_count_hardware_adc": 764,
+      "observed_boots": 1,
+      "can_frames_per_s": 5.81,
+      "can_apparent_age_ms": {
+        "n": 493,
+        "min": -21.743,
+        "p05": 115.979,
+        "median": 642.927,
+        "p95": 2330.834,
+        "max": 3755.194,
+        "p95_minus_median": 1687.907
+      },
+      "telemetry_apparent_age_ms": {
+        "n": 764,
+        "min": 54.0,
+        "p05": 148.15,
+        "median": 608.5,
+        "p95": 2982.5,
+        "max": 6421.0,
+        "p95_minus_median": 2374.0
+      },
+      "telemetry_receive_to_preinsert_ms": {
+        "n": 764,
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 1.0,
+        "p95": 26.0,
+        "max": 347.0,
+        "p95_minus_median": 25.0
+      },
+      "can_minus_nearest_telemetry_age_ms": {
+        "n": 493,
+        "min": -1234.18,
+        "p05": -278.555,
+        "median": -17.567,
+        "p95": 784.492,
+        "max": 918.731,
+        "p95_minus_median": 802.059
+      },
+      "matched_adc_uptime_separation_ms": {
+        "n": 493,
+        "min": 0,
+        "p05": 3.0,
+        "median": 17.0,
+        "p95": 45.0,
+        "max": 97,
+        "p95_minus_median": 28.0
+      },
+      "batches_by_host_receipt": 301,
+      "observed_batch_frame_count": {
+        "n": 301,
+        "min": 1,
+        "p05": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "max": 24,
+        "p95_minus_median": 0.0
+      },
+      "batch_capture_span_ms": {
+        "n": 301,
+        "min": 0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 17,
+        "p95_minus_median": 0.0
+      },
+      "can_internal_epoch_minus_uptime_range_ms_by_boot": [
+        168
+      ],
+      "adc_internal_epoch_minus_uptime_range_ms_by_boot": [
+        167
+      ]
+    },
+    "after": {
+      "start_utc": "2026-12-03T12:49:39.112+00:00",
+      "end_utc": "2026-12-03T12:51:03.967+00:00",
+      "duration_s": 84.855,
+      "overlapping_bms_jobs": 0,
+      "row_count_can": 3936,
+      "row_count_hardware_adc": 525,
+      "observed_boots": 1,
+      "can_frames_per_s": 46.385,
+      "can_apparent_age_ms": {
+        "n": 3936,
+        "min": 452.721,
+        "p05": 592.69,
+        "median": 1062.19,
+        "p95": 2376.235,
+        "max": 4283.08,
+        "p95_minus_median": 1314.046
+      },
+      "telemetry_apparent_age_ms": {
+        "n": 525,
+        "min": 151.0,
+        "p05": 304.2,
+        "median": 689.0,
+        "p95": 2884.8,
+        "max": 8274.0,
+        "p95_minus_median": 2195.8
+      },
+      "telemetry_receive_to_preinsert_ms": {
+        "n": 525,
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 1.0,
+        "p95": 16.8,
+        "max": 155.0,
+        "p95_minus_median": 15.8
+      },
+      "can_minus_nearest_telemetry_age_ms": {
+        "n": 3936,
+        "min": -274.787,
+        "p05": 11.813,
+        "median": 380.409,
+        "p95": 1465.262,
+        "max": 2154.08,
+        "p95_minus_median": 1084.853
+      },
+      "matched_adc_uptime_separation_ms": {
+        "n": 3936,
+        "min": 0,
+        "p05": 3.0,
+        "median": 27.0,
+        "p95": 62.0,
+        "max": 98,
+        "p95_minus_median": 35.0
+      },
+      "batches_by_host_receipt": 164,
+      "observed_batch_frame_count": {
+        "n": 164,
+        "min": 24,
+        "p05": 24.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24,
+        "p95_minus_median": 0.0
+      },
+      "batch_capture_span_ms": {
+        "n": 164,
+        "min": 7,
+        "p05": 7.0,
+        "median": 8.0,
+        "p95": 188.2,
+        "max": 740,
+        "p95_minus_median": 180.2
+      },
+      "can_internal_epoch_minus_uptime_range_ms_by_boot": [
+        2
+      ],
+      "adc_internal_epoch_minus_uptime_range_ms_by_boot": [
+        2
+      ]
+    }
+  }
+}

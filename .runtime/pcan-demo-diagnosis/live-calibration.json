@@ -1,0 +1,735 @@
+{
+  "observation": "Existing operator-initiated calibration job, observed passively",
+  "job_id": "67f5e5cc-8e6c-4a91-82e9-fe78f5e40c95",
+  "start_utc": "2026-12-03T13:27:31.873000Z",
+  "updated_utc": "2026-12-03T13:29:33.329000Z",
+  "component": "calibration",
+  "instance": 1,
+  "status": "completed",
+  "progress": {
+    "transferred_bytes": 65536,
+    "total_bytes": 65536
+  },
+  "message": "BMS application restarted and the programmed checksum matched",
+  "verification": {
+    "mode": "application",
+    "crc32": "A576B309"
+  },
+  "restored_listen_only": true,
+  "events": [
+    {
+      "created_at": "2026-12-03T13:27:35.575000Z",
+      "action": "Send BMS network wake",
+      "status": "completed",
+      "elapsed_ms": 3686,
+      "gateway_elapsed_ms": 3010,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:36.225000Z",
+      "action": "Read BMS run mode",
+      "status": "completed",
+      "elapsed_ms": 642,
+      "gateway_elapsed_ms": 6,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:36.570000Z",
+      "action": "Reset BMS",
+      "status": "completed",
+      "elapsed_ms": 342,
+      "gateway_elapsed_ms": 14,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:39.549000Z",
+      "action": "Keep diagnostic session active",
+      "status": "completed",
+      "elapsed_ms": 2976,
+      "gateway_elapsed_ms": 1997,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:39.757000Z",
+      "action": "Read BMS run mode",
+      "status": "completed",
+      "elapsed_ms": 205,
+      "gateway_elapsed_ms": 4,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:39.867000Z",
+      "action": "Enter programming session",
+      "status": "completed",
+      "elapsed_ms": 108,
+      "gateway_elapsed_ms": 7,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:39.968000Z",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 97,
+      "gateway_elapsed_ms": 6,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:41.082000Z",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 1108,
+      "gateway_elapsed_ms": 12,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:41.829000Z",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 737,
+      "gateway_elapsed_ms": 7,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:42.326000Z",
+      "action": "Bootloader security exchange",
+      "status": "completed",
+      "elapsed_ms": 494,
+      "gateway_elapsed_ms": 7,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:43.717000Z",
+      "action": "Start calibration erase",
+      "status": "completed",
+      "elapsed_ms": 1384,
+      "gateway_elapsed_ms": 361,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:44.783000Z",
+      "action": "Check calibration erase",
+      "status": "completed",
+      "elapsed_ms": 1062,
+      "gateway_elapsed_ms": 2,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:45.168000Z",
+      "action": "Request image download",
+      "status": "completed",
+      "elapsed_ms": 382,
+      "gateway_elapsed_ms": 8,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:45.902000Z",
+      "action": "Transfer block 1 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 729,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:46.996000Z",
+      "action": "Transfer block 2 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1088,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:48.118000Z",
+      "action": "Transfer block 3 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1116,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:49.787000Z",
+      "action": "Transfer block 4 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1659,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:51.300000Z",
+      "action": "Transfer block 5 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1465,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:52.264000Z",
+      "action": "Transfer block 6 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 894,
+      "gateway_elapsed_ms": 460,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:53.782000Z",
+      "action": "Transfer block 7 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1506,
+      "gateway_elapsed_ms": 447,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:55.021000Z",
+      "action": "Transfer block 8 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1232,
+      "gateway_elapsed_ms": 443,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:55.657000Z",
+      "action": "Transfer block 9 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 629,
+      "gateway_elapsed_ms": 449,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:57.096000Z",
+      "action": "Transfer block 10 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1428,
+      "gateway_elapsed_ms": 445,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:57.896000Z",
+      "action": "Transfer block 11 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 793,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:58.403000Z",
+      "action": "Transfer block 12 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 503,
+      "gateway_elapsed_ms": 446,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:27:59.273000Z",
+      "action": "Transfer block 13 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 862,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:00.743000Z",
+      "action": "Transfer block 14 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1462,
+      "gateway_elapsed_ms": 446,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:01.431000Z",
+      "action": "Transfer block 15 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 683,
+      "gateway_elapsed_ms": 446,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:01.949000Z",
+      "action": "Transfer block 16 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 511,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:04.726000Z",
+      "action": "Transfer block 17 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 2771,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:06.703000Z",
+      "action": "Transfer block 18 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1970,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:08.403000Z",
+      "action": "Transfer block 19 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1694,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:09.226000Z",
+      "action": "Transfer block 20 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 818,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:09.751000Z",
+      "action": "Transfer block 21 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 519,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:11.573000Z",
+      "action": "Transfer block 22 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1816,
+      "gateway_elapsed_ms": 440,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:12.793000Z",
+      "action": "Transfer block 23 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1214,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:13.635000Z",
+      "action": "Transfer block 24 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 835,
+      "gateway_elapsed_ms": 443,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:14.273000Z",
+      "action": "Transfer block 25 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 632,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:16.832000Z",
+      "action": "Transfer block 26 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 2553,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:21.383000Z",
+      "action": "Transfer block 27 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 4545,
+      "gateway_elapsed_ms": 445,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:22.134000Z",
+      "action": "Transfer block 28 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 742,
+      "gateway_elapsed_ms": 453,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:22.743000Z",
+      "action": "Transfer block 29 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 603,
+      "gateway_elapsed_ms": 439,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:23.463000Z",
+      "action": "Transfer block 30 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 714,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:24.256000Z",
+      "action": "Transfer block 31 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 787,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:25.136000Z",
+      "action": "Transfer block 32 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 873,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:28.596000Z",
+      "action": "Transfer block 33 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 3453,
+      "gateway_elapsed_ms": 440,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:29.376000Z",
+      "action": "Transfer block 34 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 772,
+      "gateway_elapsed_ms": 447,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:30.835000Z",
+      "action": "Transfer block 35 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1454,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:31.321000Z",
+      "action": "Transfer block 36 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 480,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:32.670000Z",
+      "action": "Transfer block 37 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1342,
+      "gateway_elapsed_ms": 440,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:33.365000Z",
+      "action": "Transfer block 38 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 686,
+      "gateway_elapsed_ms": 447,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:34.770000Z",
+      "action": "Transfer block 39 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1391,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:35.294000Z",
+      "action": "Transfer block 40 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 518,
+      "gateway_elapsed_ms": 452,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:36.875000Z",
+      "action": "Transfer block 41 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1576,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:37.966000Z",
+      "action": "Transfer block 42 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1085,
+      "gateway_elapsed_ms": 440,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:39.425000Z",
+      "action": "Transfer block 43 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1440,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:40.229000Z",
+      "action": "Transfer block 44 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 796,
+      "gateway_elapsed_ms": 446,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:42.021000Z",
+      "action": "Transfer block 45 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1771,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:42.709000Z",
+      "action": "Transfer block 46 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 681,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:43.673000Z",
+      "action": "Transfer block 47 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 959,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:44.279000Z",
+      "action": "Transfer block 48 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 599,
+      "gateway_elapsed_ms": 440,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:45.919000Z",
+      "action": "Transfer block 49 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1634,
+      "gateway_elapsed_ms": 437,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:47.129000Z",
+      "action": "Transfer block 50 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1203,
+      "gateway_elapsed_ms": 447,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:47.952000Z",
+      "action": "Transfer block 51 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 818,
+      "gateway_elapsed_ms": 451,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:48.494000Z",
+      "action": "Transfer block 52 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 535,
+      "gateway_elapsed_ms": 443,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:49.865000Z",
+      "action": "Transfer block 53 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1364,
+      "gateway_elapsed_ms": 443,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:50.562000Z",
+      "action": "Transfer block 54 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 692,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:51.110000Z",
+      "action": "Transfer block 55 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 542,
+      "gateway_elapsed_ms": 447,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:52.876000Z",
+      "action": "Transfer block 56 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1759,
+      "gateway_elapsed_ms": 443,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:53.786000Z",
+      "action": "Transfer block 57 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 882,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:58.666000Z",
+      "action": "Transfer block 58 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 4873,
+      "gateway_elapsed_ms": 444,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:28:59.291000Z",
+      "action": "Transfer block 59 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 618,
+      "gateway_elapsed_ms": 454,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:00.585000Z",
+      "action": "Transfer block 60 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1287,
+      "gateway_elapsed_ms": 437,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:02.078000Z",
+      "action": "Transfer block 61 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1487,
+      "gateway_elapsed_ms": 448,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:02.886000Z",
+      "action": "Transfer block 62 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 799,
+      "gateway_elapsed_ms": 441,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:04.334000Z",
+      "action": "Transfer block 63 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1442,
+      "gateway_elapsed_ms": 442,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:05.463000Z",
+      "action": "Transfer block 64 \u00b7 1,024 bytes",
+      "status": "completed",
+      "elapsed_ms": 1123,
+      "gateway_elapsed_ms": 439,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:06.428000Z",
+      "action": "Finish image transfer",
+      "status": "completed",
+      "elapsed_ms": 955,
+      "gateway_elapsed_ms": 359,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:06.761000Z",
+      "action": "Start calibration integrity",
+      "status": "completed",
+      "elapsed_ms": 327,
+      "gateway_elapsed_ms": 3,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:06.871000Z",
+      "action": "Check calibration integrity",
+      "status": "completed",
+      "elapsed_ms": 107,
+      "gateway_elapsed_ms": 2,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:08.330000Z",
+      "action": "Start calibration compatibility",
+      "status": "completed",
+      "elapsed_ms": 1453,
+      "gateway_elapsed_ms": 2,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:08.914000Z",
+      "action": "Reset BMS",
+      "status": "completed",
+      "elapsed_ms": 578,
+      "gateway_elapsed_ms": 4,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:19.120000Z",
+      "action": "Read BMS run mode",
+      "status": "failed",
+      "elapsed_ms": 4001,
+      "gateway_elapsed_ms": null,
+      "error": "ESP32 response timed out; request not retried"
+    },
+    {
+      "created_at": "2026-12-03T13:29:27.085000Z",
+      "action": "Read BMS run mode",
+      "status": "failed",
+      "elapsed_ms": 1962,
+      "gateway_elapsed_ms": 1011,
+      "error": "No complete BMS response before the timeout. Check target instance, BMS power and CAN errors. No request retry was sent."
+    },
+    {
+      "created_at": "2026-12-03T13:29:33.194000Z",
+      "action": "Read BMS run mode",
+      "status": "completed",
+      "elapsed_ms": 103,
+      "gateway_elapsed_ms": 16,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:33.281000Z",
+      "action": "Read calibration CRC32",
+      "status": "completed",
+      "elapsed_ms": 85,
+      "gateway_elapsed_ms": 4,
+      "error": null
+    },
+    {
+      "created_at": "2026-12-03T13:29:33.326000Z",
+      "action": "Restore CAN listen-only mode",
+      "status": "completed",
+      "elapsed_ms": 41,
+      "gateway_elapsed_ms": 4,
+      "error": null
+    }
+  ],
+  "successful_timed_blocks": {
+    "count": 64,
+    "total_ms": {
+      "median": 1022.0,
+      "min": 480,
+      "max": 4873
+    },
+    "gateway_ms": {
+      "median": 443.5,
+      "min": 437,
+      "max": 460
+    },
+    "total_minus_gateway_ms": {
+      "median": 578.0,
+      "min": 32,
+      "max": 4429
+    }
+  }
+}

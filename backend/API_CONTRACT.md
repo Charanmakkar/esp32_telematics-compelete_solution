@@ -94,9 +94,30 @@ GET routes require a session; DBC writes require admin and CSRF.
 |---|---|
 | GET /api/v1/can/latest | device_id; offset 0..1000000; limit 1..500 (100 default); current_boot_only (API false, GUI true); search up to 128 chars. Returns frames, has_more, dbc/library, status, current_boot_id, server_time and metrics |
 | GET /api/v1/can/history | device_id; optional numeric can_id and extended; before_id cursor; limit 1..1000 (100 default). Returns frames and next_before_id |
+| GET /api/v1/can/bms-analytics | Historical BMS measurements for one device, boot and DBC profile. Accepts `profile`, `window_ms`, `buckets`, and optional UTC `start_ms` and `end_ms`. |
 | GET /api/v1/can/statistics | device_id; bounded process/device statistics and server ingestion metrics |
 | POST /api/v1/can/dbc/files | JSON filename/content; project folder file up to 2 MiB; replacement only after valid parse |
 | POST /api/v1/can/dbc | Legacy per-device DBC up to 512 KiB; fallback when project folder is empty |
+
+The BMS analytics endpoint defaults to the newest recorded BMS frame for the
+device and a 24-hour window. Select `hva`, `system`, or an observed `HVESPnn`
+profile from `profiles`. The default `auto` chooses the most recently observed
+profile. A historical end time selects the latest matching boot at that time.
+The maximum window is 31 days. The requested number of time buckets is 2–500.
+Each plotted measurement represents the last frame of its message in its bucket.
+`time` is the bucket start, and each metric's `observed` entry gives its UTC
+server receipt time in milliseconds. A missing key has no sample in that bucket.
+A null value records an invalid observation. `sources` gives the active DBC
+file and signal for each series. `sampled_frames` counts trend representatives.
+`conflicts` counts ambiguous ID/format pairs across the active DBC library.
+
+Cell and thermal spreads use extrema from the same frame. Indexed cell voltages
+use the latest multiplexed page per selector received in the last two minutes
+of the selected window. Every returned cell has its own receipt time.
+HVA power capability uses continuous charge/discharge limits in kW. APP system
+power uses long-term regeneration/discharge limits, and HVESP profiles expose
+available charge/discharge power with no specified duration. HVA VCU long-term
+current limits have their own ampere fields.
 
 Query can_id is decimal: can_id=20 selects 0x014. Search accepts hex spelling.
 History is newest first. The folder library supports 128 files/32 MiB total.

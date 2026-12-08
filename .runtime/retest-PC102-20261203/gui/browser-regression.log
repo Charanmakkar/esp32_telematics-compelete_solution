@@ -1,0 +1,3 @@
+http://localhost:5173 routes 17 / 17 failures {} auth {'protected_redirect': True, 'viewer_login': True, 'logout_revoked': True} setup None page errors [] http [['/login', 401, '/api/v1/auth/me']] request failures [] blocked []
+http://192.168.10.102:5173 routes 17 / 17 failures {} auth {'protected_redirect': True, 'viewer_login': True, 'logout_revoked': True} setup None page errors [] http [['/login', 401, '/api/v1/auth/me']] request failures [] blocked []
+temporary viewer and sessions removed True

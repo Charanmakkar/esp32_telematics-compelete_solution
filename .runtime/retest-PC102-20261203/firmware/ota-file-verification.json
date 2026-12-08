@@ -1,0 +1,20 @@
+{
+  "inspection": {
+    "filename": "navsphere.bin",
+    "version": "1.1.33",
+    "project": "firmware",
+    "size": 1039040,
+    "sha256": "6c2c01613cb05f2a060f5ac5d5b4ecda8fb0dbb5aeef0e15183a392ba20455f3",
+    "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+    "elf_sha256": "44da73f11bd2c77f8ac669ccb500499e79b2d49b2927b72a31a3956d46ccbbd9"
+  },
+  "binary_file_validated": true,
+  "archive_sha256": "b273ae8329a70681af75bdf061e268a8afc20dc191717f7c2a82d9c069d76da9",
+  "archive_firmware_matches": {
+    "NavSphere/output/firmware/bootloader.bin": true,
+    "NavSphere/output/firmware/partition-table.bin": true,
+    "NavSphere/output/firmware/ota_data_initial.bin": true,
+    "NavSphere/output/firmware/navsphere.bin": true,
+    "NavSphere/output/firmware/manifest.json": true
+  }
+}

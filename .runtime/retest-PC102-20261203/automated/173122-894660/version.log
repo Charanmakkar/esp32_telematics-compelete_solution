@@ -1,0 +1,9 @@
+test_changed_build_increments_once_and_both_consumers_agree (test_version.VersionTests.test_changed_build_increments_once_and_both_consumers_agree) ... ok
+test_explicit_release_bump_and_line_endings (test_version.VersionTests.test_explicit_release_bump_and_line_endings) ... ok
+test_stale_source_rejected_and_missing_output_repaired_without_bump (test_version.VersionTests.test_stale_source_rejected_and_missing_output_repaired_without_bump) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.912s
+
+OK
+SW_VERSION=1.1.33 BUILD=e13dceed4e9b

@@ -1,0 +1,141 @@
+{
+  "checked_utc": "2026-12-03T12:13:38.251764+00:00",
+  "commit": "462d2043f4491b1e0d61c690aee9eb823ab0dba3",
+  "source": "fresh git archive containing firmware sources, dependencies, version-fingerprint inputs, and sdkconfig from commit",
+  "build_directory": "C:\\temp\\NavEsp-mx7g45y8\\pc102-mx7i94ai\\b",
+  "build_log": "C:\\temp\\NavEsp-mx7g45y8\\pc102-mx7i94ai\\build.log",
+  "source_identity": {
+    "sw_version": "1.1.33",
+    "source_sha256": "e13dceed4e9b1cf12d052d66250f25bece2be65d9ea24f92becd182e7b679cc9",
+    "built_at_utc": "2026-12-03T11:03:51+00:00"
+  },
+  "checks": {
+    "source_version_guard": true,
+    "idf_tag": true,
+    "firmware_esptool_image_verified": true,
+    "bootloader_esptool_image_verified": true,
+    "runtime_version_and_build_id": true,
+    "project_hardware_toolchain": true,
+    "application_fits_ota_slot": true,
+    "ota_data_initial.bin_byte_identical": true,
+    "partition-table.bin_byte_identical": true,
+    "packaged_offsets_and_flash_modes": true
+  },
+  "all_checks_passed": true,
+  "components": {
+    "navsphere.bin": {
+      "rebuilt_sha256": "ec761dc14490f12945279809749103843d670b004da3774c8d5271b6f04973e4",
+      "package_sha256": "6c2c01613cb05f2a060f5ac5d5b4ecda8fb0dbb5aeef0e15183a392ba20455f3",
+      "bytes": 1039040,
+      "matches_packaged_file": false
+    },
+    "bootloader.bin": {
+      "rebuilt_sha256": "a53a9f044ba09a7a9420b36f7647692d96a3f11bec8af7228bc1e59232a69046",
+      "package_sha256": "41a8971777da42f435807ce2320c4a14b49be69d22c7d1860503d5a2cd3509ad",
+      "bytes": 26176,
+      "matches_packaged_file": false
+    },
+    "ota_data_initial.bin": {
+      "rebuilt_sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "package_sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "bytes": 8192,
+      "matches_packaged_file": true
+    },
+    "partition-table.bin": {
+      "rebuilt_sha256": "3dd2c0974d26b07016f40be65b616b541d85ca498849bd8e8c60b4f5d96da395",
+      "package_sha256": "3dd2c0974d26b07016f40be65b616b541d85ca498849bd8e8c60b4f5d96da395",
+      "bytes": 3072,
+      "matches_packaged_file": true
+    }
+  },
+  "packaged_image_metadata": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0xd3 (valid)",
+    "Validation hash": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049 (valid)",
+    "Project name": "firmware",
+    "App version": "1.1.33",
+    "Compile time": "Dec  3 2026 16:44:34",
+    "ELF file SHA256": "44da73f11bd2c77f8ac669ccb500499e79b2d49b2927b72a31a3956d46ccbbd9",
+    "ESP-IDF": "v6.0.2"
+  },
+  "rebuild_image_metadata": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0xd3 (valid)",
+    "Validation hash": "89ecd4861989f6485ca788f296474d381716b843c60ea2be6507b83dfad46b68 (valid)",
+    "Project name": "firmware",
+    "App version": "1.1.33",
+    "Compile time": "Dec  3 2026 17:40:32",
+    "ELF file SHA256": "0dcf7f864922b2b984c36a245a4c83cfdd5f5a8cf7bc309e124158d90cf1d234",
+    "ESP-IDF": "v6.0.2"
+  },
+  "rebuild_bootloader_metadata": {
+    "Flash size": "4MB",
+    "Flash freq": "40m",
+    "Flash mode": "DIO",
+    "Chip ID": "0 (ESP32)",
+    "Checksum": "0x92 (valid)",
+    "Validation hash": "712f608865acc5706e0b0b2727942d813f34fea1e89f8f362f492f4a5f7ca478 (valid)",
+    "ESP-IDF": "v6.0.2",
+    "Compile time": "Dec  3 2026 17:42:37"
+  },
+  "identical_segment_layout": true,
+  "all_executable_segments_byte_identical": true,
+  "segment_comparison": [
+    {
+      "load_addr": "0x3f400020",
+      "bytes": 211160,
+      "differences": 35,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": false
+    },
+    {
+      "load_addr": "0x3ffb0000",
+      "bytes": 20120,
+      "differences": 0,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": false
+    },
+    {
+      "load_addr": "0x40080000",
+      "bytes": 30840,
+      "differences": 0,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": true
+    },
+    {
+      "load_addr": "0x400d0020",
+      "bytes": 719516,
+      "differences": 0,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": true
+    },
+    {
+      "load_addr": "0x40087878",
+      "bytes": 57256,
+      "differences": 0,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": true
+    },
+    {
+      "load_addr": "0x50000000",
+      "bytes": 40,
+      "differences": 0,
+      "differences_excluding_build_date_time_and_elf_sha256": 0,
+      "first_other_offsets": [],
+      "executable_memory": false
+    }
+  ],
+  "sdkconfig_reproducible_build": false,
+  "sdkconfig_embeds_compile_time": true
+}

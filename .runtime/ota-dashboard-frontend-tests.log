@@ -1,0 +1,13 @@
+
+ RUN  v5.1.0 C:/Users/Samatha/Documents/ChatGPT/esp32_telematics-compelete_solution/frontend
+
+
+ Test Files  12 passed (12)
+      Tests  70 passed (70)
+   Start at  01:33:48
+   Duration  38.11s (environment 40%, tests 30%, setup 19%, transform 7%, import 5%)
+
+Environment  jsdom was created 12 times · 17.03s total, 40% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -16,6 +16,7 @@ import { OtaBmsPage } from "./pages/OtaBmsPage";
 import { ActivityPage } from "./pages/ActivityPage";
 import { SystemArchitecturePage } from "./pages/SystemArchitecturePage";
 
+const BatteryAnalyticsPage = lazy(() => import("./pages/BatteryAnalyticsPage"));
 const ProjectGuidePage = lazy(() => import("./pages/ProjectGuidePage").then(
   ({ ProjectGuidePage }) => ({ default: ProjectGuidePage }),
 ));
@@ -46,6 +47,7 @@ export function App() {
         <Route element={<Protected />}>
           <Route element={<Layout />}>
             <Route index element={<DashboardPage />} />
+            <Route path="analytics/battery" element={<Suspense fallback={<p role="status">Loading battery analytics…</p>}><BatteryAnalyticsPage /></Suspense>} />
             <Route path="analytics/:channelId" element={<AnalyticsPage />} />
             <Route path="controls" element={<ControlsPage />} />
             <Route path="can" element={<CanPage />} />

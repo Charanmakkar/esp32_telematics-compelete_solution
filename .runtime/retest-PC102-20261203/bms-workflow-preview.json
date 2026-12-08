@@ -1,0 +1,31 @@
+{
+  "scope": "BMS preview and status, isolated test API, no device transport",
+  "status": {
+    "ready": false,
+    "reason": "BMS release workflows are unavailable"
+  },
+  "preview": {
+    "application": {
+      "http": 400,
+      "message": "The selected BMS release workflow is unavailable"
+    },
+    "calibration": {
+      "http": 400,
+      "message": "The selected BMS release workflow is unavailable"
+    }
+  },
+  "matching_release_folders": [
+    {
+      "root": "D:\\Release-HVP-9.0.9\\hv_core-528\\45_Release\\abs_hv_bms_release",
+      "expected_cdd_present": false
+    },
+    {
+      "root": "D:\\Release-HVP-9.0.9\\hv_core-537\\45_Release\\abs_hv_bms_release",
+      "expected_cdd_present": false
+    },
+    {
+      "root": "D:\\Release-HVP-9.0.9\\hv_core-TESTBUILDS\\45_Release\\abs_hv_bms_release",
+      "expected_cdd_present": false
+    }
+  ]
+}

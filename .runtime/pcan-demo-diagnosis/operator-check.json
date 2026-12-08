@@ -1,0 +1,13 @@
+{
+  "looked_for": "User-reported instance-1 connection check after backend deployment",
+  "found": false,
+  "new_bms_jobs": 1,
+  "access_log_POST_bms_read": 0,
+  "last_checked_utc": "2026-12-03T13:27:53.240815+00:00",
+  "related_operator_calibration_job": "67f5e5cc-8e6c-4a91-82e9-fe78f5e40c95",
+  "embedded_run_mode_check": {
+    "status": "completed",
+    "elapsed_ms": 642,
+    "gateway_elapsed_ms": 6
+  }
+}

@@ -1,0 +1,6 @@
+1796360394: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+1796360394: Restored 1 base messages
+1796360394: Restored 1 retained messages
+1796360394: Restored 0 clients
+1796360394: Restored 0 subscriptions
+1796360394: Restored 0 client messages

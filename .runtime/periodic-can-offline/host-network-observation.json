@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-03T13:40:22.9275156Z",
+  "host_link": "Ethernet",
+  "host_link_status": "Up",
+  "host_link_speed": "1 Gbps",
+  "on_link_subnet": "192.168.8.0/22",
+  "route_next_hop": "0.0.0.0",
+  "neighbor_state": "Reachable",
+  "remote_device_ip": "192.168.10.57",
+  "remote_device_port": 58369,
+  "socket_established_utc": "2026-12-03T13:39:15.0000000Z",
+  "rx_errors": 0,
+  "tx_errors": 0,
+  "rx_discards": 9793,
+  "tx_discards": 0
+}

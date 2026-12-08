@@ -1,0 +1,51 @@
+{
+  "topic": "navsphere/ESP32_001/ota/status",
+  "mode": "subscribe only",
+  "connect": [
+    "Success"
+  ],
+  "suback": [
+    "Granted QoS 1"
+  ],
+  "packets": [
+    {
+      "source": "hardware",
+      "build": "e13dceed4e9b",
+      "version": "1.1.33",
+      "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 951915,
+      "partition": "ota_0",
+      "confirmed": true,
+      "state": "idle",
+      "slot_size": 2031616,
+      "protocol": 1,
+      "ip_address": "192.168.10.57",
+      "received_utc": "2026-12-03T12:04:03.708013+00:00",
+      "retained": false
+    },
+    {
+      "source": "hardware",
+      "build": "e13dceed4e9b",
+      "version": "1.1.33",
+      "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+      "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+      "uptime_ms": 953964,
+      "partition": "ota_0",
+      "confirmed": true,
+      "state": "idle",
+      "slot_size": 2031616,
+      "protocol": 1,
+      "ip_address": "192.168.10.57",
+      "received_utc": "2026-12-03T12:04:06.075498+00:00",
+      "retained": false
+    }
+  ],
+  "checks": {
+    "subscribed": true,
+    "two_fresh_packets_same_boot_with_increasing_uptime": true,
+    "identity_and_confirmed": true,
+    "valid_slot": true
+  },
+  "all_passed": true
+}

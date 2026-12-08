@@ -1,0 +1,178 @@
+{
+  "window_source": "live-can-window.json",
+  "device": "ESP32_001",
+  "start_utc": "2026-12-03T12:53:31.314992+00:00",
+  "end_utc": "2026-12-03T12:54:01.608097+00:00",
+  "duration_s": 30.293105,
+  "device_boots": 1,
+  "bms_programming_job_overlaps": 0,
+  "bms_read_only_overlaps": [
+    {
+      "entry_id": "quick_ota_target",
+      "risk": "read",
+      "status": "completed",
+      "start_utc": "2026-12-03T12:53:50.208+00:00",
+      "end_utc": "2026-12-03T12:53:53.607+00:00"
+    }
+  ],
+  "can_stored_frames": 32,
+  "can_epoch_valid": 32,
+  "can_apparent_capture_to_backend_enqueue_ms": {
+    "n": 32,
+    "min": 156.647,
+    "p05": 183.72,
+    "median": 594.908,
+    "p95": 1076.637,
+    "max": 1170.273,
+    "p95_minus_p05": 892.918
+  },
+  "adc_apparent_sample_to_backend_enqueue_ms": {
+    "n": 304,
+    "min": 197.0,
+    "p05": 255.0,
+    "median": 686.5,
+    "p95": 1150.7,
+    "max": 1235.0,
+    "p95_minus_p05": 895.7
+  },
+  "adc_enqueue_to_preinsert_timestamp_ms": {
+    "n": 304,
+    "min": 0.0,
+    "p05": 0.0,
+    "median": 1.0,
+    "p95": 29.95,
+    "max": 619.0,
+    "p95_minus_p05": 29.95
+  },
+  "dominant": {
+    "id_hex": "0x10000000",
+    "extended": true,
+    "rtr": false,
+    "rows": 31,
+    "all_window_pairs": {
+      "n": 30,
+      "device_capture_period_ms": {
+        "n": 30,
+        "min": 999,
+        "p05": 999.0,
+        "median": 1000.0,
+        "p95": 1001.0,
+        "max": 1001,
+        "p95_minus_p05": 2.0
+      },
+      "backend_receipt_period_ms": {
+        "n": 30,
+        "min": 199.249,
+        "p05": 285.373,
+        "median": 1265.198,
+        "p95": 1466.008,
+        "max": 1584.603,
+        "p95_minus_p05": 1180.635
+      },
+      "signed_receipt_minus_device_interval_ms": {
+        "n": 30,
+        "min": -800.751,
+        "p05": -714.627,
+        "median": 265.198,
+        "p95": 466.008,
+        "max": 584.603,
+        "p95_minus_p05": 1180.635
+      },
+      "absolute_receipt_minus_device_interval_ms": {
+        "n": 30,
+        "min": 188.171,
+        "p05": 241.872,
+        "median": 368.874,
+        "p95": 714.627,
+        "max": 800.751,
+        "p95_minus_p05": 472.755
+      },
+      "absolute_device_interval_error_vs_own_median_ms": {
+        "n": 30,
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "p95_minus_p05": 1.0
+      },
+      "absolute_backend_interval_error_vs_device_median_ms": {
+        "n": 30,
+        "min": 189.171,
+        "p05": 241.322,
+        "median": 368.874,
+        "p95": 714.627,
+        "max": 800.751,
+        "p95_minus_p05": 473.305
+      },
+      "same_mqtt_receipt_interval_count": 0
+    },
+    "pairs_excluding_read_only_job_by_receipt": {
+      "n": 25,
+      "device_capture_period_ms": {
+        "n": 25,
+        "min": 999,
+        "p05": 999.0,
+        "median": 1000.0,
+        "p95": 1001.0,
+        "max": 1001,
+        "p95_minus_p05": 2.0
+      },
+      "backend_receipt_period_ms": {
+        "n": 25,
+        "min": 199.249,
+        "p05": 283.472,
+        "median": 1272.191,
+        "p95": 1465.591,
+        "max": 1584.603,
+        "p95_minus_p05": 1182.12
+      },
+      "signed_receipt_minus_device_interval_ms": {
+        "n": 25,
+        "min": -800.751,
+        "p05": -716.528,
+        "median": 272.191,
+        "p95": 465.591,
+        "max": 584.603,
+        "p95_minus_p05": 1182.12
+      },
+      "absolute_receipt_minus_device_interval_ms": {
+        "n": 25,
+        "min": 188.171,
+        "p05": 237.961,
+        "median": 366.797,
+        "p95": 716.528,
+        "max": 800.751,
+        "p95_minus_p05": 478.567
+      },
+      "absolute_device_interval_error_vs_own_median_ms": {
+        "n": 25,
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 1.0,
+        "p95_minus_p05": 1.0
+      },
+      "absolute_backend_interval_error_vs_device_median_ms": {
+        "n": 25,
+        "min": 189.171,
+        "p05": 237.161,
+        "median": 366.797,
+        "p95": 716.528,
+        "max": 800.751,
+        "p95_minus_p05": 479.367
+      },
+      "same_mqtt_receipt_interval_count": 0
+    }
+  },
+  "distinct_frame_streams": 2,
+  "notes": [
+    "All windows select by server MQTT enqueue timestamp. The reported risk and job overlap were verified from historical job lifetime records rather than only sampling currently active jobs.",
+    "Every ESP32 CAN RX item is stamped separately after TWAI receive and diagnostic dispatch. app_uptime_ms samples esp_timer_get_time()/1000 (monotonic); app_epoch_ms separately samples gettimeofday, rejects invalid clock and converts to milliseconds. They are sequential reads rather than an atomic pair or independent hardware-on-wire timestamp.",
+    "CAN apparent age is host MQTT enqueue time stored per-batch (microseconds) minus ESP32 wall time stamped per frame (milliseconds). Without independent device/host clock offset and latency bounds, absolute one-way network or bus latency cannot be inferred. No timestamp for an individual CAN database commit is recorded. The ADC preinsert timestamp is assigned before DB commit.",
+    "Device period is measured between adjacent stored dominant-ID RX-task timestamps in sequence order within the same boot. Server inter-arrival time includes ESP32 queuing, batching, transport and callback scheduling. Their signed or absolute per-interval difference largely cancels constant clock offset and is a delivery variability measure. Observed inter-arrivals are not proof of a configured ECU broadcast period. Device resolution is 1 ms; application reception happens after bus activity.",
+    "Percentiles use linear interpolation; signed and absolute inter-arrival differences are paired. The optional quiet subset excludes pairs whose server-receipt interval overlaps the read-only job. Only counts, ID/format and timing data were queried."
+  ],
+  "device_epoch_minus_uptime_observed_range_ms": 1
+}

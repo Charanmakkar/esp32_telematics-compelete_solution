@@ -1,0 +1,12 @@
+..................s...............s.ss..sss............................. [ 53%]
+...............................................F...............          [100%]
+================================== FAILURES ===================================
+___________ test_alembic_fresh_database_finishes_with_six_channels ____________
+..\..\..\Documents\ChatGPT\esp32_telematics-compelete_solution\backend\tests\test_protocol_and_migrations.py:76: in test_alembic_fresh_database_finishes_with_six_channels
+    assert result.returncode == 0, result.stderr
+E   AssertionError: 
+E   assert 4294967295 == 0
+E    +  where 4294967295 = CompletedProcess(args=['C:\\Users\\Samatha\\Documents\\ChatGPT\\esp32_telematics-compelete_solution\\backend\\.venv\\S...grade', 'head'], returncode=4294967295, stdout="FAILED: No 'script_location' key found in configuration.\n", stderr='').returncode
+=========================== short test summary info ===========================
+FAILED ..\..\..\Documents\ChatGPT\esp32_telematics-compelete_solution\backend\tests\test_protocol_and_migrations.py::test_alembic_fresh_database_finishes_with_six_channels
+1 failed, 127 passed, 7 skipped, 1 warning in 72.44s (0:01:12)

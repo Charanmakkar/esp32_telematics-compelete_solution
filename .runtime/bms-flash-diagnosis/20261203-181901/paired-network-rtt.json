@@ -1,0 +1,218 @@
+{
+  "source": "Ethernet",
+  "device": "192.168.10.57",
+  "default_router": "192.168.9.1",
+  "deadline_ms": 1000,
+  "samples": [
+    {
+      "utc": "2026-12-03T12:55:12.1463329Z",
+      "esp_status": "Success",
+      "esp_ms": 8,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:12.7336489Z",
+      "esp_status": "Success",
+      "esp_ms": 6,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:13.2746079Z",
+      "esp_status": "Success",
+      "esp_ms": 6,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:13.7827075Z",
+      "esp_status": "Success",
+      "esp_ms": 92,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:14.3781083Z",
+      "esp_status": "Success",
+      "esp_ms": 14,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:14.8945724Z",
+      "esp_status": "Success",
+      "esp_ms": 8,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:15.4037837Z",
+      "esp_status": "Success",
+      "esp_ms": 211,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:16.1158428Z",
+      "esp_status": "Success",
+      "esp_ms": 7,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:16.6241130Z",
+      "esp_status": "Success",
+      "esp_ms": 34,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:17.1596411Z",
+      "esp_status": "Success",
+      "esp_ms": 91,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:17.7529296Z",
+      "esp_status": "Success",
+      "esp_ms": 73,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:18.3285248Z",
+      "esp_status": "Success",
+      "esp_ms": 49,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:18.8792969Z",
+      "esp_status": "Success",
+      "esp_ms": 5,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:19.3861110Z",
+      "esp_status": "Success",
+      "esp_ms": 109,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:19.9971789Z",
+      "esp_status": "Success",
+      "esp_ms": 129,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:20.6280306Z",
+      "esp_status": "Success",
+      "esp_ms": 7,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:21.1374335Z",
+      "esp_status": "Success",
+      "esp_ms": 118,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:21.7561249Z",
+      "esp_status": "Success",
+      "esp_ms": 15,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:22.2712874Z",
+      "esp_status": "Success",
+      "esp_ms": 210,
+      "router_status": "Success",
+      "router_ms": 2
+    },
+    {
+      "utc": "2026-12-03T12:55:22.9834131Z",
+      "esp_status": "Success",
+      "esp_ms": 27,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:23.5131646Z",
+      "esp_status": "Success",
+      "esp_ms": 85,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:24.0999942Z",
+      "esp_status": "Success",
+      "esp_ms": 110,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:24.7112675Z",
+      "esp_status": "Success",
+      "esp_ms": 97,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:25.3100528Z",
+      "esp_status": "Success",
+      "esp_ms": 58,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:25.8685168Z",
+      "esp_status": "Success",
+      "esp_ms": 211,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:26.5801709Z",
+      "esp_status": "Success",
+      "esp_ms": 47,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:27.1277149Z",
+      "esp_status": "Success",
+      "esp_ms": 109,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:27.7374594Z",
+      "esp_status": "Success",
+      "esp_ms": 3,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:28.2410863Z",
+      "esp_status": "Success",
+      "esp_ms": 389,
+      "router_status": "Success",
+      "router_ms": 0
+    },
+    {
+      "utc": "2026-12-03T12:55:29.1318236Z",
+      "esp_status": "Success",
+      "esp_ms": 100,
+      "router_status": "Success",
+      "router_ms": 0
+    }
+  ]
+}

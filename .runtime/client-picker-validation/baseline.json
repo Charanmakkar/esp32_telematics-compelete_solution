@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-12-03T12:21:23.730707+00:00",
+  "origin": "http://192.168.10.102:5173",
+  "profiles": {
+    "laptop": {
+      "file_chooser_opened": true,
+      "picker_input_type": "file",
+      "ui_error": "The selected BMS release workflow is unavailable",
+      "binary_sha256_expected": "2833e07a6291f751985b429af92a859c60b607f9fd9cb01864f3d1cd8c2d3c0f",
+      "expected_file_size": 72,
+      "expected_filename": "Client laptop + checks.hex",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "native_accept": ".hex",
+      "touch": false,
+      "method": "POST",
+      "request_path": "/api/v1/bms/ota/preview",
+      "query": {
+        "device_id": "ESP32_001",
+        "filename": "Client laptop + checks.hex",
+        "component": "application",
+        "instance": "1"
+      },
+      "request_content_type": "application/octet-stream",
+      "browser_body_size": 72,
+      "browser_body_sha256": "2833e07a6291f751985b429af92a859c60b607f9fd9cb01864f3d1cd8c2d3c0f",
+      "status_code": 400,
+      "response_detail": "The selected BMS release workflow is unavailable",
+      "browser_pass": true
+    },
+    "mobile": {
+      "file_chooser_opened": true,
+      "picker_input_type": "file",
+      "ui_error": "The selected BMS release workflow is unavailable",
+      "binary_sha256_expected": "1fffb2d74e5ca5e03e80724bf10734365a9121fa35ae2111acda158996840255",
+      "expected_file_size": 72,
+      "expected_filename": "Client mobile + checks.hex",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "native_accept": ".hex",
+      "touch": true,
+      "method": "POST",
+      "request_path": "/api/v1/bms/ota/preview",
+      "query": {
+        "device_id": "ESP32_001",
+        "filename": "Client mobile + checks.hex",
+        "component": "application",
+        "instance": "1"
+      },
+      "request_content_type": "application/octet-stream",
+      "browser_body_size": 72,
+      "browser_body_sha256": "1fffb2d74e5ca5e03e80724bf10734365a9121fa35ae2111acda158996840255",
+      "status_code": 400,
+      "response_detail": "The selected BMS release workflow is unavailable",
+      "browser_pass": true
+    }
+  },
+  "blocked_requests": [],
+  "server_audit": [
+    {
+      "size": 72,
+      "status": 400
+    },
+    {
+      "size": 72,
+      "status": 400
+    }
+  ],
+  "jobs_submitted": 0,
+  "test_account_removed": true,
+  "test_sessions_removed": true
+}

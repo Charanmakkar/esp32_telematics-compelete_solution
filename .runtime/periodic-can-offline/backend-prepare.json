@@ -1,0 +1,26 @@
+{
+  "viewer_role": "viewer",
+  "ready": {
+    "ready": true,
+    "database_connected": true,
+    "mqtt_connected": true
+  },
+  "time": "2026-12-03T19:14:34+05:30",
+  "bms_ready": true,
+  "bms_reason": null,
+  "esp_ota_busy": false,
+  "esp_ota_has_prepared": false,
+  "esp_ota_job_state": null,
+  "can_http_status": 200,
+  "can_mode": "listen_only",
+  "periodic_enabled": false,
+  "link_field_present": false,
+  "can_boot": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+  "chip_boot": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+  "same_boot": true,
+  "chip_rssi_dbm": -79,
+  "link": {},
+  "bms_queued_or_running": 0,
+  "pending_or_accepted_controls": 0,
+  "viewer_removed": true
+}

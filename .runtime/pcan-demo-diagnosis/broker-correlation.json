@@ -1,0 +1,671 @@
+{
+  "log_coverage_utc": [
+    "2026-12-03T11:36:24+00:00",
+    "2026-12-03T13:01:23+00:00"
+  ],
+  "resolution_seconds": 1,
+  "device": "ESP32_001",
+  "windows": "Approximate from host event inserts and durations, with one second slack for broker resolution. An empty window means no matching broker record in the available log.",
+  "jobs": [
+    {
+      "id": "dea2324e-012c-4209-a201-4209540972e9",
+      "component": "application",
+      "status": "failed",
+      "message": "ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:54:09.392000+00:00",
+      "job_end": "2026-12-03T12:55:43.620000+00:00",
+      "broker_events_during_job": [],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 51 \u00b7 1,024 bytes",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:55:29.842000+00:00",
+          "end": "2026-12-03T12:55:42.842000+00:00",
+          "broker_events": []
+        }
+      ],
+      "progress": {
+        "transferred_bytes": 51200,
+        "total_bytes": 917504
+      }
+    },
+    {
+      "id": "7714c09b-c33d-413e-abd8-ad884da5959d",
+      "component": "calibration",
+      "status": "failed",
+      "message": "ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:48:14.257000+00:00",
+      "job_end": "2026-12-03T12:49:39.112000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:49:32+00:00",
+          "action": "disconnected",
+          "broker_reason": "session taken over",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:49:32+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 61 \u00b7 1,024 bytes",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:49:25.688000+00:00",
+          "end": "2026-12-03T12:49:38.689000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:49:32+00:00",
+              "action": "disconnected",
+              "broker_reason": "session taken over",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:49:32+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2809a1f9-fd57-48c9-9d84-0d505fc36252",
+      "component": "calibration",
+      "status": "failed",
+      "message": "Target check stopped before reset or erase. ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:45:38.286000+00:00",
+      "job_end": "2026-12-03T12:45:50.361000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:45:38+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:39+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:42+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:42+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:46+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:46+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Send BMS network wake",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:45:38.354000+00:00",
+          "end": "2026-12-03T12:45:46.354000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:45:38+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:39+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:42+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:42+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:46+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:46+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        },
+        {
+          "action": "Restore CAN listen-only mode",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:45:46.357000+00:00",
+          "end": "2026-12-03T12:45:50.357000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:45:46+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:46+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f44d0d08-764a-4f31-a1f1-0726f8e2a62a",
+      "component": "application",
+      "status": "failed",
+      "message": "NRC 0x7F: Service unavailable in session",
+      "job_start": "2026-12-03T12:44:26.534000+00:00",
+      "job_end": "2026-12-03T12:45:17.682000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:45:17+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:45:17+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 23 \u00b7 1,024 bytes",
+          "error": "NRC 0x7F: Service unavailable in session",
+          "approx_start": "2026-12-03T12:45:11.885000+00:00",
+          "end": "2026-12-03T12:45:17.427000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:45:17+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:45:17+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "553693e6-f58c-4e65-91e9-09b1888e00e3",
+      "component": "application",
+      "status": "failed",
+      "message": "ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:43:28.474000+00:00",
+      "job_end": "2026-12-03T12:44:14.950000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:44:02+00:00",
+          "action": "disconnected",
+          "broker_reason": "session taken over",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:44:02+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:44:07+00:00",
+          "action": "disconnected",
+          "broker_reason": "session taken over",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:44:07+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 8 \u00b7 1,024 bytes",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:43:58.368000+00:00",
+          "end": "2026-12-03T12:44:11.368000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:44:02+00:00",
+              "action": "disconnected",
+              "broker_reason": "session taken over",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:44:02+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:44:07+00:00",
+              "action": "disconnected",
+              "broker_reason": "session taken over",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:44:07+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4d35193f-f63c-4ed1-9bb1-b947dc9311cb",
+      "component": "application",
+      "status": "failed",
+      "message": "ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:42:40.134000+00:00",
+      "job_end": "2026-12-03T12:43:09.415000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:43:06+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:43:06+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 2 \u00b7 1,024 bytes",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:42:54.900000+00:00",
+          "end": "2026-12-03T12:43:07.901000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:43:06+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:43:06+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1d54d15-c7e8-46ec-a07a-9beb8a2aac89",
+      "component": "calibration",
+      "status": "failed",
+      "message": "ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:41:39.397000+00:00",
+      "job_end": "2026-12-03T12:42:26.351000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:42:11+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:42:11+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:42:15+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:42:15+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:42:22+00:00",
+          "action": "disconnected",
+          "broker_reason": "session taken over",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:42:22+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 15 \u00b7 1,024 bytes",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:42:09.319000+00:00",
+          "end": "2026-12-03T12:42:22.319000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:42:11+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:11+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:15+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:15+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:22+00:00",
+              "action": "disconnected",
+              "broker_reason": "session taken over",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:22+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        },
+        {
+          "action": "Restore CAN listen-only mode",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:42:22.336000+00:00",
+          "end": "2026-12-03T12:42:26.337000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:42:22+00:00",
+              "action": "disconnected",
+              "broker_reason": "session taken over",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:42:22+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8da4d441-70fb-48cc-90bb-f22e6fb767f3",
+      "component": "calibration",
+      "status": "failed",
+      "message": "The programmed checksum matched, but the BMS stayed in bootloader mode",
+      "job_start": "2026-12-03T12:36:49.891000+00:00",
+      "job_end": "2026-12-03T12:38:57.114000+00:00",
+      "broker_events_during_job": [],
+      "failed_exchanges": [
+        {
+          "action": "Read BMS run mode",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:38:33.420000+00:00",
+          "end": "2026-12-03T12:38:37.420000+00:00",
+          "broker_events": []
+        }
+      ]
+    },
+    {
+      "id": "299c7907-9e59-4170-a1b7-1b06f93192bc",
+      "component": "application",
+      "status": "failed",
+      "message": "NRC 0x7F: Service unavailable in session",
+      "job_start": "2026-12-03T12:34:38.783000+00:00",
+      "job_end": "2026-12-03T12:35:22.279000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:35:19+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:35:20+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Transfer block 7 \u00b7 1,024 bytes",
+          "error": "NRC 0x7F: Service unavailable in session",
+          "approx_start": "2026-12-03T12:35:16.766000+00:00",
+          "end": "2026-12-03T12:35:21.890000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:35:19+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:35:20+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "381bfece-4b2f-4aae-aff7-7bfd72e829c3",
+      "component": "calibration",
+      "status": "failed",
+      "message": "BMS did not enter its bootloader; operation stopped before erasure",
+      "job_start": "2026-12-03T12:32:57.663000+00:00",
+      "job_end": "2026-12-03T12:33:14.798000+00:00",
+      "broker_events_during_job": [],
+      "failed_exchanges": []
+    },
+    {
+      "id": "fb1da64b-3d92-4377-8092-bce25e188822",
+      "component": "application",
+      "status": "failed",
+      "message": "Target check stopped before reset or erase. ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:32:19.718000+00:00",
+      "job_end": "2026-12-03T12:32:31.744000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:32:20+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:32:20+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Send BMS network wake",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:32:19.732000+00:00",
+          "end": "2026-12-03T12:32:27.733000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:32:20+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:32:20+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        },
+        {
+          "action": "Restore CAN listen-only mode",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:32:27.738000+00:00",
+          "end": "2026-12-03T12:32:31.738000+00:00",
+          "broker_events": []
+        }
+      ]
+    },
+    {
+      "id": "a10ba492-75e6-4d09-afea-e52a353bf3c4",
+      "component": "application",
+      "status": "failed",
+      "message": "Target check stopped before reset or erase. ESP32 response timed out; request not retried",
+      "job_start": "2026-12-03T12:31:05.740000+00:00",
+      "job_end": "2026-12-03T12:31:17.769000+00:00",
+      "broker_events_during_job": [
+        {
+          "utc": "2026-12-03T12:31:06+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:31:07+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:31:14+00:00",
+          "action": "disconnected",
+          "broker_reason": "connection closed by client",
+          "ip": "192.168.10.57"
+        },
+        {
+          "utc": "2026-12-03T12:31:14+00:00",
+          "action": "connected",
+          "broker_reason": null,
+          "ip": "192.168.10.57"
+        }
+      ],
+      "failed_exchanges": [
+        {
+          "action": "Send BMS network wake",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:31:05.755000+00:00",
+          "end": "2026-12-03T12:31:13.756000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:31:06+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:31:07+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:31:14+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:31:14+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        },
+        {
+          "action": "Restore CAN listen-only mode",
+          "error": "ESP32 response timed out; request not retried",
+          "approx_start": "2026-12-03T12:31:13.761000+00:00",
+          "end": "2026-12-03T12:31:17.761000+00:00",
+          "broker_events": [
+            {
+              "utc": "2026-12-03T12:31:14+00:00",
+              "action": "disconnected",
+              "broker_reason": "connection closed by client",
+              "ip": "192.168.10.57"
+            },
+            {
+              "utc": "2026-12-03T12:31:14+00:00",
+              "action": "connected",
+              "broker_reason": null,
+              "ip": "192.168.10.57"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matched_broker_events": 30,
+  "primary_host_timeout_count": 8,
+  "primary_host_timeout_with_gateway_disconnect_strictly_within": 7
+}

@@ -1,0 +1,37 @@
+{
+  "normalized_checks": {
+    "assets/ProjectGuidePage.css": "match",
+    "assets/ProjectGuidePage.js": "content differs",
+    "assets/charts.js": "match",
+    "assets/index.css": "match",
+    "assets/index.js": "match",
+    "assets/inter-latin-400-normal-C38fXH4l.woff2": "match",
+    "assets/inter-latin-400-normal-CyCys3Eg.woff": "match",
+    "assets/inter-latin-500-normal-BL9OpVg8.woff": "match",
+    "assets/inter-latin-500-normal-Cerq10X2.woff2": "match",
+    "assets/inter-latin-600-normal-CiBQ2DWP.woff": "match",
+    "assets/inter-latin-600-normal-LgqL8muc.woff2": "match",
+    "assets/inter-latin-700-normal-BLAVimhd.woff": "match",
+    "assets/inter-latin-700-normal-Yt3aPRUw.woff2": "match",
+    "assets/react.js": "match",
+    "guide-assets/navsphere-circuit.png": "match",
+    "guide-assets/navsphere-circuit.svg": "match",
+    "index.html": "match",
+    "media/can-harness.webp": "match",
+    "media/esp32-gateway.webp": "match",
+    "media/ota-bms-hero.webp": "match",
+    "media/signal-scope.webp": "match",
+    "reference/system-architecture.html": "match",
+    "sw-version.json": "match"
+  },
+  "differences": {
+    "assets/ProjectGuidePage.js": [
+      371929,
+      372394,
+      238105,
+      133827,
+      "",
+      "h2 id=\"pc102-deployment\">PC102 deployment</h2>\n<p>The PC102 gateway and dashboard use v1.1.33, build <code>e13dceed4e9b</code>. The\napplication image was flashed by USB and its flash contents verified. The\ngateway reads its MQTT endpoint from provisioned NVS. For this deployment set\n<code>NAV_MQTT_URI</code> "
+    ]
+  }
+}

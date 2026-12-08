@@ -1,0 +1,14 @@
+{
+  "previous": {
+    "workspace": "1.1.35",
+    "served": "1.1.35"
+  },
+  "release": {
+    "sw_version": "1.1.36",
+    "sw_build": "a3fbf6710b20"
+  },
+  "main_bundle": "assets/index-E7R2VBii.js",
+  "served_html_sha256": "7cdef037f27f7649b7ba2755b1bbd262760ba123066c95e9b3389bbb649f0837",
+  "served_asset_sha256": "a64d837b01b6687c8e01646dcdc02ea324e7d93d96e32c8a45504b0c2262c083",
+  "verified_via_http": true
+}

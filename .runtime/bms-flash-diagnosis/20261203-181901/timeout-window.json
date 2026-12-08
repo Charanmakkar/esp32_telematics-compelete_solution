@@ -1,0 +1,18 @@
+{
+  "basis": "Host monotonic exchange duration subtracted from the event insert timestamp, approximate start. ADC receive time is backend MQTT ingest time. Counts include persisted data only. No CAN payloads.",
+  "approx_start_utc": "2026-12-03T12:49:25.688000+00:00",
+  "end_utc": "2026-12-03T12:49:38.689000+00:00",
+  "adc_rows": 58,
+  "can_rows": 99,
+  "gateway_boots": 1,
+  "longest_adc_arrival_gap": {
+    "from_utc": "2026-12-03T12:49:27.453000+00:00",
+    "to_utc": "2026-12-03T12:49:32.403000+00:00",
+    "host_gap_ms": 4950.0,
+    "device_sample_clock_delta_ms": 1400,
+    "sequence_step": 14,
+    "same_boot": true
+  },
+  "first_adc_utc": "2026-12-03T12:49:26.165000+00:00",
+  "last_adc_utc": "2026-12-03T12:49:38.297000+00:00"
+}

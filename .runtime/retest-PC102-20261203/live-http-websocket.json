@@ -1,0 +1,87 @@
+{
+  "anonymous_status": 401,
+  "readiness": {
+    "ready": true,
+    "database_connected": true,
+    "mqtt_connected": true
+  },
+  "initial_counters": {
+    "received": 10823,
+    "persisted": 10817,
+    "database_errors": 0,
+    "frequency_hz": 10.17
+  },
+  "device": {
+    "device_id": "ESP32_001",
+    "online": true,
+    "last_seen": "2026-12-03T12:02:36.927000Z",
+    "source": "hardware",
+    "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9"
+  },
+  "persisted_sample": {
+    "source": "hardware",
+    "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+    "sequence": 8669,
+    "persisted_at": "2026-12-03T12:02:39.347000Z",
+    "channel_count": 6
+  },
+  "history": {
+    "count": 2990,
+    "channels": 6
+  },
+  "can": {
+    "current_boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+    "frame_present": true,
+    "dbc_file_count": 4
+  },
+  "bms_catalog": {
+    "error": "Cannot load BMS reference: FileNotFoundError. Check BMS_REFERENCE_ROOT.",
+    "services": 0,
+    "presets": 0
+  },
+  "active_bms": 0,
+  "bms_ota": {
+    "ready": false,
+    "reason": "BMS release workflows are unavailable"
+  },
+  "firmware": {
+    "partition": "ota_0",
+    "build": "e13dceed4e9b",
+    "version": "1.1.33",
+    "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+    "uptime_ms": 886879,
+    "state": "idle",
+    "confirmed": true,
+    "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+    "busy": false,
+    "fresh": true
+  },
+  "frontend_js_status": 200,
+  "architecture_asset_bytes": 1588910,
+  "http_checks": {
+    "count": 38,
+    "non_200": {}
+  },
+  "websocket": {
+    "types": [
+      "telemetry"
+    ],
+    "hardware_stages": [
+      "persisted",
+      "received"
+    ],
+    "channel_counts": [
+      6
+    ]
+  },
+  "final_counters": {
+    "received": 11355,
+    "persisted": 11349,
+    "database_errors": 0,
+    "frequency_hz": 10.48
+  },
+  "logout": [
+    200,
+    401
+  ]
+}

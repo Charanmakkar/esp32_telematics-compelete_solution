@@ -8,6 +8,7 @@ from sqlalchemy import select
 from app.core.security import authenticate, current_user, utcnow
 from app.database.models import CanFrame, CanLatest
 from app.database.repository import iso
+from app.services.bms_analytics import bms_history
 from app.services.can_service import decode_frame, parse_dbc
 from app.services.dbc_folder import MAX_FILE_BYTES
 
@@ -121,6 +122,24 @@ def history(
             "frames": [{"id": r.id, **r.payload} for r in rows],
             "next_before_id": rows[-1].id if len(rows) == limit else None,
         }
+
+
+@router.get("/bms-analytics")
+def bms_analytics(
+    request: Request,
+    device_id: str = "ESP32_001",
+    profile: str = Query("auto", pattern=r"^(auto|hva|system|HVESP(0[1-9]|10))$"),
+    window_ms: int = Query(86_400_000, ge=1, le=31 * 86_400_000),
+    buckets: int = Query(96, ge=2, le=500),
+    start_ms: int | None = Query(None, ge=0, le=253402300799998),
+    end_ms: int | None = Query(None, ge=0, le=253402300799998),
+):
+    """Latest retained boot of one BMS profile, sampled by message on UTC receipt time."""
+    can = service(request, device_id)
+    try:
+        return bms_history(can, device_id, profile, window_ms, buckets, start_ms, end_ms)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 class DbcUpload(BaseModel):

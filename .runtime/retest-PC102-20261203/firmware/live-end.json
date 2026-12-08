@@ -1,0 +1,15 @@
+{
+  "previous_utc": "2026-12-03T12:04:03.708013+00:00",
+  "current": {
+    "boot_id": "8a5ce10a-d300-c7d9-2b49-4e16f390b3c9",
+    "uptime_ms": 1525660,
+    "partition": "ota_0",
+    "build": "e13dceed4e9b",
+    "version": "1.1.33",
+    "image_sha256": "8df91604182c8f5c87231831bc6586cdfc695d7e5b92aee94cbf542c4f975049",
+    "confirmed": true,
+    "received_utc": "2026-12-03T12:13:37.312847+00:00"
+  },
+  "same_confirmed_boot_and_image": true,
+  "uptime_delta_ms": 573745
+}
